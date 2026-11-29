@@ -274,6 +274,30 @@ def _save_answer(query: Query, answer_text: str, sources: list[dict]) -> int:
     return answer.id
 
 
+def check_groundedness(answer_text: str, context: str) -> bool:
+    """Verifikasi apakah klaim dalam jawaban didukung oleh konteks dokumen (AGENTS.md §4.10)."""
+    if not config.GROUNDEDNESS_ENABLED:
+        return True
+    if not (answer_text or "").strip() or not (context or "").strip():
+        return False
+
+    # ponytail: binary YES/NO check via LLM. Upgrade to claim-level NLI model if hallucination edge cases need granular scoring.
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", config.GROUNDEDNESS_SYSTEM_PROMPT),
+        ("human", "KONTEKS:\n{context}\n\nJAWABAN:\n{answer}"),
+    ])
+    chain = prompt | _build_llm() | StrOutputParser()
+    try:
+        verdict = _invoke_llm_with_retry(chain, {"context": context, "answer": answer_text})
+        is_grounded = verdict.strip().upper().startswith("YES")
+        if not is_grounded:
+            logger.warning("Groundedness check failed. LLM verdict: %s", verdict.strip())
+        return is_grounded
+    except Exception:
+        logger.exception("Groundedness verification failed due to LLM invocation error")
+        return False
+
+
 def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dict[str, Any]:
     """
     Run the full RAG pipeline for a user question:
@@ -373,6 +397,17 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
             "Jawaban tidak dapat dibuat untuk pertanyaan ini. "
             "Silakan coba ulangi pertanyaan Anda.",
             http_status=502,
+        )
+
+    # 5.5. Groundedness check
+    query.current_step = "groundedness_check"
+    query.save(update_fields=["current_step", "updated_at"])
+    if not check_groundedness(answer_text, context):
+        logger.warning("Groundedness check failed for query %s", query_id)
+        raise RagPipelineError(
+            "Jawaban yang dihasilkan tidak dapat diverifikasi terhadap dokumen yang tersedia. "
+            "Silakan coba ajukan pertanyaan dengan cara lain.",
+            http_status=422,
         )
 
     elapsed = round((time.time() - start) * 1000)
@@ -567,6 +602,22 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
 
     if not (answer_text or "").strip():
         yield {"type": "error", "message": "Jawaban tidak dapat dibuat untuk pertanyaan ini."}
+        return
+
+    # 5.5. Groundedness check
+    yield {"type": "step", "step": "groundedness_check", "message": "Verifikasi faktual..."}
+    query.current_step = "groundedness_check"
+    query.save(update_fields=["current_step", "updated_at"])
+    if not check_groundedness(answer_text, context):
+        logger.warning("Groundedness check failed for query %s in stream", query_id)
+        query.status = Query.Status.FAILED
+        query.current_step = "error"
+        query.save(update_fields=["status", "current_step", "updated_at"])
+        History.objects.get_or_create(user=query.user, conversation=query.conversation, query=query)
+        yield {
+            "type": "error",
+            "message": "Jawaban yang dihasilkan tidak dapat diverifikasi terhadap dokumen yang tersedia.",
+        }
         return
 
     elapsed = round((time.time() - start) * 1000)

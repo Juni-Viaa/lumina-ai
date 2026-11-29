@@ -24,7 +24,9 @@ from ingest.retrieval import (
     _save_answer,
     _similarity_search,
     _sparse_search,
+    check_groundedness,
     run_rag_query,
+    stream_rag_query,
 )
 from ingest.reranker import get_reranker, rerank_chunks
 from ingest.services import (
@@ -834,7 +836,8 @@ class RetrievalUnitTest(TestCase):
 
     @patch("ingest.retrieval.get_embeddings")
     @patch("ingest.retrieval._build_llm")
-    def test_run_rag_query_success(self, mock_build_llm, mock_get_embeddings):
+    @patch("ingest.retrieval.check_groundedness", return_value=True)
+    def test_run_rag_query_success(self, mock_groundedness, mock_build_llm, mock_get_embeddings):
         mock_emb = MagicMock()
         mock_emb.embed_query.return_value = get_mock_1024d_embedding(0.1)
         mock_get_embeddings.return_value = mock_emb
@@ -924,6 +927,78 @@ class RetrievalUnitTest(TestCase):
             with self.assertRaises(RagPipelineError) as ctx:
                 run_rag_query(query.id, "test")
             self.assertEqual(ctx.exception.http_status, 503)
+
+    @patch.object(config, "GROUNDEDNESS_ENABLED", False)
+    def test_check_groundedness_disabled(self):
+        self.assertTrue(check_groundedness("apa pun", "konteks apa pun"))
+
+    def test_check_groundedness_empty_input(self):
+        self.assertFalse(check_groundedness("", "konteks"))
+        self.assertFalse(check_groundedness("jawaban", ""))
+        self.assertFalse(check_groundedness("   ", "   "))
+
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval._invoke_llm_with_retry", return_value="YES")
+    def test_check_groundedness_grounded_answer(self, mock_invoke, mock_build_llm):
+        self.assertTrue(check_groundedness("PBL berbasis proyek.", "Proyek adalah inti PBL."))
+
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval._invoke_llm_with_retry", return_value="NO")
+    def test_check_groundedness_hallucinated_answer(self, mock_invoke, mock_build_llm):
+        self.assertFalse(check_groundedness("PBL ditemukan tahun 1800 oleh Einstein.", "Proyek adalah inti PBL."))
+
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval._invoke_llm_with_retry", side_effect=RuntimeError("LLM down"))
+    def test_check_groundedness_llm_exception(self, mock_invoke, mock_build_llm):
+        self.assertFalse(check_groundedness("jawaban", "konteks"))
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval.check_groundedness", return_value=False)
+    def test_run_rag_query_fails_on_ungrounded_answer(self, mock_groundedness, mock_build_llm, mock_get_embeddings):
+        mock_emb = MagicMock()
+        mock_emb.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        mock_get_embeddings.return_value = mock_emb
+
+        mock_chain = MagicMock()
+        mock_chain.invoke.return_value = "Jawaban yang ternyata halusinasi."
+        with patch("ingest.retrieval.ChatPromptTemplate.from_messages", return_value=MagicMock(__or__=lambda self, other: MagicMock(__or__=lambda self, other: mock_chain))):
+            with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+                with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                    query = Query.objects.create(
+                        user=self.user,
+                        query_title="Apa itu PBL?",
+                        query_text="Apa itu PBL?",
+                    )
+                    with self.assertRaises(RagPipelineError) as ctx:
+                        run_rag_query(query.id, "Apa itu PBL?", top_k=2)
+                    self.assertEqual(ctx.exception.http_status, 422)
+                    self.assertIn("tidak dapat diverifikasi", ctx.exception.user_message)
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval.check_groundedness", return_value=False)
+    def test_stream_rag_query_fails_on_ungrounded_answer(self, mock_groundedness, mock_build_llm, mock_get_embeddings):
+        mock_emb = MagicMock()
+        mock_emb.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        mock_get_embeddings.return_value = mock_emb
+
+        mock_chain = MagicMock()
+        mock_chain.stream.return_value = ["Halusinasi ", "tanpa bukti."]
+        with patch("ingest.retrieval.ChatPromptTemplate.from_messages", return_value=MagicMock(__or__=lambda self, other: MagicMock(__or__=lambda self, other: mock_chain))):
+            with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+                with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                    query = Query.objects.create(
+                        user=self.user,
+                        query_title="Apa itu PBL?",
+                        query_text="Apa itu PBL?",
+                    )
+                    events = list(stream_rag_query(query.id, "Apa itu PBL?", top_k=2))
+                    error_events = [e for e in events if e.get("type") == "error"]
+                    self.assertTrue(len(error_events) > 0)
+                    self.assertIn("tidak dapat diverifikasi", error_events[0]["message"])
+                    query.refresh_from_db()
+                    self.assertEqual(query.status, Query.Status.FAILED)
 
     def test_build_llm(self):
         from ingest.retrieval import _build_llm

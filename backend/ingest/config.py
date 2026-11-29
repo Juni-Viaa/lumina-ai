@@ -45,7 +45,7 @@ RRF_K = int(os.getenv("RRF_K", "60"))
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3")
 RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", "cpu")
 RERANKER_TIMEOUT_SECONDS = float(os.getenv("RERANKER_TIMEOUT_SECONDS", "5.0"))
-RERANKER_ENABLED = os.getenv("RERANKER_ENABLED", "false").lower() in ("true", "1", "yes")
+RERANKER_ENABLED = os.getenv("RERANKER_ENABLED", "true").lower() in ("true", "1", "yes")
 
 # ── Gemini LLM ─────────────────────────────────────────────────────────────────
 GEMINI_MODEL = "gemini-3.1-flash-lite"
@@ -55,6 +55,18 @@ GEMINI_MAX_ATTEMPTS = max(1, int(os.getenv("GEMINI_MAX_ATTEMPTS", "2")))
 GEMINI_RETRY_DELAY_SECONDS = max(
     0.0, float(os.getenv("GEMINI_RETRY_DELAY_SECONDS", "1"))
 )
+
+# ── Groundedness check ────────────────────────────────────────────────────────
+GROUNDEDNESS_ENABLED = os.getenv("GROUNDEDNESS_ENABLED", "true").lower() in ("true", "1", "yes")
+GROUNDEDNESS_SYSTEM_PROMPT = """Kamu adalah pemeriksa kepatuhan fakta (groundedness checker).
+Tugasmu adalah menentukan apakah JAWABAN didukung sepenuhnya oleh KONTEKS dokumen yang diberikan.
+
+Aturan:
+1. Jawab "YES" jika seluruh informasi faktual dalam JAWABAN didukung oleh KONTEKS.
+2. Jawab "YES" jika JAWABAN menyatakan bahwa informasi tidak ditemukan pada dokumen atau menolak menjawab karena keterbatasan konteks.
+3. Jawab "NO" jika JAWABAN mengandung fakta, klaim, atau data yang bertentangan atau tidak didukung oleh KONTEKS (halusinasi).
+
+Jawab HANYA satu kata: "YES" atau "NO"."""
 
 # Vision sends document images to Gemini, so it requires explicit opt-in.
 VISION_ENABLED = os.getenv("VISION_ENABLED", "False").lower() == "true"
