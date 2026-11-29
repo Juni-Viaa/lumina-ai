@@ -29,6 +29,9 @@ SECURE_CONTENT_TYPE_NOSNIFF = True
 SECURE_BROWSER_XSS_FILTER = True
 X_FRAME_OPTIONS = "DENY"
 
+# Beri tahu Django bahwa SSL ditangani oleh Nginx reverse proxy
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
 # ── Content Security Policy (CSP) ────────────────────────────────────────────
 CSP_DEFAULT_SRC = ("'self'",)
 CSP_SCRIPT_SRC = ("'self'", "'unsafe-inline'")
@@ -74,6 +77,8 @@ REST_FRAMEWORK["DEFAULT_RENDERER_CLASSES"] = [  # noqa: F405
 ]
 
 # ── Logging ─────────────────────────────────────────────────────────────────
+(BASE_DIR / "logs").mkdir(parents=True, exist_ok=True)  # noqa: F405
+
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,

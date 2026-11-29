@@ -56,7 +56,9 @@ backend/documents/*.webp
 !.env.example
 !.env.sample
 !.env.development
-!.env.production
+!.env.production.example
+.env.production
+.env.staging
 
 # _____________________________
 # Testing / Coverage

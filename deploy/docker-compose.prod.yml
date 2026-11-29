@@ -1,0 +1,154 @@
+name: lumina-production
+
+services:
+  # ── 1. PostgreSQL 16 + pgvector ─────────────────────────────────────────────
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: lumina-postgres
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      POSTGRES_DB: ${DB_NAME:-lumina}
+      POSTGRES_USER: ${DB_USER:-lumina}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-lumina_secret}
+    volumes:
+      - ../data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-lumina} -d ${DB_NAME:-lumina}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [lumina-network]
+
+  # ── 2. Redis (broker & result backend Celery) ──────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: lumina-redis
+    restart: unless-stopped
+    volumes:
+      - ../data/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [lumina-network]
+
+  # ── 3. Backend Django (Gunicorn) ────────────────────────────────────────────
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    image: lumina-backend:prod
+    container_name: lumina-backend
+    restart: unless-stopped
+    env_file:
+      - ../backend/.env
+    environment:
+      DJANGO_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+    volumes:
+      - ../backend/staticfiles:/app/staticfiles
+      - ../backend/media:/app/media
+      - ../backend/logs:/app/logs
+      - ../models:/app/models
+    expose:
+      - "8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [lumina-network]
+
+  # ── 4. Celery Worker ────────────────────────────────────────────────────────
+  celery:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    image: lumina-backend:prod
+    container_name: lumina-celery
+    restart: unless-stopped
+    command: celery -A lumina worker --loglevel=info --concurrency=2
+    env_file:
+      - ../backend/.env
+    environment:
+      DJANGO_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      RUN_MIGRATIONS: "0"
+    volumes:
+      - ../backend/media:/app/media
+      - ../backend/logs:/app/logs
+      - ../models:/app/models
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks: [lumina-network]
+
+  # ── 5. Celery Beat ──────────────────────────────────────────────────────────
+  celery-beat:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile.prod
+    image: lumina-backend:prod
+    container_name: lumina-celery-beat
+    restart: unless-stopped
+    command: celery -A lumina beat --loglevel=info --schedule /tmp/celerybeat-schedule
+    env_file:
+      - ../backend/.env
+    environment:
+      DJANGO_ENV: production
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      RUN_MIGRATIONS: "0"
+    volumes:
+      - ../data/celerybeat:/tmp
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks: [lumina-network]
+
+  # ── 6. Frontend Next.js ─────────────────────────────────────────────────────
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile.prod
+      args:
+        NEXT_PUBLIC_API_URL: https://api.lumina.example.com
+        NEXT_PUBLIC_API_BASE_URL: https://api.lumina.example.com/api
+    container_name: lumina-frontend
+    restart: unless-stopped
+    expose:
+      - "3000"
+    depends_on:
+      - backend
+    networks: [lumina-network]
+
+  # ── 7. Nginx reverse proxy ──────────────────────────────────────────────────
+  nginx:
+    image: nginx:alpine
+    container_name: lumina-nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/sites-available:/etc/nginx/conf.d:ro
+      - ./nginx/ssl:/etc/nginx/ssl:ro
+      - ./nginx/certbot:/var/www/certbot:ro
+      - ../backend/staticfiles:/var/www/static:ro
+      - ../backend/media:/var/www/media:ro
+    depends_on:
+      - backend
+      - frontend
+    networks: [lumina-network]
+
+networks:
+  lumina-network:
+    driver: bridge

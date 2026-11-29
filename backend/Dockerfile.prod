@@ -1,0 +1,53 @@
+# ── Backend Production Dockerfile (Django + Gunicorn) ─────────────────────────
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=0 \
+    HF_HOME=/app/models/huggingface \
+    TRANSFORMERS_CACHE=/app/models/huggingface/hub \
+    SENTENCE_TRANSFORMERS_HOME=/app/models/sentence_transformers \
+    TORCH_HOME=/app/models/torch \
+    EMBEDDING_MODEL_CACHE_DIR=/app/models
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    libpq-dev \
+    libgl1 \
+    libglib2.0-0 \
+    libsm6 \
+    libice6 \
+    poppler-utils \
+    libmagic1 \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install --upgrade pip && \
+    pip install torch --index-url https://download.pytorch.org/whl/cpu && \
+    pip install -r requirements.txt
+
+COPY . .
+
+RUN chmod +x entrypoint.prod.sh && \
+    mkdir -p /app/logs /app/media /app/staticfiles
+
+EXPOSE 8000
+
+ENTRYPOINT ["sh", "/app/entrypoint.prod.sh"]
+
+CMD ["gunicorn", "lumina.wsgi:application", \
+     "--bind", "0.0.0.0:8000", \
+     "--workers", "2", \
+     "--worker-class", "gthread", \
+     "--threads", "4", \
+     "--timeout", "300", \
+     "--graceful-timeout", "60", \
+     "--keep-alive", "5", \
+     "--preload", \
+     "--access-logfile", "-", \
+     "--error-logfile", "-"]
