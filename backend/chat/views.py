@@ -9,7 +9,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.models import Query, Answer, History, Conversation
-from core.renderers import ServerSentEventRenderer
+from core.renderers import ServerSentEventRenderer, sse_streaming_response
 from rest_framework.renderers import JSONRenderer
 from ingest.retrieval import RagPipelineError, run_rag_query, stream_rag_query
 from monitoring.services import check_request_limits, estimate_tokens, record_request_log
@@ -74,6 +74,77 @@ def _execute_ask(query: Query, question: str) -> Response:
         )
 
 
+def _prepare_ask_query(request) -> tuple[Response | None, Query | None, str]:
+    """
+    Validasi pertanyaan, periksa kuota / rate limit, dapatkan / buat Conversation,
+    dan buat baris Query. Mengembalikan (error_response, query, question).
+    """
+    question = (request.data.get("question") or "").strip()
+    if not question:
+        return (
+            Response({"detail": "Pertanyaan wajib diisi."}, status=status.HTTP_400_BAD_REQUEST),
+            None,
+            "",
+        )
+    if len(question) < 2 or len(question) > 2000:
+        return (
+            Response(
+                {"detail": "Pertanyaan harus antara 2 dan 2000 karakter."},
+                status=status.HTTP_400_BAD_REQUEST,
+            ),
+            None,
+            "",
+        )
+
+    # Rate limiting & token quota check
+    est_tokens = estimate_tokens(question)
+    allowed, err_msg, status_code, retry_after = check_request_limits(
+        request.user, estimated_input_tokens=est_tokens
+    )
+    if not allowed:
+        record_request_log(
+            user=request.user,
+            endpoint=request.path,
+            input_tokens=est_tokens,
+            status_code=status_code,
+            error_message=err_msg,
+        )
+        response = Response({"detail": err_msg}, status=status_code)
+        if retry_after > 0:
+            response["Retry-After"] = str(retry_after)
+        return response, None, ""
+
+    # Dapatkan atau buat conversation
+    conversation_id = request.data.get("conversation_id")
+    if conversation_id:
+        try:
+            conversation = Conversation.objects.get(id=conversation_id, user=request.user)
+        except Conversation.DoesNotExist:
+            return (
+                Response(
+                    {"detail": "Percakapan tidak ditemukan atau Anda tidak memiliki akses."},
+                    status=status.HTTP_404_NOT_FOUND,
+                ),
+                None,
+                "",
+            )
+    else:
+        conversation = Conversation.objects.create(
+            user=request.user,
+            title=_make_title(question),
+        )
+
+    # Buat baris Query
+    query = Query.objects.create(
+        user=request.user,
+        conversation=conversation,
+        query_text=question,
+        query_title=_make_title(question),
+        status=Query.Status.PENDING,
+    )
+    return None, query, question
+
+
 class AskView(APIView):
     """
     POST /api/ask/
@@ -84,70 +155,13 @@ class AskView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request, *args, **kwargs):
-        question = (request.data.get("question") or "").strip()
-        if not question:
-            return Response(
-                {"detail": "Pertanyaan wajib diisi."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        if len(question) < 2 or len(question) > 2000:
-            return Response(
-                {"detail": "Pertanyaan harus antara 2 dan 2000 karakter."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        error_resp, query, question = _prepare_ask_query(request)
+        if error_resp:
+            return error_resp
 
-        # Rate limiting & token quota check
-        est_tokens = estimate_tokens(question)
-        allowed, err_msg, status_code, retry_after = check_request_limits(
-            request.user, estimated_input_tokens=est_tokens
-        )
-        if not allowed:
-            record_request_log(
-                user=request.user,
-                endpoint=request.path,
-                input_tokens=est_tokens,
-                status_code=status_code,
-                error_message=err_msg,
-            )
-            response = Response({"detail": err_msg}, status=status_code)
-            if retry_after > 0:
-                response["Retry-After"] = str(retry_after)
-            return response
-
-        # 1. Get conversation_id from request (if provided) or create a new conversation
-        conversation_id = request.data.get("conversation_id")
-        
-        if conversation_id:
-            try:
-                # Admin juga hanya dapat mengakses conversation milik dirinya sendiri.
-                conversation = Conversation.objects.get(id=conversation_id, user=request.user)
-            except Conversation.DoesNotExist:
-                return Response(
-                    {"detail": "Percakapan tidak ditemukan atau Anda tidak memiliki akses."},
-                    status=status.HTTP_404_NOT_FOUND,
-                )
-        else:
-            conversation = Conversation.objects.create(
-                user=request.user,
-                title=_make_title(question)
-            )
-
-        # 2. Persist query row
-        query = Query.objects.create(
-            user=request.user,
-            conversation=conversation,
-            query_text=question,
-            query_title=_make_title(question),
-            status=Query.Status.PENDING,
-        )
-
-        # 3. Run RAG pipeline
         result = _execute_ask(query, question)
-        
-        # 4. Add conversation_id to all responses
         if isinstance(result.data, dict):
-            result.data["conversation_id"] = conversation.id
-        
+            result.data["conversation_id"] = query.conversation_id
         return result
 
 
@@ -163,66 +177,18 @@ class AskStreamView(APIView):
     renderer_classes = [ServerSentEventRenderer, JSONRenderer]
 
     def post(self, request, *args, **kwargs):
-        question = (request.data.get("question") or "").strip()
-        if not question:
-            return Response(
-                {"detail": "Pertanyaan wajib diisi."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        if len(question) < 2 or len(question) > 2000:
-            return Response(
-                {"detail": "Pertanyaan harus antara 2 dan 2000 karakter."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
+        error_resp, query, question = _prepare_ask_query(request)
+        if error_resp:
+            return error_resp
 
-        # Rate limiting & token quota check
-        est_tokens = estimate_tokens(question)
-        allowed, err_msg, status_code, retry_after = check_request_limits(
-            request.user, estimated_input_tokens=est_tokens
-        )
-        if not allowed:
-            record_request_log(
-                user=request.user,
-                endpoint=request.path,
-                input_tokens=est_tokens,
-                status_code=status_code,
-                error_message=err_msg,
-            )
-            response = Response({"detail": err_msg}, status=status_code)
-            if retry_after > 0:
-                response["Retry-After"] = str(retry_after)
-            return response
-
-        conversation_id = request.data.get("conversation_id")
-        if conversation_id:
-            try:
-                # Admin juga hanya dapat mengakses conversation milik dirinya sendiri.
-                conversation = Conversation.objects.get(id=conversation_id, user=request.user)
-            except Conversation.DoesNotExist:
-                return Response(
-                    {"detail": "Percakapan tidak ditemukan atau Anda tidak memiliki akses."},
-                    status=status.HTTP_404_NOT_FOUND,
-                )
-        else:
-            conversation = Conversation.objects.create(
-                user=request.user,
-                title=_make_title(question),
-            )
-
-        query = Query.objects.create(
-            user=request.user,
-            conversation=conversation,
-            query_text=question,
-            query_title=_make_title(question),
-            status=Query.Status.PENDING,
-        )
+        conversation_id = query.conversation_id
 
         def event_stream():
             try:
-                yield f"data: {json.dumps({'type': 'init', 'query_id': query.id, 'conversation_id': conversation.id})}\n\n"
+                yield f"data: {json.dumps({'type': 'init', 'query_id': query.id, 'conversation_id': conversation_id})}\n\n"
                 for event in stream_rag_query(query.id, question):
                     if event.get("type") == "done" and "data" in event:
-                        event["data"]["conversation_id"] = conversation.id
+                        event["data"]["conversation_id"] = conversation_id
                     yield f"data: {json.dumps(event)}\n\n"
             except (GeneratorExit, ConnectionResetError, BrokenPipeError):
                 logger.info("Client disconnected from stream for query %s", query.id)
@@ -232,10 +198,7 @@ class AskStreamView(APIView):
                 _mark_query_failed_and_log(query)
                 yield f"data: {json.dumps({'type': 'error', 'message': GENERIC_ASK_ERROR})}\n\n"
 
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
+        return sse_streaming_response(event_stream())
 
 
 class QueryViewSet(viewsets.ModelViewSet):

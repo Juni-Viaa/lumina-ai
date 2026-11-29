@@ -3,30 +3,14 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from core.models import User, Document, Chunk
+from core.tests import BaseUserTestCase
 
 
-class DocumentAccessControlTestCase(TestCase):
+class DocumentAccessControlTestCase(BaseUserTestCase):
     """Pengujian hak akses dokumen: user hanya melihat milik sendiri, admin juga tidak boleh."""
 
     def setUp(self):
-        self.admin = User.objects.create_user(
-            email="admin@example.com",
-            username="admin",
-            password="password123",
-            role="admin",
-        )
-        self.user_a = User.objects.create_user(
-            email="usera@example.com",
-            username="usera",
-            password="password123",
-            role="mahasiswa",
-        )
-        self.user_b = User.objects.create_user(
-            email="userb@example.com",
-            username="userb",
-            password="password123",
-            role="mahasiswa",
-        )
+        super().setUp()
         self.doc_a = Document.objects.create(
             user=self.user_a,
             document_name="doc_a.pdf",

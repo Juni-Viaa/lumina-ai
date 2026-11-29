@@ -298,6 +298,74 @@ def check_groundedness(answer_text: str, context: str) -> bool:
         return False
 
 
+def _run_hybrid_search(
+    question_vector: list[float],
+    question: str,
+    user_id: int,
+    dense_top_k: int,
+    sparse_top_k: int,
+    rrf_k: int,
+    reranker_input_k: int,
+) -> list[Chunk]:
+    """Jalankan hybrid retrieval (dense pgvector + sparse PostgreSQL FTS) dan RRF fusion."""
+    dense_chunks = _similarity_search(question_vector, dense_top_k, user_id=user_id)
+    sparse_chunks = _sparse_search(question, sparse_top_k, user_id=user_id)
+    return _rrf_fusion(dense_chunks, sparse_chunks, k=rrf_k, top_k=reranker_input_k)
+
+
+def _build_rag_chain(streaming: bool = False):
+    """Buat LangChain runnable chain untuk RAG dengan prompt baku Lumina."""
+    llm = _build_llm(streaming=streaming)
+    prompt = ChatPromptTemplate.from_messages([
+        ("system", config.RAG_SYSTEM_PROMPT),
+        ("human", "{question}"),
+    ])
+    return prompt | llm | StrOutputParser()
+
+
+def _format_sources(chunks: list[Chunk]) -> list[dict[str, Any]]:
+    """Format daftar chunk dokumen yang terambil menjadi daftar sumber sitasi terstruktur."""
+    return [
+        {
+            "source": chunk.document.document_name,
+            "page": chunk.page,
+            "score": round(float(chunk.rerank_score), 6) if hasattr(chunk, "rerank_score") else (
+                round(float(chunk.rrf_score), 6) if hasattr(chunk, "rrf_score") else (
+                    round(float(1.0 - chunk.distance), 4) if hasattr(chunk, "distance") else None
+                )
+            ),
+            "excerpt": chunk.chunk_text[:200],
+            "source_type": (chunk.metadata or {}).get("source_type"),
+            "image_ref": (chunk.metadata or {}).get("image_ref"),
+            "ocr_confidence": (chunk.metadata or {}).get("ocr_confidence"),
+        }
+        for chunk in chunks
+    ]
+
+
+def _record_query_metrics(
+    query: Query,
+    context: str,
+    question: str,
+    answer_text: str,
+    endpoint: str,
+    elapsed_ms: int,
+) -> None:
+    """Catat penggunaan token dan log request untuk analitik kuota & performa."""
+    input_tokens = estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\n{question}")
+    output_tokens = estimate_tokens(answer_text)
+    record_token_usage(query.user, input_tokens=input_tokens, output_tokens=output_tokens)
+    record_request_log(
+        user=query.user,
+        endpoint=endpoint,
+        query=query,
+        input_tokens=input_tokens,
+        output_tokens=output_tokens,
+        status_code=200,
+        response_time_ms=elapsed_ms,
+    )
+
+
 def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dict[str, Any]:
     """
     Run the full RAG pipeline for a user question:
@@ -337,9 +405,9 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     # 2. Hybrid search (Dense pgvector + Sparse PostgreSQL FTS) + RRF Fusion (Top 20 candidates)
     query.current_step = "similarity_search"
     query.save(update_fields=["current_step", "updated_at"])
-    dense_chunks = _similarity_search(question_vector, dense_top_k, user_id=query.user_id)
-    sparse_chunks = _sparse_search(question, sparse_top_k, user_id=query.user_id)
-    candidate_chunks = _rrf_fusion(dense_chunks, sparse_chunks, k=rrf_k, top_k=reranker_input_k)
+    candidate_chunks = _run_hybrid_search(
+        question_vector, question, query.user_id, dense_top_k, sparse_top_k, rrf_k, reranker_input_k
+    )
 
     if not candidate_chunks:
         raise RagPipelineError(
@@ -376,12 +444,7 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     query.current_step = "generate"
     query.save(update_fields=["current_step", "updated_at"])
 
-    llm = _build_llm()
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", config.RAG_SYSTEM_PROMPT),
-        ("human", "{question}"),
-    ])
-    chain = prompt | llm | StrOutputParser()
+    chain = _build_rag_chain(streaming=False)
     try:
         answer_text = _invoke_llm_with_retry(chain, {"context": context, "question": question})
     except Exception as exc:
@@ -413,22 +476,7 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     elapsed = round((time.time() - start) * 1000)
 
     # 6. Build sources from the retrieved chunks
-    sources = [
-        {
-            "source": chunk.document.document_name,
-            "page": chunk.page,
-            "score": round(float(chunk.rerank_score), 6) if hasattr(chunk, "rerank_score") else (
-                round(float(chunk.rrf_score), 6) if hasattr(chunk, "rrf_score") else (
-                    round(float(1.0 - chunk.distance), 4) if hasattr(chunk, "distance") else None
-                )
-            ),
-            "excerpt": chunk.chunk_text[:200],
-            "source_type": (chunk.metadata or {}).get("source_type"),
-            "image_ref": (chunk.metadata or {}).get("image_ref"),
-            "ocr_confidence": (chunk.metadata or {}).get("ocr_confidence"),
-        }
-        for chunk in chunks
-    ]
+    sources = _format_sources(chunks)
 
     # 7. Persist answer + history, update query status
     answer_id = _save_answer(query, answer_text, sources)
@@ -438,18 +486,7 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     query.save(update_fields=["status", "response_time_ms", "current_step", "updated_at"])
 
     # 8. Record token usage & request log
-    input_tokens = estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\n{question}")
-    output_tokens = estimate_tokens(answer_text)
-    record_token_usage(query.user, input_tokens=input_tokens, output_tokens=output_tokens)
-    record_request_log(
-        user=query.user,
-        endpoint="/api/ask/",
-        query=query,
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
-        status_code=200,
-        response_time_ms=elapsed,
-    )
+    _record_query_metrics(query, context, question, answer_text, "/api/ask/", elapsed)
 
     return {
         "success": True,
@@ -516,9 +553,9 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     query.current_step = "similarity_search"
     query.save(update_fields=["current_step", "updated_at"])
     try:
-        dense_chunks = _similarity_search(question_vector, dense_top_k, user_id=query.user_id)
-        sparse_chunks = _sparse_search(question, sparse_top_k, user_id=query.user_id)
-        candidate_chunks = _rrf_fusion(dense_chunks, sparse_chunks, k=rrf_k, top_k=reranker_input_k)
+        candidate_chunks = _run_hybrid_search(
+            question_vector, question, query.user_id, dense_top_k, sparse_top_k, rrf_k, reranker_input_k
+        )
     except Exception as exc:
         logger.exception("Retrieval search failed")
         yield {"type": "error", "message": "Gagal melakukan pencarian dokumen."}
@@ -565,12 +602,7 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     query.current_step = "generate"
     query.save(update_fields=["current_step", "updated_at"])
 
-    llm = _build_llm(streaming=True)
-    prompt = ChatPromptTemplate.from_messages([
-        ("system", config.RAG_SYSTEM_PROMPT),
-        ("human", "{question}"),
-    ])
-    chain = prompt | llm | StrOutputParser()
+    chain = _build_rag_chain(streaming=True)
 
     answer_text = ""
     try:
@@ -623,22 +655,7 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     elapsed = round((time.time() - start) * 1000)
 
     # 6. Format sources
-    sources = [
-        {
-            "source": chunk.document.document_name,
-            "page": chunk.page,
-            "score": round(float(chunk.rerank_score), 6) if hasattr(chunk, "rerank_score") else (
-                round(float(chunk.rrf_score), 6) if hasattr(chunk, "rrf_score") else (
-                    round(float(1.0 - chunk.distance), 4) if hasattr(chunk, "distance") else None
-                )
-            ),
-            "excerpt": chunk.chunk_text[:200],
-            "source_type": (chunk.metadata or {}).get("source_type"),
-            "image_ref": (chunk.metadata or {}).get("image_ref"),
-            "ocr_confidence": (chunk.metadata or {}).get("ocr_confidence"),
-        }
-        for chunk in chunks
-    ]
+    sources = _format_sources(chunks)
 
     if _is_query_stopped(query_id):
         return
@@ -651,18 +668,7 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     query.save(update_fields=["status", "response_time_ms", "current_step", "updated_at"])
 
     # 8. Record token usage & request log
-    input_tokens = estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\n{question}")
-    output_tokens = estimate_tokens(answer_text)
-    record_token_usage(query.user, input_tokens=input_tokens, output_tokens=output_tokens)
-    record_request_log(
-        user=query.user,
-        endpoint="/api/ask/stream/",
-        query=query,
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
-        status_code=200,
-        response_time_ms=elapsed,
-    )
+    _record_query_metrics(query, context, question, answer_text, "/api/ask/stream/", elapsed)
 
     yield {
         "type": "done",

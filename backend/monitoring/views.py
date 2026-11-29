@@ -17,12 +17,12 @@ from rest_framework.renderers import JSONRenderer
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from core.renderers import ServerSentEventRenderer
+from core.renderers import ServerSentEventRenderer, sse_streaming_response
 from . import config
 from .models import UserRequestLog, UserTokenUsage
 from .permissions import IsAdminUserRole
 from .serializers import UserRequestLogSerializer, UserTokenUsageSerializer
-from .services import get_user_usage_summary
+from .services import get_user_usage_summary, get_aggregated_token_usage_summary
 
 logger = logging.getLogger(__name__)
 
@@ -65,10 +65,7 @@ class MyTokenUsageStreamView(APIView):
             except (GeneratorExit, ConnectionResetError, BrokenPipeError):
                 logger.info("Client disconnected from my-summary stream for user %s", user.id)
 
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
+        return sse_streaming_response(event_stream())
 
 
 class TokenUsageSummaryView(APIView):
@@ -115,53 +112,8 @@ class TokenUsageSummaryView(APIView):
         if user_id:
             qs = qs.filter(user_id=user_id)
 
-        aggregates = qs.aggregate(
-            total_input=Sum("input_tokens"),
-            total_output=Sum("output_tokens"),
-            total_all=Sum("total_tokens"),
-            total_reqs=Sum("request_count"),
-            active_users=Count("user", distinct=True),
-        )
-
-        total_input = aggregates["total_input"] or 0
-        total_output = aggregates["total_output"] or 0
-        total_all = aggregates["total_all"] or 0
-        total_reqs = aggregates["total_reqs"] or 0
-        active_users = aggregates["active_users"] or 0
-
-        # Detail per user
-        user_usages = []
-        for usage in qs.order_by("-total_tokens"):
-            input_pct = min(100.0, round((usage.input_tokens / config.DAILY_TOKEN_LIMIT_INPUT) * 100, 1))
-            output_pct = min(100.0, round((usage.output_tokens / config.DAILY_TOKEN_LIMIT_OUTPUT) * 100, 1))
-            user_usages.append({
-                "user_id": usage.user_id,
-                "username": usage.user.username,
-                "email": usage.user.email,
-                "role": usage.user.role,
-                "date": str(usage.date),
-                "input_tokens": usage.input_tokens,
-                "output_tokens": usage.output_tokens,
-                "total_tokens": usage.total_tokens,
-                "request_count": usage.request_count,
-                "input_percentage": input_pct,
-                "output_percentage": output_pct,
-            })
-
-        return Response({
-            "date": date_str or str(today),
-            "total_input_tokens": total_input,
-            "total_output_tokens": total_output,
-            "total_tokens": total_all,
-            "total_requests": total_reqs,
-            "active_users_count": active_users,
-            "limits": {
-                "requests_per_minute": config.RATE_LIMIT_REQUESTS_PER_MINUTE,
-                "daily_token_limit_input": config.DAILY_TOKEN_LIMIT_INPUT,
-                "daily_token_limit_output": config.DAILY_TOKEN_LIMIT_OUTPUT,
-            },
-            "users": user_usages,
-        })
+        summary = get_aggregated_token_usage_summary(qs, date_str or str(today))
+        return Response(summary)
 
 
 class MonitoringChartsView(APIView):
@@ -320,7 +272,4 @@ class QueryLogsStreamView(APIView):
                 yield ": keep-alive\n\n"
                 time.sleep(1.5)
 
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
+        return sse_streaming_response(event_stream())

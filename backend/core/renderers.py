@@ -3,7 +3,16 @@ renderers.py — Custom DRF renderers for Lumina.
 """
 
 import json
+from django.http import StreamingHttpResponse
 from rest_framework.renderers import BaseRenderer
+
+
+def sse_streaming_response(generator) -> StreamingHttpResponse:
+    """Helper untuk membungkus SSE generator ke dalam StreamingHttpResponse dengan header standar anti-buffering."""
+    response = StreamingHttpResponse(generator, content_type="text/event-stream")
+    response["Cache-Control"] = "no-cache"
+    response["X-Accel-Buffering"] = "no"
+    return response
 
 
 class ServerSentEventRenderer(BaseRenderer):

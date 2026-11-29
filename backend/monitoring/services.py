@@ -9,7 +9,7 @@ from datetime import timedelta
 from typing import Any
 
 from django.db import transaction
-from django.db.models import F
+from django.db.models import F, Sum, Count
 from django.utils import timezone
 
 from . import config
@@ -253,5 +253,58 @@ def get_user_usage_summary(user: Any) -> dict[str, Any]:
             "daily_token_limit_output": config.DAILY_TOKEN_LIMIT_OUTPUT,
         },
     }
+
+
+def get_aggregated_token_usage_summary(qs: Any, date_label: str) -> dict[str, Any]:
+    """Agregasikan penggunaan token lintas pengguna untuk laporan ringkasan monitoring admin."""
+    aggregates = qs.aggregate(
+        total_input=Sum("input_tokens"),
+        total_output=Sum("output_tokens"),
+        total_all=Sum("total_tokens"),
+        total_reqs=Sum("request_count"),
+        active_users=Count("user", distinct=True),
+    )
+
+    user_usages = []
+    for usage in qs.order_by("-total_tokens"):
+        input_pct = (
+            min(100.0, round((usage.input_tokens / config.DAILY_TOKEN_LIMIT_INPUT) * 100, 1))
+            if config.DAILY_TOKEN_LIMIT_INPUT > 0
+            else 0.0
+        )
+        output_pct = (
+            min(100.0, round((usage.output_tokens / config.DAILY_TOKEN_LIMIT_OUTPUT) * 100, 1))
+            if config.DAILY_TOKEN_LIMIT_OUTPUT > 0
+            else 0.0
+        )
+        user_usages.append({
+            "user_id": usage.user_id,
+            "username": usage.user.username,
+            "email": usage.user.email,
+            "role": usage.user.role,
+            "date": str(usage.date),
+            "input_tokens": usage.input_tokens,
+            "output_tokens": usage.output_tokens,
+            "total_tokens": usage.total_tokens,
+            "request_count": usage.request_count,
+            "input_percentage": input_pct,
+            "output_percentage": output_pct,
+        })
+
+    return {
+        "date": date_label,
+        "total_input_tokens": aggregates["total_input"] or 0,
+        "total_output_tokens": aggregates["total_output"] or 0,
+        "total_tokens": aggregates["total_all"] or 0,
+        "total_requests": aggregates["total_reqs"] or 0,
+        "active_users_count": aggregates["active_users"] or 0,
+        "limits": {
+            "requests_per_minute": config.RATE_LIMIT_REQUESTS_PER_MINUTE,
+            "daily_token_limit_input": config.DAILY_TOKEN_LIMIT_INPUT,
+            "daily_token_limit_output": config.DAILY_TOKEN_LIMIT_OUTPUT,
+        },
+        "users": user_usages,
+    }
+
 
 

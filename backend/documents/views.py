@@ -10,7 +10,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from core.models import Document, Chunk, IngestLog
-from core.renderers import ServerSentEventRenderer
+from core.renderers import ServerSentEventRenderer, sse_streaming_response
 from .serializers import DocumentSerializer, ChunkSerializer, IngestLogSerializer, DocumentPagination
 
 
@@ -259,7 +259,4 @@ class DocumentStreamView(APIView):
                 yield ": keep-alive\n\n"
                 time.sleep(1.5)
 
-        response = StreamingHttpResponse(event_stream(), content_type="text/event-stream")
-        response["Cache-Control"] = "no-cache"
-        response["X-Accel-Buffering"] = "no"
-        return response
+        return sse_streaming_response(event_stream())

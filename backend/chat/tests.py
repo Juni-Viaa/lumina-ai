@@ -5,32 +5,16 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from core.models import Conversation, Query
+from core.tests import BaseUserTestCase
 
 User = get_user_model()
 
 
-class ConversationAccessControlTestCase(TestCase):
+class ConversationAccessControlTestCase(BaseUserTestCase):
     """Pengujian hak akses conversation: user hanya melihat milik sendiri, admin juga tidak boleh."""
 
     def setUp(self):
-        self.admin = User.objects.create_user(
-            email="admin@example.com",
-            username="admin",
-            password="password123",
-            role=User.Role.ADMIN,
-        )
-        self.user_a = User.objects.create_user(
-            email="usera@example.com",
-            username="usera",
-            password="password123",
-            role=User.Role.MAHASISWA,
-        )
-        self.user_b = User.objects.create_user(
-            email="userb@example.com",
-            username="userb",
-            password="password123",
-            role=User.Role.MAHASISWA,
-        )
+        super().setUp()
         self.conv_a = Conversation.objects.create(user=self.user_a, title="Conversation A")
         self.conv_b = Conversation.objects.create(user=self.user_b, title="Conversation B")
         self.client = APIClient()

@@ -75,8 +75,7 @@ GEMINI_VISION_MAX_TOKENS = int(os.getenv("GEMINI_VISION_MAX_TOKENS", "768"))
 VISION_CONTEXT_MAX_CHARS = int(os.getenv("VISION_CONTEXT_MAX_CHARS", "3000"))
 
 # ── RAG system prompt ──────────────────────────────────────────────────────────
-RAG_SYSTEM_PROMPT = """
-Kamu adalah asisten akademik bernama Lumina yang membantu menjawab pertanyaan berdasarkan dokumen yang diunggah pengguna.
+RAG_SYSTEM_PROMPT = """Kamu adalah asisten akademik bernama Lumina yang membantu menjawab pertanyaan berdasarkan dokumen yang diunggah pengguna.
 
 TUJUAN
 Memberikan jawaban yang akurat, lengkap, konsisten, dan mudah dipahami berdasarkan informasi yang terdapat pada dokumen.
