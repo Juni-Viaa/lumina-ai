@@ -70,17 +70,19 @@ Docker & Docker Compose (frontend, backend, PostgreSQL), Git/GitHub, VS Code.
 lumina/
 ├── backend/
 │   ├── accounts/              # Django APP — autentikasi & manajemen user (custom User model berbasis email, role mahasiswa/admin)
-│   ├── chat/                  # Django APP — API chat & Q&A (AskView, AskStreamView, Query/Answer/History/Conversation ViewSets, SSE streaming)
-│   ├── core/                  # Django APP — model data tunggal untuk seluruh proyek (User, Document, Chunk, Query, Answer, History, IngestLog, Conversation) + migrations/
-│   ├── documents/             # Django APP — API dokumen (Document/Chunk/IngestLog ViewSets, ringkasan statistik, visual OCR/Vision, SSE stream status)
-│   ├── evaluation/            # Django APP — evaluasi RAG (golden_cases.json, manajemen tes evaluasi)
-│   ├── ingest/                # Django APP — pipeline RAG penuh: ingest (load → preprocess → chunk → embed → persist), retrieval (pgvector dense + PostgreSQL FTS sparse + RRF fusion), reranking (BGE), OCR, Vision, generasi jawaban Gemini
-│   ├── lumina/                # Django PROJECT config — settings.py, urls.py, asgi.py, wsgi.py, celery.py, middleware/ (bukan app Django)
+│   ├── chat/                  # Django APP — API chat & Q&A + tests/ (test_conversations.py, test_stream_views.py)
+│   ├── core/                  # Django APP — model data tunggal + tests/helpers.py (BaseUserTestCase bersama, bukan test)
+│   ├── documents/             # Django APP — API dokumen + tests/ (test_access_control.py, test_visual.py)
+│   ├── evaluation/            # Django APP — evaluasi RAG + tests/test_terms.py
+│   ├── ingest/                # Django APP — pipeline RAG penuh + tests/ (helpers.py, test_services.py, test_ingest_integration.py, test_views.py, test_retrieval.py, test_serializers.py, test_reranker.py, test_ocr.py)
+│   ├── lumina/                # Django PROJECT config — settings/ (base/development/production), urls.py, asgi.py, wsgi.py, celery.py (bukan app Django)
+│   ├── monitoring/            # Django APP — monitoring token usage/rate limit + tests/ (4 file test)
 │   ├── models/                # (kosong) cadangan untuk cache model embedding / HuggingFace di host — tidak berisi kode Python
-│   ├── tests/                 # Tes integrasi backend (subfolder: integration/)
-│   ├── tools/                 # Alat bantu backend (security_tests.py)
+│   ├── tests/                 # Suite integrasi lintas app (__init__.py, integration/)
+│   ├── tools/                 # Alat bantu backend (security_tests.py — probe manual, BUKAN test otomatis)
 │   ├── vectorstore/           # (kosong) cadangan untuk vektor store terpisah — logika vektor saat ini ada di ingest/retrieval.py dan ingest/services.py
 │   ├── manage.py
+│   ├── pytest.ini             # Konfigurasi runner test (DJANGO_SETTINGS_MODULE=lumina.settings, python_files=test_*.py)
 │   ├── Dockerfile
 │   ├── entrypoint.sh
 │   ├── requirements.txt
@@ -97,7 +99,6 @@ lumina/
 │   ├── hooks/                 # Custom React hooks (useChatMessages, useSendMessage, useSSE, useConversations, useAutoScroll)
 │   ├── lib/                   # Layer API client terpusat (api.ts, auth.ts, utils.ts) — semua panggilan backend lewat sini
 │   ├── public/
-│   ├── tests/                 # Tes frontend (phase1-check s.d. phase5-check, markdown-inline-check, skeleton-check)
 │   ├── types/                 # Definisi tipe TypeScript (chat.ts)
 │   ├── AGENTS.md              # Aturan agent khusus scope frontend (lebih spesifik dari file ini)
 │   └── CLAUDE.md              # Referensi ke AGENTS.md
@@ -160,9 +161,10 @@ lumina/
 
 Sebelum menyatakan sebuah task selesai, agent harus:
 1. Memastikan backend Django tidak error saat `python manage.py check` / migrations applied dengan bersih.
-2. Memastikan frontend build tanpa error TypeScript/ESLint (`next build` atau `next lint`).
-3. Untuk perubahan pipeline RAG, jika memungkinkan jalankan skrip evaluasi yang relevan (Recall@K, Faithfulness, dll.) untuk memastikan tidak ada regresi kualitas retrieval/jawaban.
-4. Tidak meninggalkan `print()`/`console.log()` debug yang tidak perlu di kode final.
+2. Menjalankan seluruh test backend dengan `cd backend && python -m pytest` (konfigurasi di `backend/pytest.ini`). Test retrieval memakai PostgreSQL + pgvector, jadi service `postgres` dari `docker-compose.yml` harus aktif — **jangan** mengganti DB test ke SQLite. `python manage.py test <app>` tetap tersedia untuk test bergaya Django per-app.
+3. Memastikan frontend build tanpa error TypeScript/ESLint (`next build` atau `next lint`).
+4. Untuk perubahan pipeline RAG, jika memungkinkan jalankan skrip evaluasi yang relevan (Recall@K, Faithfulness, dll.) untuk memastikan tidak ada regresi kualitas retrieval/jawaban.
+5. Tidak meninggalkan `print()`/`console.log()` debug yang tidak perlu di kode final.
 
 ---
 

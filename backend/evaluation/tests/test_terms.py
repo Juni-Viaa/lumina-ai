@@ -1,6 +1,6 @@
 from django.test import SimpleTestCase
 
-from .management.commands.evaluate_rag import contains_all_terms
+from ..management.commands.evaluate_rag import contains_all_terms
 
 
 class GoldenCaseTermTests(SimpleTestCase):

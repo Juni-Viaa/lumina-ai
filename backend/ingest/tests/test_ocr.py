@@ -8,7 +8,7 @@ from django.test import SimpleTestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
 from langchain_core.documents import Document
 
-from .services import (
+from ..services import (
     _load_document,
     _load_docx_hybrid,
     _load_pdf_hybrid,
@@ -17,9 +17,9 @@ from .services import (
     _pdf_pages_requiring_ocr,
     _preprocess_documents,
 )
-from .ocr_service import _analyze_pdf_image_regions, _poppler_path, ocr_pdf_pages
-from .serializers import IngestUploadSerializer
-from .vision_service import (
+from ..ocr_service import _analyze_pdf_image_regions, _poppler_path, ocr_pdf_pages
+from ..serializers import IngestUploadSerializer
+from ..vision_service import (
     VisualAnalysis,
     _parse_visual_analysis,
     analyze_image,

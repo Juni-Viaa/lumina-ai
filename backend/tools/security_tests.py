@@ -2,6 +2,10 @@
 """
 Security testing utilities untuk Phase 3.
 
+PERHATIAN: ini adalah probe manual yang menembak endpoint live dan membuat
+user uji sungguhan di server. JANGAN dijalankan terhadap lingkungan produksi.
+Bukan merupakan test otomatis — tidak dikumpulkan oleh pytest.
+
 Usage:
     python backend/tools/security_tests.py
 

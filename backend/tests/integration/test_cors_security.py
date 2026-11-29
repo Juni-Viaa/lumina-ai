@@ -25,13 +25,25 @@ def client():
 
 @pytest.fixture
 def create_user(db):
-    """Create test user."""
+    """Create test user yang sudah terverifikasi (syarat login)."""
     user = User.objects.create_user(
         email="test@example.com",
         username="testuser",
         password="testpass123",
+        is_active=True,
     )
+    user.email_verified_at = timezone.now()
+    user.save(update_fields=["email_verified_at"])
     return user
+
+
+@pytest.fixture
+def active_session(create_user):
+    """Create active session untuk test user."""
+    return Session.objects.create(
+        user=create_user,
+        expires_at=timezone.now() + timedelta(days=7),
+    )
 
 
 class TestCORSSettings:
@@ -48,11 +60,10 @@ class TestCORSSettings:
         """Test CORS_ALLOW_CREDENTIALS is True."""
         assert settings.CORS_ALLOW_CREDENTIALS == True
 
-    def test_cors_expose_headers(self, db):
-        """Test CORS_EXPOSE_HEADERS includes Content-Type and X-CSRFToken."""
-        assert hasattr(settings, "CORS_EXPOSE_HEADERS")
-        assert "Content-Type" in settings.CORS_EXPOSE_HEADERS
-        assert "X-CSRFToken" in settings.CORS_EXPOSE_HEADERS
+    def test_frontend_csrf_contract(self, db):
+        """Frontend membaca CSRF dari cookie (HTTPOnly=False), bukan dari header CORS."""
+        assert settings.CSRF_COOKIE_HTTPONLY is False
+        assert settings.SESSION_COOKIE_HTTPONLY is True
 
 
 class TestCSRFSettings:
@@ -86,9 +97,10 @@ class TestXSSProtection:
             password="testpass123",
         )
         
-        # Verify username stored safely (truncated)
+        # Verify username stored safely: terpotong sesuai max_length dan baris tetap ada
         assert user.username == username_attempt[:20]
-        assert "DROP TABLE" not in user.username
+        assert len(user.username) <= User._meta.get_field("username").max_length
+        assert User.objects.filter(pk=user.pk).exists()
 
     def test_script_tags_escaped_in_response(self, client, create_user, active_session, db):
         """Test script tags are escaped in HTML responses."""
@@ -113,7 +125,7 @@ class TestCSRFAttackSimulation:
         response = client.get("/api/auth/csrf/")
         assert response.status_code == 200
 
-    def test_same_origin_request_with_csrf(self, client, db):
+    def test_same_origin_request_with_csrf(self, client, create_user, db):
         """Test same-origin request with valid CSRF token."""
         # Get CSRF token
         response = client.get("/api/auth/csrf/")
@@ -141,10 +153,8 @@ class TestSessionHijackingPrevention:
         session_key = str(active_session.session_key)
         
         # Session is in cookie, not URL
-        response = client.get(
-            "/api/auth/me/",
-            cookies={"lumina_session": session_key},
-        )
+        client.cookies["lumina_session"] = session_key
+        response = client.get("/api/auth/me/")
         
         assert response.status_code == 200
         # Session key not in response
@@ -181,7 +191,7 @@ class TestSessionHijackingPrevention:
 class TestHTTPOnlyCookieEnforcement:
     """Verify HttpOnly cookie is enforced."""
 
-    def test_cookie_httponly_flag(self, client, db):
+    def test_cookie_httponly_flag(self, client, create_user, db):
         """Test session cookie has HttpOnly flag."""
         response = client.post(
             "/api/auth/login/",
@@ -191,10 +201,10 @@ class TestHTTPOnlyCookieEnforcement:
             }),
             content_type="application/json",
         )
-        
-        if "lumina_session" in response.cookies:
-            cookie = response.cookies["lumina_session"]
-            assert cookie["httponly"] == True
+
+        assert response.status_code == 200
+        assert "lumina_session" in response.cookies
+        assert response.cookies["lumina_session"]["httponly"] is True
 
 
 if __name__ == "__main__":
