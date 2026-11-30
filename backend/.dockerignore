@@ -19,10 +19,12 @@ env.bak/
 venv.bak/
 
 # Django & Media / Local Storage
+# PERHATIAN: `documents/` adalah app Django (terdaftar di INSTALLED_APPS),
+# BUKAN folder upload. Folder upload ada di `media/documents/` (sudah dikecualikan
+# oleh `media/`). Jangan mengecualikan package app dari build context.
 staticfiles/
 media/
 media_test/
-documents/
 vectorstore/
 models/
 db.sqlite3

@@ -39,6 +39,12 @@ RUN --mount=type=cache,target=/root/.cache/pip \
 # Copy the rest of the application
 COPY . .
 
+# Guard: pastikan semua package app lokal ikut ter-salin ke image.
+# Menjaga agar kesalahan .dockerignore terdeteksi saat build, bukan saat runtime.
+RUN for app in accounts core documents chat ingest monitoring lumina; do \
+      test -f "/app/$app/__init__.py" || { echo "Missing Django app package in image: $app" >&2; exit 1; }; \
+    done
+
 # Copy warmup script and entrypoint
 COPY warmup.py .
 COPY entrypoint.sh .
