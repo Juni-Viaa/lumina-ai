@@ -28,7 +28,7 @@ fi
 echo "=== [4/7] Siapkan sertifikat placeholder (jika belum ada) ==="
 # Nginx tidak bisa start tanpa file certificate. Buat self-signed sementara,
 # nanti diganti certbot melalui renew_ssl.sh / certonly webroot.
-for domain in lumina.example.com api.lumina.example.com; do
+for domain in lumina-ai.my.id api.lumina-ai.my.id; do
     cert_dir="deploy/nginx/ssl/$domain"
     if [ ! -f "$cert_dir/fullchain.pem" ]; then
         mkdir -p "$cert_dir"
@@ -58,5 +58,5 @@ echo "  $COMPOSE exec backend python manage.py collectstatic --noinput --clear"
 echo ""
 echo "Lalu pasang SSL asli dengan:"
 echo "  sudo certbot certonly --webroot -w /opt/lumina/deploy/nginx/certbot \\"
-echo "    -d lumina.example.com -d www.lumina.example.com -d api.lumina.example.com"
+echo "    -d lumina-ai.my.id -d www.lumina-ai.my.id -d api.lumina-ai.my.id"
 echo "  /opt/lumina/deploy/scripts/renew_ssl.sh"

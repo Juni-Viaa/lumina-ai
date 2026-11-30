@@ -5,19 +5,22 @@
 # =============================================================================
 set -e
 
-LE_DIR="/etc/letsencrypt/live"
+LE_CERT_DIR="/etc/letsencrypt/live/lumina-ai.my.id"
 NGINX_SSL="/opt/lumina/deploy/nginx/ssl"
 
-for domain in lumina.example.com api.lumina.example.com; do
-    if [ -d "$LE_DIR/$domain" ]; then
-        mkdir -p "$NGINX_SSL/$domain"
-        cp "$LE_DIR/$domain/fullchain.pem" "$NGINX_SSL/$domain/fullchain.pem"
-        cp "$LE_DIR/$domain/privkey.pem"   "$NGINX_SSL/$domain/privkey.pem"
-        echo "[$(date)] Sertifikat disalin: $domain"
-    else
-        echo "[$(date)] WARNING: sertifikat tidak ditemukan untuk $domain"
-    fi
-done
+# Certbot menyimpan SATU sertifikat SAN di folder domain pertama.
+# Salin sertifikat yang sama ke kedua mount Nginx (frontend & API).
+if [ -d "$LE_CERT_DIR" ]; then
+    for target in lumina-ai.my.id api.lumina-ai.my.id; do
+        mkdir -p "$NGINX_SSL/$target"
+        cp "$LE_CERT_DIR/fullchain.pem" "$NGINX_SSL/$target/fullchain.pem"
+        cp "$LE_CERT_DIR/privkey.pem"   "$NGINX_SSL/$target/privkey.pem"
+        echo "[$(date)] Sertifikat disalin: $target"
+    done
+else
+    echo "[$(date)] ERROR: sertifikat tidak ditemukan di $LE_CERT_DIR"
+    exit 1
+fi
 
 docker compose -f /opt/lumina/deploy/docker-compose.prod.yml restart nginx
 echo "[$(date)] Nginx di-restart."

@@ -119,8 +119,8 @@ services:
       context: ../frontend
       dockerfile: Dockerfile.prod
       args:
-        NEXT_PUBLIC_API_URL: https://api.lumina.example.com
-        NEXT_PUBLIC_API_BASE_URL: https://api.lumina.example.com/api
+        NEXT_PUBLIC_API_URL: https://api.lumina-ai.my.id
+        NEXT_PUBLIC_API_BASE_URL: https://api.lumina-ai.my.id/api
     container_name: lumina-frontend
     restart: unless-stopped
     expose:

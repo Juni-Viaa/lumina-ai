@@ -42,8 +42,8 @@ docker compose -f deploy/docker-compose.prod.yml exec backend python manage.py c
 ```bash
 sudo certbot certonly --webroot \
   -w /opt/lumina/deploy/nginx/certbot \
-  -d lumina.example.com -d www.lumina.example.com -d api.lumina.example.com \
-  --email admin@lumina.example.com --agree-tos --no-eff-email
+  -d lumina-ai.my.id -d www.lumina-ai.my.id -d api.lumina-ai.my.id \
+  --email admin@lumina-ai.my.id --agree-tos --no-eff-email
 
 sudo /opt/lumina/deploy/scripts/renew_ssl.sh
 ```
@@ -64,9 +64,9 @@ cd /opt/lumina
 
 | Endpoint | Expected |
 |----------|----------|
-| `https://lumina.example.com` | Halaman login frontend |
-| `https://api.lumina.example.com/health` | `{"status":"ok"}` |
-| `https://api.lumina.example.com/admin/` | Django admin |
+| `https://lumina-ai.my.id` | Halaman login frontend |
+| `https://api.lumina-ai.my.id/health` | `{"status":"ok"}` |
+| `https://api.lumina-ai.my.id/admin/` | Django admin |
 | Upload dokumen + chat streaming | SSE realtime |
 
 ```bash
