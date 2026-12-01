@@ -193,8 +193,10 @@ EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 CELERY_BROKER_URL = _get_env_or_raise("CELERY_BROKER_URL", " (Redis URL required for background tasks)")
 CELERY_RESULT_BACKEND = os.environ.get("CELERY_RESULT_BACKEND", CELERY_BROKER_URL)
 CELERY_TASK_TRACK_STARTED = True
-CELERY_TASK_TIME_LIMIT = int(os.environ.get("CELERY_TASK_TIME_LIMIT", "1800"))
-CELERY_TASK_SOFT_TIME_LIMIT = int(os.environ.get("CELERY_TASK_SOFT_TIME_LIMIT", "1500"))
+# OCR + embedding can be slow on CPU. Leave enough headroom so a large but
+# finite document is not killed mid-pipeline (which leaves no error log).
+CELERY_TASK_TIME_LIMIT = int(os.environ.get("CELERY_TASK_TIME_LIMIT", "3600"))
+CELERY_TASK_SOFT_TIME_LIMIT = int(os.environ.get("CELERY_TASK_SOFT_TIME_LIMIT", "3300"))
 
 # ── Default primary key field type ──────────────────────────────────────────
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

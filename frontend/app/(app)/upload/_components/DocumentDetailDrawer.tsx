@@ -71,6 +71,7 @@ export default function DocumentDetailDrawer({
     const [copiedChunkId, setCopiedChunkId] = useState<number | null>(null);
     const [chunkSearch, setChunkSearch] = useState("");
     const [isReIngesting, setIsReIngesting] = useState(false);
+    const documentId = doc?.id;
 
     const handleClose = useCallback(() => {
         onClose();
@@ -124,6 +125,33 @@ export default function DocumentDetailDrawer({
             clearTimeout(timeout);
         };
     }, [isOpen, doc, activeTab]);
+
+    // Celery keeps appending ingest logs while a document is processing.
+    // Refresh the list so users see progress without reopening the drawer.
+    useEffect(() => {
+        if (!isOpen || !documentId || activeTab !== "logs") return;
+        let active = true;
+
+        const refreshLogs = async () => {
+            try {
+                const res = await api.get<{ results: IngestLogItem[] }>(
+                    `/documents/${documentId}/ingest_logs/`,
+                );
+                if (active) setLogs(Array.isArray(res?.results) ? res.results : []);
+            } catch {
+                // Keep the last good snapshot on transient failures.
+            }
+        };
+
+        const interval = setInterval(() => {
+            void refreshLogs();
+        }, 3000);
+
+        return () => {
+            active = false;
+            clearInterval(interval);
+        };
+    }, [isOpen, documentId, activeTab]);
 
     const handleCopy = async (id: number, text: string) => {
         try {

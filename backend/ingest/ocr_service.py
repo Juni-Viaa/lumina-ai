@@ -10,7 +10,7 @@ import os
 import tempfile
 from hashlib import sha256
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from ingest import config
 
@@ -152,6 +152,7 @@ def ocr_pdf_pages(
     page_numbers: list[int] | None = None,
     analyze_visuals: bool = False,
     page_contexts: dict[int, str] | None = None,
+    progress_callback: Callable[[int, int], None] | None = None,
 ) -> list[dict]:
     """
     Jalankan OCR pada halaman PDF tertentu.
@@ -172,6 +173,15 @@ def ocr_pdf_pages(
 
         page_numbers = list(range(len(PdfReader(str(file_path)).pages)))
 
+    ordered_pages = sorted(set(page_numbers))
+    total_pages = len(ordered_pages)
+
+    def report_progress(done: int) -> None:
+        """Report per-page progress to logs and an optional callback."""
+        logger.info("OCR PDF progress: %d/%d pages from %s", done, total_pages, file_path.name)
+        if progress_callback is not None:
+            progress_callback(done, total_pages)
+
     all_results: list[dict] = []
     pdf_reader = None
     if analyze_visuals and config.VISION_ENABLED and config.GEMINI_API_KEY:
@@ -182,7 +192,7 @@ def ocr_pdf_pages(
         except Exception:
             logger.exception("Could not inspect PDF images in %s; using full-page Vision", file_path.name)
     with tempfile.TemporaryDirectory(prefix="lumina-ocr-") as temp_dir:
-        for page_index in sorted(set(page_numbers)):
+        for page_index in ordered_pages:
             images = convert_from_path(
                 str(file_path),
                 dpi=config.OCR_PDF_DPI,
@@ -191,6 +201,7 @@ def ocr_pdf_pages(
                 poppler_path=_poppler_path(),
             )
             if not images:
+                report_progress(len(all_results))
                 continue
 
             temp_path = Path(temp_dir) / f"page-{page_index + 1}.png"
@@ -225,6 +236,7 @@ def ocr_pdf_pages(
                 "visual_analysis": visual_analysis,
                 "visual_regions": visual_regions,
             })
+            report_progress(len(all_results))
 
     logger.info("OCR PDF: %d pages processed from %s",
                 len(all_results), file_path.name)

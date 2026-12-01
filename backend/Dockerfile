@@ -9,7 +9,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     TRANSFORMERS_CACHE=/app/models/huggingface/hub \
     SENTENCE_TRANSFORMERS_HOME=/app/models/sentence_transformers \
     TORCH_HOME=/app/models/torch \
-    EMBEDDING_MODEL_CACHE_DIR=/app/models
+    EMBEDDING_MODEL_CACHE_DIR=/app/models \
+    PADDLE_PDX_CACHE_HOME=/app/models/paddlex \
+    PADDLE_PDX_DISABLE_MODEL_SOURCE_CHECK=True \
+    CCACHE_DIR=/app/models/ccache
 
 # Install system dependencies (psycopg2, build tools, OpenCV, Poppler, libmagic)
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -21,6 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libice6 \
     poppler-utils \
     libmagic1 \
+    ccache \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

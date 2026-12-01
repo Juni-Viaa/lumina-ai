@@ -68,6 +68,8 @@ services:
       SENTENCE_TRANSFORMERS_HOME: /app/models/sentence_transformers
       TORCH_HOME: /app/models/torch
       EMBEDDING_MODEL_CACHE_DIR: /app/models
+      PADDLE_PDX_CACHE_HOME: /app/models/paddlex
+      CCACHE_DIR: /app/models/ccache
       HF_HUB_ENABLE_HF_TRANSFER: "0"
       HF_HUB_DISABLE_XET: "1"
       RUN_WARMUP: "1"
@@ -108,6 +110,8 @@ services:
       SENTENCE_TRANSFORMERS_HOME: /app/models/sentence_transformers
       TORCH_HOME: /app/models/torch
       EMBEDDING_MODEL_CACHE_DIR: /app/models
+      PADDLE_PDX_CACHE_HOME: /app/models/paddlex
+      CCACHE_DIR: /app/models/ccache
       HF_HUB_ENABLE_HF_TRANSFER: "0"
       HF_HUB_DISABLE_XET: "1"
       RUN_WARMUP: "1"
@@ -148,6 +152,8 @@ services:
       SENTENCE_TRANSFORMERS_HOME: /app/models/sentence_transformers
       TORCH_HOME: /app/models/torch
       EMBEDDING_MODEL_CACHE_DIR: /app/models
+      PADDLE_PDX_CACHE_HOME: /app/models/paddlex
+      CCACHE_DIR: /app/models/ccache
       HF_HUB_ENABLE_HF_TRANSFER: "0"
       HF_HUB_DISABLE_XET: "1"
     depends_on:
