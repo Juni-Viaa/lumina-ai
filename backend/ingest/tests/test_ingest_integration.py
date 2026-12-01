@@ -119,6 +119,7 @@ class IngestIntegrationTest(TestCase):
         # 3. Verify IngestLog entries generated across all steps
         steps = list(IngestLog.objects.filter(document=doc).values_list("step", flat=True))
         self.assertIn("copy", steps)
+        self.assertIn("extract", steps)
         self.assertIn("load", steps)
         self.assertIn("preprocess", steps)
         self.assertIn("chunk", steps)

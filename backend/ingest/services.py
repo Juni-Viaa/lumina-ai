@@ -17,6 +17,7 @@ from io import BytesIO
 from pathlib import Path
 from typing import Any
 
+from celery.exceptions import SoftTimeLimitExceeded
 from django.contrib.postgres.search import SearchVector
 from django.db import transaction
 from django.utils import timezone
@@ -180,6 +181,13 @@ def _load_document(file_path: Path, document_id: int | None, session_id: str | N
     """Load a PDF/DOCX/TXT/image file into LangChain Documents.
     Image files use OCR via PaddleOCR when is_ocr=True."""
     suffix = file_path.suffix.lower()
+    _log_ingest(
+        document_id,
+        "extract",
+        f"Mulai ekstraksi teks dari {file_path.name} ({suffix.lstrip('.') or 'tanpa ekstensi'})",
+        session_id,
+        metadata={"source_file": file_path.name, "suffix": suffix, "is_ocr": is_ocr},
+    )
     image_ext = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
 
     if is_ocr or suffix in image_ext:
@@ -436,9 +444,51 @@ def _load_pdf_hybrid(
         doc.metadata["source_type"] = "document_text"
 
     selected_pages = _pdf_pages_requiring_ocr(file_path, docs)
+    candidate_count = len(selected_pages)
+    page_limit = max(0, config.OCR_PDF_MAX_PAGES)
+    if page_limit and candidate_count > page_limit:
+        # Keep the pages with the least digital text first (most likely scans),
+        # then restore document order so citations stay coherent.
+        selected_pages = sorted(
+            sorted(selected_pages, key=lambda i: len(docs[i].page_content.strip()))[:page_limit]
+        )
+        _log_ingest(
+            document_id,
+            "ocr_limit",
+            f"OCR dibatasi {page_limit} halaman dari {candidate_count} kandidat (OCR_PDF_MAX_PAGES)",
+            session_id,
+            metadata={
+                "candidate_pages": candidate_count,
+                "selected_pages": len(selected_pages),
+                "limit": page_limit,
+            },
+        )
+
     if not selected_pages:
         _log_ingest(document_id, "load", f"Loaded {len(docs)} PDF page(s); OCR not required", session_id)
         return docs
+
+    _log_ingest(
+        document_id,
+        "ocr",
+        f"OCR dimulai untuk {len(selected_pages)} dari {len(docs)} halaman (DPI={config.OCR_PDF_DPI})",
+        session_id,
+        metadata={
+            "total_pages": len(docs),
+            "ocr_pages": selected_pages,
+            "dpi": config.OCR_PDF_DPI,
+        },
+    )
+
+    def report_ocr_progress(done: int, total: int) -> None:
+        """Persist per-page OCR progress so the UI never looks stalled."""
+        _log_ingest(
+            document_id,
+            "ocr_progress",
+            f"OCR halaman {done}/{total} selesai",
+            session_id,
+            metadata={"done": done, "total": total},
+        )
 
     from ingest.ocr_service import ocr_pdf_pages
 
@@ -451,6 +501,7 @@ def _load_pdf_hybrid(
                 index: docs[index].page_content
                 for index in selected_pages if index < len(docs)
             },
+            progress_callback=report_ocr_progress,
         )
     except Exception as exc:
         logger.error("PDF OCR failed for %s: %s", file_path.name, exc)
@@ -705,6 +756,16 @@ def run_ingest_pipeline(
             "file_path": str(dest),
         }
 
+    except SoftTimeLimitExceeded as exc:
+        # Celery raises this inside Python before the hard SIGKILL. Persist a
+        # failure now; after the hard kill no cleanup code can run at all.
+        logger.error("Ingest soft time limit exceeded for document_id=%s", document_id)
+        _mark_failed(
+            document_id,
+            session_id,
+            f"Ingest melebihi batas waktu pemrosesan: {exc}",
+        )
+        raise
     except Exception as exc:
         logger.exception("Ingest pipeline failed")
         _mark_failed(document_id, session_id, str(exc))

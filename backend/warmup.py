@@ -2,9 +2,11 @@
 warmup.py — Preload AI models at container startup.
 Run this before Django runserver / celery worker starts accepting requests.
 """
+import logging
 import os
 import sys
-import logging
+import tempfile
+from pathlib import Path
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
@@ -42,6 +44,30 @@ def warmup_models():
         # Fallback untuk CrossEncoder
         _ = reranker.predict([("warmup query", "warmup passage")])
     logger.info("Reranker model warmed up successfully")
+
+    # PaddleOCR lazily loads detection/recognition weights on first predict().
+    # Exercising it here makes the model ready in the parent process, so forked
+    # Celery workers inherit it instead of recompiling/reloading per task.
+    try:
+        warmup_ocr()
+    except Exception:
+        # Keep the service up: OCR can still initialise lazily on first task.
+        logger.exception("PaddleOCR warmup failed; OCR will retry on first task")
+
+
+def warmup_ocr() -> None:
+    """Load PaddleOCR and run a tiny prediction so all weights are materialised."""
+    from PIL import Image
+
+    from ingest.ocr_service import get_ocr_engine
+
+    logger.info("Warming up PaddleOCR engine")
+    engine = get_ocr_engine()
+    with tempfile.TemporaryDirectory(prefix="lumina-ocr-warmup-") as temp_dir:
+        image_path = Path(temp_dir) / "warmup.png"
+        Image.new("RGB", (64, 64), "white").save(image_path)
+        engine.predict(str(image_path))
+    logger.info("PaddleOCR warmed up successfully")
 
 
 if __name__ == "__main__":

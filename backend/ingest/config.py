@@ -73,6 +73,8 @@ VISION_ENABLED = os.getenv("VISION_ENABLED", "False").lower() == "true"
 GEMINI_VISION_MODEL = os.getenv("GEMINI_VISION_MODEL", GEMINI_MODEL)
 GEMINI_VISION_MAX_TOKENS = int(os.getenv("GEMINI_VISION_MAX_TOKENS", "768"))
 VISION_CONTEXT_MAX_CHARS = int(os.getenv("VISION_CONTEXT_MAX_CHARS", "3000"))
+# Avoid an unbounded Gemini call stalling the whole ingest task.
+GEMINI_VISION_TIMEOUT_SECONDS = float(os.getenv("GEMINI_VISION_TIMEOUT_SECONDS", "60"))
 
 # ── RAG system prompt ──────────────────────────────────────────────────────────
 RAG_SYSTEM_PROMPT = """Kamu adalah asisten akademik bernama Lumina yang membantu menjawab pertanyaan berdasarkan dokumen yang diunggah pengguna.
@@ -211,7 +213,11 @@ OCR_USE_TEXTLINE_ORIENTATION = os.getenv(
     "OCR_USE_TEXTLINE_ORIENTATION", "True"
 ).lower() == "true"
 OCR_PDF_MIN_TEXT_CHARS = int(os.getenv("OCR_PDF_MIN_TEXT_CHARS", "80"))
-OCR_PDF_DPI = int(os.getenv("OCR_PDF_DPI", "250"))
+# 180 DPI keeps scanned-text readable while roughly halving raster size vs 250 DPI.
+OCR_PDF_DPI = int(os.getenv("OCR_PDF_DPI", "180"))
+# Max number of OCR-ed PDF pages per document. 0 = unlimited.
+# Bounding this prevents a single document from exhausting the Celery time limit.
+OCR_PDF_MAX_PAGES = int(os.getenv("OCR_PDF_MAX_PAGES", "30"))
 VISION_PDF_MIN_IMAGE_PIXELS = int(os.getenv("VISION_PDF_MIN_IMAGE_PIXELS", "20000"))
 VISION_PDF_MAX_IMAGES_PER_PAGE = int(os.getenv("VISION_PDF_MAX_IMAGES_PER_PAGE", "4"))
 VISION_DOCX_MIN_IMAGE_PIXELS = int(os.getenv("VISION_DOCX_MIN_IMAGE_PIXELS", "20000"))

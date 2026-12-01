@@ -126,6 +126,7 @@ def analyze_image(
             google_api_key=config.GEMINI_API_KEY,
             temperature=0,
             max_output_tokens=config.GEMINI_VISION_MAX_TOKENS,
+            request_timeout=config.GEMINI_VISION_TIMEOUT_SECONDS,
             streaming=False,
         )
         response = model.with_structured_output(

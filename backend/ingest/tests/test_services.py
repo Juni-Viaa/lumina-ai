@@ -4,6 +4,7 @@ import tempfile
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
+from celery.exceptions import SoftTimeLimitExceeded
 from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.core.files.uploadedfile import SimpleUploadedFile
@@ -34,6 +35,7 @@ from ingest.services import (
     _copy_to_documents,
     _embed_and_persist,
     _load_document,
+    _load_pdf_hybrid,
     _log_ingest,
     _mark_failed,
     _mark_indexed,
@@ -111,6 +113,67 @@ class IngestServicesUnitTest(TestCase):
         doc.refresh_from_db()
         self.assertEqual(doc.status, DocumentModel.Status.INDEXED)
         self.assertTrue(IngestLog.objects.filter(document=doc, step="complete", status="success").exists())
+
+    @patch("ingest.services._load_document", side_effect=SoftTimeLimitExceeded("soft limit reached"))
+    def test_soft_time_limit_marks_failed_before_hard_kill(self, _load_mock):
+        pdf_path = Path(self.temp_dir) / "soft_limit.pdf"
+        pdf_path.write_bytes(SAMPLE_1PAGE_PDF_BYTES)
+        doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="soft_limit.pdf",
+            path_file=str(pdf_path),
+            file_type="pdf",
+            size=1024,
+            status=DocumentModel.Status.PROCESSING,
+        )
+
+        with self.assertRaises(SoftTimeLimitExceeded):
+            run_ingest_pipeline(
+                file_path=pdf_path,
+                original_filename="soft_limit.pdf",
+                document_id=doc.id,
+                user_id=self.user.id,
+                session_id="12345678-1234-5678-1234-567812345678",
+            )
+
+        doc.refresh_from_db()
+        self.assertEqual(doc.status, DocumentModel.Status.FAILED)
+        error_log = IngestLog.objects.get(document=doc, step="error")
+        self.assertIn("batas waktu", error_log.error_message)
+
+    @patch("ingest.services.config.OCR_PDF_MAX_PAGES", 2)
+    @patch("ingest.services._pdf_pages_requiring_ocr", return_value=[0, 1, 2])
+    @patch("ingest.ocr_service.ocr_pdf_pages")
+    @patch("ingest.services.PyPDFLoader")
+    def test_pdf_ocr_page_limit_is_logged(self, loader_mock, ocr_mock, _pages_mock):
+        loader_mock.return_value.load.return_value = [
+            LCDocument(page_content="Teks digital halaman", metadata={"page": index})
+            for index in range(3)
+        ]
+        ocr_mock.return_value = [{
+            "page_num": 1,
+            "text": "Teks hasil OCR",
+            "confidence": 0.9,
+            "visual_analysis": None,
+            "visual_regions": [],
+        }]
+        doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="limit.pdf",
+            path_file="/tmp/limit.pdf",
+            file_type="pdf",
+            size=1024,
+        )
+
+        _load_pdf_hybrid(
+            Path("limit.pdf"),
+            doc.id,
+            "12345678-1234-5678-1234-567812345678",
+        )
+
+        self.assertEqual(len(ocr_mock.call_args.args[1]), 2)
+        limit_log = IngestLog.objects.get(document=doc, step="ocr_limit")
+        self.assertIn("OCR dibatasi 2 halaman", limit_log.message)
 
     def test_copy_to_documents(self):
         test_file = Path(self.temp_dir) / "source.pdf"

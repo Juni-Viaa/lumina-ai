@@ -278,6 +278,22 @@ class DocxHybridOcrTests(SimpleTestCase):
         self.assertTrue(docs[2].metadata["ocr_used"])
         self.assertEqual(len(_preprocess_documents(docs, None, None)), 1)
         ocr_mock.assert_called_once()
+    @patch("ingest.ocr_service.ocr_image", return_value=[{"text": "teks", "confidence": 0.9}])
+    @patch("pdf2image.convert_from_path")
+    def test_reports_ocr_progress_per_page(self, convert_mock, _ocr_mock):
+        from PIL import Image
+
+        convert_mock.return_value = [Image.new("RGB", (40, 40), "white")]
+        progress: list[tuple[int, int]] = []
+
+        results = ocr_pdf_pages(
+            Path("example.pdf"),
+            [0, 1],
+            progress_callback=lambda done, total: progress.append((done, total)),
+        )
+
+        self.assertEqual(len(results), 2)
+        self.assertEqual(progress, [(1, 2), (2, 2)])
 
 
 class ImageProvenanceTests(SimpleTestCase):
@@ -358,3 +374,18 @@ class VisionAnalysisTests(SimpleTestCase):
         self.assertIsInstance(analysis, VisualAnalysis)
         self.assertIn("standard; minmax; robust", formatted)
         self.assertIn("Terdapat tiga pilihan scaler", formatted)
+
+    @patch("ingest.vision_service.config.GEMINI_VISION_TIMEOUT_SECONDS", 12.5)
+    @patch("ingest.vision_service.config.GEMINI_API_KEY", "test-key")
+    @patch("ingest.vision_service.config.VISION_ENABLED", True)
+    @patch("ingest.vision_service.ChatGoogleGenerativeAI")
+    def test_vision_request_has_timeout(self, model_class):
+        model_class.return_value.with_structured_output.return_value.invoke.return_value = {
+            "visual_type": "chart", "description": "Grafik hasil",
+        }
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "image.png"
+            path.write_bytes(b"image")
+            analyze_image(path)
+
+        self.assertEqual(model_class.call_args.kwargs["request_timeout"], 12.5)
