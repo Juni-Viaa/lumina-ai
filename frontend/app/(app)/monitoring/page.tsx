@@ -197,9 +197,6 @@ export default function MonitoringPage() {
                             {sseConnected ? "Live SSE" : "Offline"}
                         </span>
                     </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        Pelacakan token Google Gemini, sliding window rate limit, dan log query real-time.
-                    </p>
                 </div>
 
                 {/* Filters */}
@@ -276,7 +273,7 @@ export default function MonitoringPage() {
                                 {summary?.total_requests.toLocaleString() ?? "0"}
                             </div>
                             <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                                Rate limit: {summary?.limits.requests_per_minute ?? 5} req/menit (sliding)
+                                Rate limit: {summary?.limits.requests_per_minute ?? 5} req/menit
                             </div>
                         </div>
                     )}
@@ -314,10 +311,10 @@ export default function MonitoringPage() {
                     </div>
                     <div>
                         <div className="text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
-                            100k / 100k
+                            100k / 20k
                         </div>
                         <div className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                            100k Input & 100k Output per user
+                            100k Input & 20k Output per user
                         </div>
                     </div>
                 </GlassCard>
@@ -332,9 +329,6 @@ export default function MonitoringPage() {
                             <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                                 Tren Penggunaan Token
                             </h2>
-                            <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                                Distribusi total token input dan output selama periode terpilih
-                            </p>
                         </div>
 
                         {/* Periode selector */}
@@ -566,9 +560,6 @@ export default function MonitoringPage() {
                         <h2 className="text-sm font-bold text-slate-900 dark:text-slate-100">
                             Penggunaan Token per Pengguna
                         </h2>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            Rincian konsumsi token harian dan status kuota per akun
-                        </p>
                     </div>
                 </div>
 
@@ -684,9 +675,6 @@ export default function MonitoringPage() {
                                 Real-time SSE
                             </span>
                         </div>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            Log otomatis terbarui saat ada query baru yang diproses sistem
-                        </p>
                     </div>
 
                     <span className="text-[11px] text-slate-400">

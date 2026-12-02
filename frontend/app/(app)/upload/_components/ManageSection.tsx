@@ -295,9 +295,6 @@ export default function ManageSection() {
                         <h1 className="text-xl md:text-2xl font-bold tracking-tight text-[#0f2436] dark:text-[#f0f6fc]">
                             Manajemen Dokumen
                         </h1>
-                        <p className="text-xs md:text-sm text-[#0f2436]/60 dark:text-[#f0f6fc]/60 mt-0.5">
-                            Kelola koleksi pengetahuan, pantau pipeline OCR, dan periksa status chunking
-                        </p>
                     </div>
 
                     <div className="flex items-center gap-2">
