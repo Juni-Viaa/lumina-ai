@@ -204,6 +204,9 @@ KONTEKS DOKUMEN
 """
 
 # ── OCR Configuration ──────────────────────────────────────────
+# Master switch for all OCR work (PaddleOCR + Gemini Vision enrichment).
+# Set OCR_ENABLED=false to skip OCR entirely; text extraction still works.
+OCR_ENABLED = os.getenv("OCR_ENABLED", "false").lower() in ("true", "1", "yes")
 OCR_LANG = os.getenv("OCR_LANG", "id")
 OCR_USE_GPU = os.getenv("OCR_USE_GPU", "False") == "True"
 OCR_DEVICE = "gpu" if OCR_USE_GPU else "cpu"

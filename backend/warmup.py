@@ -23,6 +23,8 @@ def warmup_models():
     import django
     django.setup()
 
+    from ingest import config
+
     # Load embedding model (singleton from services.py)
     from ingest.services import get_embeddings
     logger.info("Warming up embedding model: %s", os.getenv("EMBEDDING_MODEL", "intfloat/multilingual-e5-large"))
@@ -48,11 +50,15 @@ def warmup_models():
     # PaddleOCR lazily loads detection/recognition weights on first predict().
     # Exercising it here makes the model ready in the parent process, so forked
     # Celery workers inherit it instead of recompiling/reloading per task.
-    try:
-        warmup_ocr()
-    except Exception:
-        # Keep the service up: OCR can still initialise lazily on first task.
-        logger.exception("PaddleOCR warmup failed; OCR will retry on first task")
+    # Skip entirely when OCR is disabled so no weights are loaded into memory.
+    if not config.OCR_ENABLED:
+        logger.info("OCR disabled (OCR_ENABLED=false); skipping PaddleOCR warmup")
+    else:
+        try:
+            warmup_ocr()
+        except Exception:
+            # Keep the service up: OCR can still initialise lazily on first task.
+            logger.exception("PaddleOCR warmup failed; OCR will retry on first task")
 
 
 def warmup_ocr() -> None:

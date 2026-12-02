@@ -6,6 +6,7 @@ from unittest.mock import MagicMock, patch
 
 from django.test import SimpleTestCase
 from django.core.files.uploadedfile import SimpleUploadedFile
+import pytest
 from langchain_core.documents import Document
 
 from ..services import (
@@ -25,6 +26,12 @@ from ..vision_service import (
     analyze_image,
     format_visual_analysis,
 )
+
+
+@pytest.fixture(autouse=True)
+def _ocr_enabled_for_ocr_tests(monkeypatch):
+    """Exercise the OCR path regardless of the environment-level default."""
+    monkeypatch.setattr("ingest.services.config.OCR_ENABLED", True)
 
 
 class ImageUploadValidationTests(SimpleTestCase):

@@ -179,7 +179,8 @@ def _ocr_confidence(blocks: list[dict[str, Any]]) -> float | None:
 
 def _load_document(file_path: Path, document_id: int | None, session_id: str | None, is_ocr: bool = False) -> list[Document]:
     """Load a PDF/DOCX/TXT/image file into LangChain Documents.
-    Image files use OCR via PaddleOCR when is_ocr=True."""
+    Image files use OCR via PaddleOCR when is_ocr=True and OCR is enabled;
+    when OCR is disabled they are skipped (no chunks produced)."""
     suffix = file_path.suffix.lower()
     _log_ingest(
         document_id,
@@ -191,6 +192,15 @@ def _load_document(file_path: Path, document_id: int | None, session_id: str | N
     image_ext = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
 
     if is_ocr or suffix in image_ext:
+        if not config.OCR_ENABLED:
+            _log_ingest(
+                document_id,
+                "ocr_skipped",
+                f"OCR dinonaktifkan (OCR_ENABLED=false); file gambar dilewati: {file_path.name}",
+                session_id,
+                metadata={"source_file": file_path.name},
+            )
+            return []
         from ingest.ocr_service import ocr_document
         from ingest.vision_service import analyze_image, format_visual_analysis
         try:
@@ -336,7 +346,8 @@ def _load_docx_hybrid(
     document_id: int | None,
     session_id: str | None,
 ) -> list[Document]:
-    """Read DOCX text and keep OCR/Vision image content as distinct sources."""
+    """Read DOCX text and keep OCR/Vision image content as distinct sources.
+    Image extraction is skipped when OCR is disabled."""
     from docx import Document as WordDocument
     from docx.table import Table
     from docx.text.paragraph import Paragraph
@@ -344,7 +355,17 @@ def _load_docx_hybrid(
     word_document = WordDocument(str(file_path))
     sections: list[Document] = []
     image_count = 0
-    vision_relationship_ids = _select_docx_vision_relationships(word_document.part)
+    if config.OCR_ENABLED:
+        vision_relationship_ids = _select_docx_vision_relationships(word_document.part)
+    else:
+        vision_relationship_ids = set()
+        _log_ingest(
+            document_id,
+            "ocr_skipped",
+            "OCR dinonaktifkan (OCR_ENABLED=false); gambar DOCX dilewati, hanya teks yang diproses",
+            session_id,
+            metadata={"source_file": file_path.name},
+        )
 
     with tempfile.TemporaryDirectory(prefix="lumina-docx-ocr-") as temp_name:
         temp_dir = Path(temp_name)
@@ -360,19 +381,21 @@ def _load_docx_hybrid(
             else:
                 continue
 
-            try:
-                image_texts = _ocr_docx_images(
-                    element,
-                    word_document.part,
-                    temp_dir,
-                    extracted_text,
-                    section_index,
-                    file_path.name,
-                    vision_relationship_ids,
-                )
-            except Exception as exc:
-                logger.error("DOCX image OCR failed for %s: %s", file_path.name, exc)
-                raise ValueError(f"OCR gambar DOCX gagal untuk {file_path.name}: {exc}") from exc
+            image_texts: list[Document] = []
+            if config.OCR_ENABLED:
+                try:
+                    image_texts = _ocr_docx_images(
+                        element,
+                        word_document.part,
+                        temp_dir,
+                        extracted_text,
+                        section_index,
+                        file_path.name,
+                        vision_relationship_ids,
+                    )
+                except Exception as exc:
+                    logger.error("DOCX image OCR failed for %s: %s", file_path.name, exc)
+                    raise ValueError(f"OCR gambar DOCX gagal untuk {file_path.name}: {exc}") from exc
 
             image_count += len({doc.metadata["image_ref"] for doc in image_texts})
             if extracted_text:
@@ -436,12 +459,29 @@ def _load_pdf_hybrid(
     document_id: int | None,
     session_id: str | None,
 ) -> list[Document]:
-    """Extract digital text and OCR scanned/image-bearing PDF pages."""
+    """Extract digital text and OCR scanned/image-bearing PDF pages.
+    OCR is skipped entirely when OCR is disabled (digital text only)."""
     docs = PyPDFLoader(str(file_path)).load()
     for page_index, doc in enumerate(docs):
         doc.metadata.setdefault("page", page_index)
         doc.metadata.setdefault("source_file", file_path.name)
         doc.metadata["source_type"] = "document_text"
+
+    if not config.OCR_ENABLED:
+        _log_ingest(
+            document_id,
+            "ocr_skipped",
+            "OCR dinonaktifkan (OCR_ENABLED=false); hanya teks digital PDF yang diproses",
+            session_id,
+            metadata={"total_pages": len(docs)},
+        )
+        _log_ingest(
+            document_id,
+            "load",
+            f"Loaded {len(docs)} PDF page(s); OCR not required (disabled)",
+            session_id,
+        )
+        return docs
 
     selected_pages = _pdf_pages_requiring_ocr(file_path, docs)
     candidate_count = len(selected_pages)
@@ -697,7 +737,7 @@ def run_ingest_pipeline(
 
     try:
         image_ext = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
-        is_ocr = file_path.suffix.lower() in image_ext
+        is_ocr = config.OCR_ENABLED and file_path.suffix.lower() in image_ext
 
         # If document_id is not provided, create Document model first
         if document_id is None:
@@ -727,7 +767,7 @@ def run_ingest_pipeline(
         )
 
         # 2. Load document
-        is_ocr = is_ocr or (dest.suffix.lower() in image_ext)
+        is_ocr = is_ocr or (config.OCR_ENABLED and dest.suffix.lower() in image_ext)
         docs = _load_document(dest, document_id, session_id, is_ocr=is_ocr)
 
         # 3. Preprocess / clean

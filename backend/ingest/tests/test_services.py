@@ -35,6 +35,7 @@ from ingest.services import (
     _copy_to_documents,
     _embed_and_persist,
     _load_document,
+    _load_docx_hybrid,
     _load_pdf_hybrid,
     _log_ingest,
     _mark_failed,
@@ -141,6 +142,7 @@ class IngestServicesUnitTest(TestCase):
         error_log = IngestLog.objects.get(document=doc, step="error")
         self.assertIn("batas waktu", error_log.error_message)
 
+    @patch("ingest.services.config.OCR_ENABLED", True)
     @patch("ingest.services.config.OCR_PDF_MAX_PAGES", 2)
     @patch("ingest.services._pdf_pages_requiring_ocr", return_value=[0, 1, 2])
     @patch("ingest.ocr_service.ocr_pdf_pages")
@@ -174,6 +176,77 @@ class IngestServicesUnitTest(TestCase):
         self.assertEqual(len(ocr_mock.call_args.args[1]), 2)
         limit_log = IngestLog.objects.get(document=doc, step="ocr_limit")
         self.assertIn("OCR dibatasi 2 halaman", limit_log.message)
+
+    @patch("ingest.services.config.OCR_ENABLED", False)
+    @patch("ingest.ocr_service.ocr_pdf_pages")
+    @patch("ingest.services._pdf_pages_requiring_ocr")
+    @patch("ingest.services.PyPDFLoader")
+    def test_pdf_ocr_skipped_when_disabled(self, loader_mock, pages_mock, ocr_mock):
+        loader_mock.return_value.load.return_value = [
+            LCDocument(page_content="Teks digital halaman", metadata={"page": 0})
+        ]
+        doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="skip.pdf",
+            path_file="/tmp/skip.pdf",
+            file_type="pdf",
+            size=1024,
+        )
+
+        docs = _load_pdf_hybrid(Path("skip.pdf"), doc.id, None)
+
+        pages_mock.assert_not_called()
+        ocr_mock.assert_not_called()
+        self.assertEqual(len(docs), 1)
+        self.assertEqual(docs[0].page_content, "Teks digital halaman")
+        skip_log = IngestLog.objects.get(document=doc, step="ocr_skipped")
+        self.assertIn("OCR dinonaktifkan", skip_log.message)
+
+    @patch("ingest.services.config.OCR_ENABLED", False)
+    @patch("ingest.ocr_service.ocr_document")
+    def test_image_ocr_skipped_when_disabled(self, ocr_mock):
+        image_path = Path(self.temp_dir) / "sample.png"
+        image_path.write_bytes(b"\x89PNG\r\n\x1a\n fake png")
+        doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="sample.png",
+            path_file=str(image_path),
+            file_type="png",
+            size=128,
+        )
+
+        docs = _load_document(image_path, doc.id, None)
+
+        ocr_mock.assert_not_called()
+        self.assertEqual(docs, [])
+        skip_log = IngestLog.objects.get(document=doc, step="ocr_skipped")
+        self.assertIn("file gambar dilewati", skip_log.message)
+
+    @patch("ingest.services.config.OCR_ENABLED", False)
+    @patch("ingest.services._ocr_docx_images")
+    @patch("ingest.services._select_docx_vision_relationships")
+    def test_docx_ocr_skipped_when_disabled(self, select_mock, ocr_mock):
+        from docx import Document as WordDocument
+
+        docx_path = Path(self.temp_dir) / "skip.docx"
+        word_document = WordDocument()
+        word_document.add_paragraph("Teks paragraf DOCX pengujian Lumina.")
+        word_document.save(docx_path)
+        doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="skip.docx",
+            path_file=str(docx_path),
+            file_type="docx",
+            size=1024,
+        )
+
+        docs = _load_docx_hybrid(docx_path, doc.id, None)
+
+        select_mock.assert_not_called()
+        ocr_mock.assert_not_called()
+        self.assertEqual(len(docs), 1)
+        self.assertIn("Teks paragraf", docs[0].page_content)
+        self.assertEqual(docs[0].metadata["source_type"], "document_text")
 
     def test_copy_to_documents(self):
         test_file = Path(self.temp_dir) / "source.pdf"
