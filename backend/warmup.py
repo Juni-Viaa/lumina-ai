@@ -8,6 +8,12 @@ import sys
 import tempfile
 from pathlib import Path
 
+# Setup Django settings BEFORE importing ingest.config
+# (config.py accesses settings.BASE_DIR at module level, so django.setup() must run first)
+os.environ.setdefault("DJANGO_SETTINGS_MODULE", "lumina.settings")
+import django
+django.setup()
+
 from ingest import config
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -19,11 +25,6 @@ def warmup_models():
     # Ensure cache dir exists
     cache_dir = os.getenv("EMBEDDING_MODEL_CACHE_DIR", "/app/models")
     os.makedirs(cache_dir, exist_ok=True)
-
-    # Setup Django settings
-    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "lumina.settings")
-    import django
-    django.setup()
 
     # Load embedding model (singleton from services.py)
     from ingest.services import get_embeddings
@@ -38,7 +39,7 @@ def warmup_models():
     from ingest.reranker import get_reranker
     logger.info("Warming up reranker model: %s", os.getenv("RERANKER_MODEL", "BAAI/bge-reranker-v2-m3"))
     reranker = get_reranker()
-    
+
     # Test compute to ensure reranker is fully loaded
     try:
         _ = reranker.compute_score([("warmup query", "warmup passage")], normalize=True)
