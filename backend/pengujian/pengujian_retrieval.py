@@ -58,8 +58,7 @@ logger = logging.getLogger(__name__)
 
 # ── Konstanta pengujian ───────────────────────────────────────────────────────
 QUERY = (
-    "Kapan jadwal perkuliahan, Asesmen Tengah Semester (ATS), "
-    "dan Asesmen Akhir Semester (AAS) untuk masing-masing semester?"
+    "Apa saja berkas final Tugas Akhir yang harus dikumpulkan setelah mahasiswa dinyatakan lulus Sidang Hasil?"
 )
 OUTPUT_FILENAME = "Implementasi retrieval.csv"
 

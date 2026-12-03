@@ -11,12 +11,13 @@ the top 7 chunks for the LLM context.
 from __future__ import annotations
 
 import logging
+import re
 import time
 from typing import Any
 
-from django.contrib.postgres.search import SearchQuery, SearchRank
+from django.contrib.postgres.search import SearchQuery
 from django.db import transaction
-from django.db.models import Q
+from django.db.models import F, FloatField, Func, Q
 
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
@@ -29,6 +30,20 @@ from .reranker import rerank_chunks
 from .services import get_embeddings
 
 logger = logging.getLogger(__name__)
+
+# FTS config harus SAMA dengan config saat search_vector dibuat di
+# ingest/services.py (`pg_catalog.simple`). Memakai default `english` membuat
+# stemmer Inggris mengubah kata Indonesia (mis. "Tugas" -> "tuga"), sehingga
+# query tidak pernah cocok dengan tsvector.
+SPARSE_FTS_CONFIG = "pg_catalog.simple"
+
+# Kata fungsi yang dibuang pada fallback OR agar tidak mendominasi ts_rank.
+_SPARSE_STOPWORDS = frozenset({
+    "apa", "apakah", "bagaimana", "berapa", "kapan", "mana", "siapa", "mengapa",
+    "yang", "dan", "atau", "di", "ke", "dari", "dengan", "untuk", "pada", "oleh",
+    "adalah", "ini", "itu", "saja", "semua", "harus", "dapat", "akan", "sudah",
+    "telah", "juga", "dalam", "setelah", "sebelum", "saat", "bagi", "atas",
+})
 
 
 class RagPipelineError(Exception):
@@ -83,8 +98,6 @@ def _sparse_search(
     - Hanya dokumen dengan status `indexed` yang dipertimbangkan.
     - Chunk yang sudah soft-deleted diabaikan.
     """
-    search_query = SearchQuery(query_text, search_type="plain")
-
     qs = (
         Chunk.objects
         .filter(search_vector__isnull=False, deleted_at__isnull=True)
@@ -94,16 +107,58 @@ def _sparse_search(
         qs = qs.filter(
             Q(document__user_id=user_id) | Q(document__user__role="admin")
         )
-    qs = (
-        qs.filter(
-            document__status=DocumentModel.Status.INDEXED,
-            document__deleted_at__isnull=True,
-            search_vector=search_query,
-        )
-        .annotate(rank=SearchRank("search_vector", search_query))
-        .order_by("-rank")[:top_k]
+    qs = qs.filter(
+        document__status=DocumentModel.Status.INDEXED,
+        document__deleted_at__isnull=True,
     )
-    return list(qs)
+
+    def _search(search_query: SearchQuery) -> list[Chunk]:
+        # Panggil ts_rank langsung. SearchRank bawaan Django mengubah
+        # search_vector menjadi teks lalu to_tsvector(config default
+        # `english`), sehingga skor kata Indonesia menjadi 0.
+        rank = Func(
+            F("search_vector"),
+            search_query,
+            function="ts_rank",
+            output_field=FloatField(),
+        )
+        return list(
+            qs.filter(search_vector=search_query)
+            .annotate(rank=rank)
+            .order_by("-rank")[:top_k]
+        )
+
+    search_query = SearchQuery(
+        query_text, search_type="plain", config=SPARSE_FTS_CONFIG
+    )
+    results = _search(search_query)
+    if results:
+        return results
+
+    # Kalimat tanya panjang terlalu ketat karena plain tsquery meng-AND-kan
+    # semua term. Fallback: OR-kan term bermakna agar sparse tetap memberi
+    # kandidat, tanpa melonggarkan filter metadata/akses di atas.
+    terms = [
+        term
+        for term in re.findall(r"[^\W_]+", query_text.lower(), flags=re.UNICODE)
+        if len(term) >= 3 and term not in _SPARSE_STOPWORDS
+    ]
+    if not terms:
+        return []
+
+    or_query = SearchQuery(
+        " | ".join(f'"{term}"' for term in terms),
+        search_type="raw",
+        config=SPARSE_FTS_CONFIG,
+    )
+    fallback_results = _search(or_query)
+    logger.info(
+        "Sparse strict query returned no match; OR fallback with %d terms "
+        "returned %d chunks",
+        len(terms),
+        len(fallback_results),
+    )
+    return fallback_results
 
 
 def _rrf_fusion(
