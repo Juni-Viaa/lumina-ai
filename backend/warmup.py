@@ -8,6 +8,8 @@ import sys
 import tempfile
 from pathlib import Path
 
+from ingest import config
+
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger(__name__)
 
@@ -48,11 +50,14 @@ def warmup_models():
     # PaddleOCR lazily loads detection/recognition weights on first predict().
     # Exercising it here makes the model ready in the parent process, so forked
     # Celery workers inherit it instead of recompiling/reloading per task.
-    try:
-        warmup_ocr()
-    except Exception:
-        # Keep the service up: OCR can still initialise lazily on first task.
-        logger.exception("PaddleOCR warmup failed; OCR will retry on first task")
+    if not config.OCR_ENABLED:
+        logger.info("OCR_ENABLED=False; melewati warmup PaddleOCR.")
+    else:
+        try:
+            warmup_ocr()
+        except Exception:
+            # Keep the service up: OCR can still initialise lazily on first task.
+            logger.exception("PaddleOCR warmup failed; OCR will retry on first task")
 
 
 def warmup_ocr() -> None:

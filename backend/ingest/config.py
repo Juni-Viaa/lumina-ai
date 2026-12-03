@@ -204,6 +204,7 @@ KONTEKS DOKUMEN
 """
 
 # ── OCR Configuration ──────────────────────────────────────────
+OCR_ENABLED = os.getenv("OCR_ENABLED", "true").lower() in ("true", "1", "yes")
 OCR_LANG = os.getenv("OCR_LANG", "id")
 OCR_USE_GPU = os.getenv("OCR_USE_GPU", "False") == "True"
 OCR_DEVICE = "gpu" if OCR_USE_GPU else "cpu"

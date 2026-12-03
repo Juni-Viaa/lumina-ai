@@ -25,8 +25,11 @@ _ocr_engine: Any | None = None
 
 
 def get_ocr_engine() -> Any:
-    """Inisialisasi PaddleOCR (singleton)."""
+    """Inisialisasi PaddleOCR (singleton). Mengembalikan None jika OCR_ENABLED=False."""
     global _ocr_engine
+    if not config.OCR_ENABLED:
+        logger.info("OCR_ENABLED=False; PaddleOCR tidak diinisialisasi.")
+        return None
     if _ocr_engine is None:
         logger.info("Initializing PaddleOCR (lang=%s)", config.OCR_LANG)
         from paddleocr import PaddleOCR
@@ -71,6 +74,8 @@ def ocr_image(file_path: Path) -> list[dict]:
         list of dict: [{"text": ..., "confidence": ..., "bbox": ...}, ...]
     """
     engine = get_ocr_engine()
+    if engine is None:
+        return []
     result = engine.predict(str(file_path))
 
     extracted = _parse_ocr_result(result)
