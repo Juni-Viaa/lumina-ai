@@ -1,6 +1,6 @@
 from unittest.mock import patch
 from django.contrib.auth import get_user_model
-from django.test import TestCase
+from django.test import SimpleTestCase, TestCase
 from rest_framework import status
 from rest_framework.test import APIClient
 
@@ -73,3 +73,18 @@ class StreamViewsContentNegotiationTestCase(TestCase):
         query.refresh_from_db()
         self.assertEqual(query.status, Query.Status.STOPPED)
         self.assertEqual(query.current_step, "stopped")
+
+
+class QueryAskRouteRemovalTestCase(SimpleTestCase):
+    """Regresi: endpoint lama yang lolos dari rate limit sudah tidak terdaftar."""
+
+    @patch("chat.views.run_rag_query")
+    def test_query_ask_action_is_not_routed(self, mock_rag):
+        """POST /api/queries/{id}/ask/ harus 404 dan tidak menjalankan RAG."""
+        response = APIClient().post(
+            "/api/queries/1/ask/",
+            {"question": "Pertanyaan baru"},
+            format="json",
+        )
+        self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+        mock_rag.assert_not_called()

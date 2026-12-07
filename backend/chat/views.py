@@ -241,22 +241,6 @@ class QueryViewSet(viewsets.ModelViewSet):
             History.objects.get_or_create(user=query.user, conversation=query.conversation, query=query)
         return Response({"status": query.status, "query_id": query.id})
 
-    @action(detail=True, methods=["post"])
-    def ask(self, request, pk=None):
-        """
-        POST /api/queries/{id}/ask/
-        Runs the RAG pipeline (pgvector similarity search + Gemini) for this
-        query and returns the generated answer with sources.
-        """
-        query = self.get_object()
-        question = (request.data.get("question") or query.query_text).strip()
-        if not question:
-            return Response(
-                {"detail": "Pertanyaan wajib diisi."},
-                status=status.HTTP_400_BAD_REQUEST,
-            )
-        return _execute_ask(query, question)
-
 
 class AnswerViewSet(viewsets.ReadOnlyModelViewSet):
     """ViewSet read-only untuk jawaban."""
