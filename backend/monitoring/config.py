@@ -13,7 +13,7 @@ RATE_LIMIT_WINDOW_SECONDS = int(os.getenv("RATE_LIMIT_WINDOW_SECONDS", "60"))
 # ── Batas Token Harian per User ──────────────────────────────────────────────
 # Default: 100k input token dan 100k output token per hari
 DAILY_TOKEN_LIMIT_INPUT = int(os.getenv("DAILY_TOKEN_LIMIT_INPUT", "100000"))
-DAILY_TOKEN_LIMIT_OUTPUT = int(os.getenv("DAILY_TOKEN_LIMIT_OUTPUT", "100000"))
+DAILY_TOKEN_LIMIT_OUTPUT = int(os.getenv("DAILY_TOKEN_LIMIT_OUTPUT", "20000"))
 
 # ── Pesan Error (Bahasa Indonesia) ──────────────────────────────────────────
 RATE_LIMIT_ERROR_MESSAGE = (

@@ -25,6 +25,11 @@ from langchain_core.output_parsers import StrOutputParser
 
 from core.models import Answer, Chunk, Document as DocumentModel, History, Query
 from monitoring.services import estimate_tokens, record_request_log, record_token_usage
+from monitoring.token_usage import (
+    UsageCaptureCallback,
+    add_token_counts,
+    resolve_token_counts,
+)
 from . import config
 from .reranker import rerank_chunks
 from .services import get_embeddings
@@ -290,11 +295,20 @@ def _is_transient_llm_error(exc: BaseException) -> bool:
     return False
 
 
-def _invoke_llm_with_retry(chain: Any, payload: dict[str, str]) -> str:
-    """Invoke Gemini and retry once for transient transport failures."""
+def _invoke_llm_with_retry(
+    chain: Any,
+    payload: dict[str, str],
+    capture: UsageCaptureCallback | None = None,
+) -> str:
+    """Invoke Gemini and retry once for transient transport failures.
+
+    `capture` (bila diberikan) menangkap usage_metadata dari response LLM
+    supaya jumlah token aktual bisa dicatat, bukan hanya estimasi lokal.
+    """
+    invoke_kwargs = {"config": {"callbacks": [capture]}} if capture else {}
     for attempt in range(1, config.GEMINI_MAX_ATTEMPTS + 1):
         try:
-            return chain.invoke(payload)
+            return chain.invoke(payload, **invoke_kwargs)
         except Exception as exc:
             if (
                 attempt >= config.GEMINI_MAX_ATTEMPTS
@@ -313,6 +327,15 @@ def _invoke_llm_with_retry(chain: Any, payload: dict[str, str]) -> str:
     raise RuntimeError("LLM invocation exhausted without a result")
 
 
+def _stream_with_usage(
+    chain: Any,
+    payload: dict[str, str],
+    capture: UsageCaptureCallback,
+):
+    """Stream Gemini sambil menangkap usage_metadata dari chunk terakhir."""
+    return chain.stream(payload, config={"callbacks": [capture]})
+
+
 def _save_answer(query: Query, answer_text: str, sources: list[dict]) -> int:
     """Persist the answer and link it to the query via History."""
     with transaction.atomic():
@@ -329,7 +352,11 @@ def _save_answer(query: Query, answer_text: str, sources: list[dict]) -> int:
     return answer.id
 
 
-def check_groundedness(answer_text: str, context: str) -> bool:
+def check_groundedness(
+    answer_text: str,
+    context: str,
+    capture: UsageCaptureCallback | None = None,
+) -> bool:
     """Verifikasi apakah klaim dalam jawaban didukung oleh konteks dokumen (AGENTS.md §4.10)."""
     if not config.GROUNDEDNESS_ENABLED:
         return True
@@ -343,7 +370,9 @@ def check_groundedness(answer_text: str, context: str) -> bool:
     ])
     chain = prompt | _build_llm() | StrOutputParser()
     try:
-        verdict = _invoke_llm_with_retry(chain, {"context": context, "answer": answer_text})
+        verdict = _invoke_llm_with_retry(
+            chain, {"context": context, "answer": answer_text}, capture=capture
+        )
         is_grounded = verdict.strip().upper().startswith("YES")
         if not is_grounded:
             logger.warning("Groundedness check failed. LLM verdict: %s", verdict.strip())
@@ -405,17 +434,50 @@ def _record_query_metrics(
     answer_text: str,
     endpoint: str,
     elapsed_ms: int,
+    answer_usage: dict[str, Any] | None = None,
+    groundedness_usage: dict[str, Any] | None = None,
 ) -> None:
-    """Catat penggunaan token dan log request untuk analitik kuota & performa."""
-    input_tokens = estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\n{question}")
-    output_tokens = estimate_tokens(answer_text)
-    record_token_usage(query.user, input_tokens=input_tokens, output_tokens=output_tokens)
+    """Catat penggunaan token dan log request untuk analitik kuota & performa.
+
+    Jumlah token diambil dari usage_metadata LLM (jawaban + groundedness check).
+    Estimasi lokal dipakai hanya sebagai fallback saat metadata tidak ada.
+    """
+    answer_counts = resolve_token_counts(
+        answer_usage,
+        estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\n{question}"),
+        estimate_tokens(answer_text),
+        label="answer",
+    )
+    counts = [answer_counts]
+    if config.GROUNDEDNESS_ENABLED:
+        counts.append(resolve_token_counts(
+            groundedness_usage,
+            estimate_tokens(
+                f"{config.GROUNDEDNESS_SYSTEM_PROMPT}\n{context}\n{answer_text}"
+            ),
+            estimate_tokens("YES"),
+            label="groundedness",
+        ))
+    total = add_token_counts(*counts)
+    logger.info(
+        "Recorded token usage for query %s: input=%s output=%s source=%s",
+        query.id,
+        total.input_tokens,
+        total.output_tokens,
+        total.source,
+    )
+
+    record_token_usage(
+        query.user,
+        input_tokens=total.input_tokens,
+        output_tokens=total.output_tokens,
+    )
     record_request_log(
         user=query.user,
         endpoint=endpoint,
         query=query,
-        input_tokens=input_tokens,
-        output_tokens=output_tokens,
+        input_tokens=total.input_tokens,
+        output_tokens=total.output_tokens,
         status_code=200,
         response_time_ms=elapsed_ms,
     )
@@ -500,8 +562,11 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     query.save(update_fields=["current_step", "updated_at"])
 
     chain = _build_rag_chain(streaming=False)
+    answer_capture = UsageCaptureCallback()
     try:
-        answer_text = _invoke_llm_with_retry(chain, {"context": context, "question": question})
+        answer_text = _invoke_llm_with_retry(
+            chain, {"context": context, "question": question}, capture=answer_capture
+        )
     except Exception as exc:
         logger.exception("LLM generation failed")
         raise RagPipelineError(
@@ -520,7 +585,8 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     # 5.5. Groundedness check
     query.current_step = "groundedness_check"
     query.save(update_fields=["current_step", "updated_at"])
-    if not check_groundedness(answer_text, context):
+    groundedness_capture = UsageCaptureCallback()
+    if not check_groundedness(answer_text, context, capture=groundedness_capture):
         logger.warning("Groundedness check failed for query %s", query_id)
         raise RagPipelineError(
             "Jawaban yang dihasilkan tidak dapat diverifikasi terhadap dokumen yang tersedia. "
@@ -541,7 +607,16 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     query.save(update_fields=["status", "response_time_ms", "current_step", "updated_at"])
 
     # 8. Record token usage & request log
-    _record_query_metrics(query, context, question, answer_text, "/api/ask/", elapsed)
+    _record_query_metrics(
+        query,
+        context,
+        question,
+        answer_text,
+        "/api/ask/",
+        elapsed,
+        answer_usage=answer_capture.usage_metadata,
+        groundedness_usage=groundedness_capture.usage_metadata,
+    )
 
     return {
         "success": True,
@@ -658,10 +733,13 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     query.save(update_fields=["current_step", "updated_at"])
 
     chain = _build_rag_chain(streaming=True)
+    answer_capture = UsageCaptureCallback()
 
     answer_text = ""
     try:
-        for chunk in chain.stream({"context": context, "question": question}):
+        for chunk in _stream_with_usage(
+            chain, {"context": context, "question": question}, answer_capture
+        ):
             if _is_query_stopped(query_id):
                 logger.info("Stream interrupted by stop for query %s", query_id)
                 return
@@ -673,7 +751,11 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
             return
         logger.warning("Streaming LLM failed, trying non-streaming invoke: %s", exc)
         try:
-            answer_text = _invoke_llm_with_retry(chain, {"context": context, "question": question})
+            answer_text = _invoke_llm_with_retry(
+                chain,
+                {"context": context, "question": question},
+                capture=answer_capture,
+            )
             if _is_query_stopped(query_id):
                 return
             yield {"type": "token", "token": answer_text}
@@ -695,7 +777,8 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     yield {"type": "step", "step": "groundedness_check", "message": "Verifikasi faktual..."}
     query.current_step = "groundedness_check"
     query.save(update_fields=["current_step", "updated_at"])
-    if not check_groundedness(answer_text, context):
+    groundedness_capture = UsageCaptureCallback()
+    if not check_groundedness(answer_text, context, capture=groundedness_capture):
         logger.warning("Groundedness check failed for query %s in stream", query_id)
         query.status = Query.Status.FAILED
         query.current_step = "error"
@@ -723,7 +806,16 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     query.save(update_fields=["status", "response_time_ms", "current_step", "updated_at"])
 
     # 8. Record token usage & request log
-    _record_query_metrics(query, context, question, answer_text, "/api/ask/stream/", elapsed)
+    _record_query_metrics(
+        query,
+        context,
+        question,
+        answer_text,
+        "/api/ask/stream/",
+        elapsed,
+        answer_usage=answer_capture.usage_metadata,
+        groundedness_usage=groundedness_capture.usage_metadata,
+    )
 
     yield {
         "type": "done",

@@ -14,6 +14,10 @@ from rest_framework import status
 from rest_framework.test import APIClient
 
 from langchain_core.documents import Document as LCDocument
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.messages import AIMessage, AIMessageChunk
+from langchain_core.outputs import ChatGeneration, ChatGenerationChunk, ChatResult
+from pydantic import PrivateAttr
 
 from core.models import Answer, Chunk, Document as DocumentModel, History, IngestLog, Query
 from ingest import config
@@ -28,6 +32,35 @@ from ingest.retrieval import (
     run_rag_query,
     stream_rag_query,
 )
+from monitoring.models import UserTokenUsage
+from monitoring.services import estimate_tokens
+
+
+class _UsageChatModel(BaseChatModel):
+    """Chat model palsu yang menghasilkan usage_metadata seperti Gemini."""
+
+    responses: list[tuple[str, dict | None]]
+    _index: int = PrivateAttr(default=0)
+
+    @property
+    def _llm_type(self) -> str:
+        return "test-usage"
+
+    def _next(self) -> tuple[str, dict | None]:
+        text, usage = self.responses[min(self._index, len(self.responses) - 1)]
+        self._index += 1
+        return text, usage
+
+    def _generate(self, messages, stop=None, run_manager=None, **kwargs):
+        text, usage = self._next()
+        return ChatResult(generations=[ChatGeneration(
+            message=AIMessage(content=text, usage_metadata=usage)
+        )])
+
+    def _stream(self, messages, stop=None, run_manager=None, **kwargs):
+        text, usage = self._next()
+        yield ChatGenerationChunk(message=AIMessageChunk(content=text, usage_metadata=usage))
+
 from ingest.reranker import get_reranker, rerank_chunks
 from ingest.services import (
     _chunk_documents,
@@ -364,5 +397,137 @@ class RetrievalUnitTest(TestCase):
         from ingest.retrieval import _build_llm
         llm = _build_llm()
         self.assertEqual(llm.model, config.GEMINI_MODEL)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# 4b. Pencatatan token aktual dari LLM
+# ─────────────────────────────────────────────────────────────────────────────
+
+class TokenUsageRecordingTest(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(
+            email="token_usage@example.com",
+            username="token_usage",
+            password="testpass123",
+            role=User.Role.MAHASISWA,
+        )
+        self.doc = DocumentModel.objects.create(
+            user=self.user,
+            document_name="Modul.pdf",
+            path_file="/path/modul.pdf",
+            file_type="pdf",
+            size=2048,
+            status=DocumentModel.Status.INDEXED,
+        )
+        self.chunks = [
+            Chunk.objects.create(
+                document=self.doc,
+                chunk_text="Bab 1: Pendahuluan.",
+                page=1,
+                embedding=get_mock_1024d_embedding(0.1),
+            ),
+            Chunk.objects.create(
+                document=self.doc,
+                chunk_text="Bab 2: Evaluasi.",
+                page=2,
+                embedding=get_mock_1024d_embedding(0.2),
+            ),
+        ]
+
+    def _create_query(self) -> Query:
+        return Query.objects.create(
+            user=self.user,
+            query_title="Apa isi modul?",
+            query_text="Apa isi modul?",
+        )
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval.check_groundedness", return_value=True)
+    def test_run_rag_query_mencatat_token_aktual_dari_llm(
+        self, mock_groundedness, mock_build_llm, mock_get_embeddings
+    ):
+        mock_get_embeddings.return_value.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        usage = {"input_tokens": 120, "output_tokens": 30, "total_tokens": 150}
+        mock_build_llm.return_value = _UsageChatModel(responses=[("Jawaban dari modul.", usage)])
+
+        with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+            with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                with patch.object(config, "GROUNDEDNESS_ENABLED", False):
+                    query = self._create_query()
+                    result = run_rag_query(query.id, "Apa isi modul?", top_k=2)
+
+        self.assertTrue(result["success"])
+        recorded = UserTokenUsage.objects.get(user=self.user, date=timezone.localdate())
+        self.assertEqual(recorded.input_tokens, 120)
+        self.assertEqual(recorded.output_tokens, 30)
+        self.assertEqual(recorded.total_tokens, 150)
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval.check_groundedness", return_value=True)
+    def test_run_rag_query_fallback_estimasi_saat_usage_tidak_ada(
+        self, mock_groundedness, mock_build_llm, mock_get_embeddings
+    ):
+        mock_get_embeddings.return_value.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        mock_build_llm.return_value = _UsageChatModel(responses=[("Jawaban dari modul.", None)])
+
+        with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+            with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                with patch.object(config, "GROUNDEDNESS_ENABLED", False):
+                    with self.assertLogs("monitoring.token_usage", level="WARNING") as logs:
+                        query = self._create_query()
+                        run_rag_query(query.id, "Apa isi modul?", top_k=2)
+
+        context = _format_context(self.chunks)
+        expected_input = estimate_tokens(f"{config.RAG_SYSTEM_PROMPT}\n{context}\nApa isi modul?")
+        expected_output = estimate_tokens("Jawaban dari modul.")
+        recorded = UserTokenUsage.objects.get(user=self.user, date=timezone.localdate())
+        self.assertEqual(recorded.input_tokens, expected_input)
+        self.assertEqual(recorded.output_tokens, expected_output)
+        self.assertTrue(any("using local estimate" in m.lower() for m in logs.output))
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    @patch("ingest.retrieval.check_groundedness", return_value=True)
+    def test_stream_rag_query_mencatat_token_aktual_dari_llm(
+        self, mock_groundedness, mock_build_llm, mock_get_embeddings
+    ):
+        mock_get_embeddings.return_value.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        usage = {"input_tokens": 200, "output_tokens": 45, "total_tokens": 245}
+        mock_build_llm.return_value = _UsageChatModel(responses=[("Jawaban streaming.", usage)])
+
+        with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+            with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                with patch.object(config, "GROUNDEDNESS_ENABLED", False):
+                    query = self._create_query()
+                    events = list(stream_rag_query(query.id, "Apa isi modul?", top_k=2))
+
+        self.assertTrue(any(event.get("type") == "done" for event in events))
+        recorded = UserTokenUsage.objects.get(user=self.user, date=timezone.localdate())
+        self.assertEqual((recorded.input_tokens, recorded.output_tokens), (200, 45))
+
+    @patch("ingest.retrieval.get_embeddings")
+    @patch("ingest.retrieval._build_llm")
+    def test_token_groundedness_check_juga_terhitung(
+        self, mock_build_llm, mock_get_embeddings
+    ):
+        mock_get_embeddings.return_value.embed_query.return_value = get_mock_1024d_embedding(0.1)
+        answer_usage = {"input_tokens": 100, "output_tokens": 20, "total_tokens": 120}
+        verdict_usage = {"input_tokens": 50, "output_tokens": 5, "total_tokens": 55}
+        mock_build_llm.return_value = _UsageChatModel(responses=[
+            ("Jawaban valid.", answer_usage),
+            ("YES", verdict_usage),
+        ])
+
+        with patch("ingest.retrieval.rerank_chunks", side_effect=lambda query, chunks, top_k: (chunks[:top_k], 10.0, False)):
+            with patch.object(config, "GEMINI_API_KEY", "fake-api-key"):
+                query = self._create_query()
+                result = run_rag_query(query.id, "Apa isi modul?", top_k=2)
+
+        self.assertTrue(result["success"])
+        recorded = UserTokenUsage.objects.get(user=self.user, date=timezone.localdate())
+        self.assertEqual(recorded.input_tokens, 150)
+        self.assertEqual(recorded.output_tokens, 25)
 
 
