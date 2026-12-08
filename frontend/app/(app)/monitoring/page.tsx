@@ -630,7 +630,7 @@ export default function MonitoringPage() {
                                                         }`}
                                                     />
                                                 </div>
-                                                <span className="text-[9px] text-slate-400">{u.output_percentage}% dari 100k</span>
+                                                <span className="text-[9px] text-slate-400">{u.output_percentage}% dari 20k</span>
                                             </td>
 
                                             <td className="py-3 pr-4 font-bold text-slate-900 dark:text-slate-100">
