@@ -72,8 +72,8 @@ export default function DocumentsPage() {
             toast.error("Pilih file terlebih dahulu.");
             return;
         }
-        if (file.size > 100 * 1024 * 1024) {
-            toast.error("Ukuran file melebihi batas 100 MB.");
+        if (file.size > 50 * 1024 * 1024) {
+            toast.error("Ukuran file melebihi batas 50 MB.");
             return;
         }
 
@@ -200,7 +200,7 @@ export default function DocumentsPage() {
                         </p>
 
                         <p className="mt-2 text-[11px] text-slate-400 dark:text-slate-500">
-                            Format: PDF, DOCX, TXT, JPG, PNG (Maks. 100 MB)
+                            Format: PDF, DOCX, TXT, JPG, PNG (Maks. 50 MB)
                         </p>
 
                         {file && (

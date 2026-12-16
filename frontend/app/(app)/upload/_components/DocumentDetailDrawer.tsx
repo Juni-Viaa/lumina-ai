@@ -23,6 +23,8 @@ export interface ChunkItem {
 }
 
 export interface IngestLogItem {
+    session_id?: string | null;
+    metadata?: { image_ref?: string; vision_status?: string; vision_reason?: string } | null;
     id: number;
     step: string;
     status?: string;
@@ -31,8 +33,50 @@ export interface IngestLogItem {
     created_at: string;
 }
 
+function summarizeVisionLogs(logs: IngestLogItem[]): IngestLogItem[] {
+    const result: IngestLogItem[] = [];
+    const sessions = new Map<string, { row: IngestLogItem; images: Set<string>; pages: Set<string> }>();
+    let legacyRun = 0;
+    for (const log of logs) {
+        if (log.step !== "vision") {
+            // Older workers counted text blocks but labeled them as pages.
+            const legacyCount = log.step === "preprocess" && /^Cleaned to (\d+) page\(s\)$/.exec(log.message);
+            result.push(legacyCount
+                ? { ...log, message: `Text blocks retained after cleaning: ${legacyCount[1]}` }
+                : log);
+            // Logs arrive newest first. A completed run separates older untagged entries.
+            if (log.step === "complete" || log.step === "failed") legacyRun++;
+            continue;
+        }
+        const key = log.session_id ?? `legacy-${legacyRun}`;
+        let group = sessions.get(key);
+        if (!group) {
+            group = { row: { ...log, status: "summary", error_message: "" }, images: new Set(), pages: new Set() };
+            sessions.set(key, group);
+            result.push(group.row);
+        }
+        const meta = log.metadata;
+        if (!meta?.image_ref || !["completed", "not_needed", "failed"].includes(meta.vision_status ?? "")) continue;
+        if (meta.vision_reason === "Kunci API Vision tidak tersedia.") continue;
+        const refs = /^page-\d+$/.test(meta.image_ref) ? group.pages : group.images;
+        refs.add(meta.image_ref);
+    }
+    for (const { row, images, pages } of sessions.values()) {
+        const totals = [];
+        if (images.size || !pages.size) totals.push(`${images.size} image${images.size === 1 ? "" : "s"}`);
+        if (pages.size) totals.push(`${pages.size} full page${pages.size === 1 ? "" : "s"}`);
+        row.message = `Vision inspected ${totals.join(" and ")}.`;
+    }
+    return result;
+}
+
 export interface VisualGroupItem {
     imageRef: string;
+    page?: number | null;
+    previewPage?: number | null;
+    imageNumber?: number | null;
+    visionStatus?: "completed" | "skipped" | "failed" | "not_run" | "not_needed" | "unavailable";
+    visionReason?: string;
     ocr: Array<{
         chunk_text: string;
         metadata?: {
@@ -44,6 +88,32 @@ export interface VisualGroupItem {
         chunk_text: string;
         metadata?: Record<string, unknown>;
     }>;
+}
+
+function visionCompleted(group: VisualGroupItem): boolean {
+    return group.visionStatus === "completed" || group.vision.length > 0;
+}
+
+function visionSummary(groups: VisualGroupItem[]): string {
+    const completed = groups.filter(visionCompleted).length;
+    return `Status Vision: ${completed} selesai, ${groups.length - completed} dilewati.`;
+}
+
+function visualLocation(group: VisualGroupItem, name: string): string {
+    const image = group.imageNumber != null ? ` · Gambar ${group.imageNumber}` : "";
+    if (group.page != null) return `${name} · Halaman ${group.page}${image}`;
+    return name;
+}
+
+function visionDisplay(group: VisualGroupItem): { label: string; color: string; emptyText: string } {
+    if (visionCompleted(group)) {
+        return { label: "Selesai", color: "text-emerald-700 dark:text-emerald-400 bg-emerald-500/10", emptyText: "Deskripsi visual tersedia." };
+    }
+    const reason = group.visionReason;
+    const emptyText = reason && reason !== "Vision tidak menghasilkan deskripsi visual yang valid."
+        ? reason
+        : "Tidak ada deskripsi visual tambahan untuk gambar ini.";
+    return { label: "Dilewati", color: "text-slate-700 dark:text-slate-300 bg-slate-500/10", emptyText };
 }
 
 interface DocumentDetailDrawerProps {
@@ -98,7 +168,7 @@ export default function DocumentDetailDrawer({
                     if (active) setChunks(Array.isArray(res?.results) ? res.results : []);
                 } else if (activeTab === "logs") {
                     const res = await api.get<{ results: IngestLogItem[] }>(`/documents/${doc.id}/ingest_logs/`);
-                    if (active) setLogs(Array.isArray(res?.results) ? res.results : []);
+                    if (active) setLogs(summarizeVisionLogs(Array.isArray(res?.results) ? res.results : []));
                 } else if (activeTab === "visual") {
                     const res = await api.get<VisualGroupItem[] | { results?: VisualGroupItem[] }>(`/documents/${doc.id}/visual/`);
                     const raw = Array.isArray(res) ? res : Array.isArray(res?.results) ? res.results : [];
@@ -142,7 +212,7 @@ export default function DocumentDetailDrawer({
             await onReIngest(doc);
             if (activeTab === "logs") {
                 const res = await api.get<{ results: IngestLogItem[] }>(`/documents/${doc.id}/ingest_logs/`);
-                setLogs(Array.isArray(res?.results) ? res.results : []);
+                setLogs(summarizeVisionLogs(Array.isArray(res?.results) ? res.results : []));
             }
         } finally {
             setIsReIngesting(false);
@@ -396,21 +466,44 @@ export default function DocumentDetailDrawer({
                                         Dokumen ini tidak memiliki data OCR atau Gemini Vision.
                                     </div>
                                 ) : (
-                                    visualGroups.map((group, gIdx) => (
+                                    <>
+                                    <p role="status" aria-live="polite" aria-atomic="true" className="text-xs text-[#0f2436]/70 dark:text-[#f0f6fc]/70">
+                                        {visionSummary(visualGroups)}
+                                    </p>
+                                    {visualGroups.some((group) => group.imageRef.startsWith("section-")) && (
+                                        <p className="text-[11px] text-[#0f2436]/60 dark:text-[#f0f6fc]/60">
+                                            Nomor halaman DOCX dapat berubah mengikuti tata letak. Gunakan versi PDF untuk rujukan halaman yang tepat.
+                                        </p>
+                                    )}
+                                    {visualGroups.some((group) => group.ocr[0]?.metadata?.ocr_confidence != null) && (
+                                        <p id="ocr-score-help" className="text-[11px] text-[#0f2436]/60 dark:text-[#f0f6fc]/60">
+                                            Skor OCR berasal dari model pengenalan teks; angka ini bukan ukuran akurasi terhadap gambar asli.
+                                        </p>
+                                    )}
+                                    {visualGroups.map((group, gIdx) => (
                                         <div
                                             key={group.imageRef || gIdx}
                                             className="rounded-2xl border border-white/10 dark:border-white/5 bg-white/30 dark:bg-slate-900/30 p-4 space-y-3"
                                         >
                                             <div className="flex items-center justify-between gap-2 border-b border-white/10 dark:border-white/5 pb-2">
-                                                <span className="text-xs font-bold text-[#0f2436] dark:text-[#f0f6fc]">
-                                                    {group.imageRef || `Gambar #${gIdx + 1}`}
-                                                </span>
+                                                <div className="min-w-0">
+                                                    <p className="break-words text-xs font-bold text-[#0f2436] dark:text-[#f0f6fc]">
+                                                        {visualLocation(group, doc.document_name)}
+                                                    </p>
+                                                    {group.previewPage != null && (
+                                                        <a className="mt-1 inline-block text-xs text-blue-700 underline dark:text-blue-300"
+                                                            target="_blank" rel="noreferrer"
+                                                            href={api.getEventSourceUrl(`/documents/${doc.id}/layout/#page=${group.previewPage}`)}>
+                                                            Lihat pratinjau
+                                                        </a>
+                                                    )}
+                                                </div>
                                                 <div className="flex items-center gap-1.5 text-[10px]">
                                                     <span className="rounded-md bg-amber-500/10 px-2 py-0.5 text-amber-700 dark:text-amber-400 font-semibold">
                                                         OCR ({group.ocr.length})
                                                     </span>
-                                                    <span className="rounded-md bg-violet-500/10 px-2 py-0.5 text-violet-700 dark:text-violet-400 font-semibold">
-                                                        Vision ({group.vision.length})
+                                                    <span className={`rounded-md px-2 py-0.5 font-semibold ${visionDisplay(group).color}`}>
+                                                        Vision: {visionDisplay(group).label}
                                                     </span>
                                                 </div>
                                             </div>
@@ -418,11 +511,11 @@ export default function DocumentDetailDrawer({
                                             <div className="grid gap-3 sm:grid-cols-2">
                                                 {/* OCR Column */}
                                                 <div className="rounded-xl border border-amber-500/20 bg-amber-500/5 p-3 space-y-2">
-                                                    <div className="flex items-center justify-between text-xs font-bold text-amber-700 dark:text-amber-400">
-                                                        <span>Paddle/Tesseract OCR</span>
+                                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-amber-700 dark:text-amber-400">
+                                                        <span>PaddleOCR</span>
                                                         {group.ocr[0]?.metadata?.ocr_confidence != null && (
-                                                            <span className="text-[10px] font-normal opacity-80">
-                                                                Keyakinan: {Math.round((group.ocr[0].metadata.ocr_confidence ?? 0) * 100)}%
+                                                            <span className="whitespace-nowrap rounded-md bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium" aria-describedby="ocr-score-help">
+                                                                Skor OCR {group.ocr[0].metadata.ocr_confidence.toLocaleString("id-ID", { style: "percent", minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                             </span>
                                                         )}
                                                     </div>
@@ -437,12 +530,14 @@ export default function DocumentDetailDrawer({
                                                         Gemini Vision
                                                     </div>
                                                     <p className="whitespace-pre-wrap text-xs leading-relaxed text-[#0f2436]/80 dark:text-[#f0f6fc]/80 font-mono">
-                                                        {group.vision.map((c) => c.chunk_text).join("\n\n") || "Tidak ada deskripsi visual."}
+                                                        {group.vision.map((c) => c.chunk_text).join("\n\n") || visionDisplay(group).emptyText}
                                                     </p>
+
                                                 </div>
                                             </div>
                                         </div>
-                                    ))
+                                    ))}
+                                    </>
                                 )}
                             </div>
                         )}

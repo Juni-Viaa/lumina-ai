@@ -1,0 +1,217 @@
+{
+  "conditions": {
+    "A": {
+      "errors": 1,
+      "answerable": {
+        "n": 26,
+        "content": 46.0,
+        "support": 32.0,
+        "reference": 50.0
+      },
+      "per_category": {
+        "teks_gambar": {
+          "n": 11,
+          "content": 30.0,
+          "support": 30.0,
+          "reference": 40.0
+        },
+        "visual": {
+          "n": 10,
+          "content": 45.0,
+          "support": 25.0,
+          "reference": 40.0
+        },
+        "digital": {
+          "n": 5,
+          "content": 80.0,
+          "support": 50.0,
+          "reference": 90.0
+        }
+      },
+      "unanswerable": {
+        "n": 4,
+        "abstain_success": 4
+      },
+      "latency_ms": {
+        "n": 29,
+        "mean": 33252,
+        "median": 39704,
+        "max": 66272
+      }
+    },
+    "B": {
+      "errors": 0,
+      "answerable": {
+        "n": 26,
+        "content": 78.85,
+        "support": 57.69,
+        "reference": 90.38
+      },
+      "per_category": {
+        "teks_gambar": {
+          "n": 11,
+          "content": 68.18,
+          "support": 63.64,
+          "reference": 90.91
+        },
+        "visual": {
+          "n": 10,
+          "content": 90.0,
+          "support": 55.0,
+          "reference": 90.0
+        },
+        "digital": {
+          "n": 5,
+          "content": 80.0,
+          "support": 50.0,
+          "reference": 90.0
+        }
+      },
+      "unanswerable": {
+        "n": 4,
+        "abstain_success": 4
+      },
+      "latency_ms": {
+        "n": 30,
+        "mean": 37523,
+        "median": 39998,
+        "max": 51562
+      }
+    }
+  },
+  "examples": {
+    "correct": [
+      {
+        "id": "R-01",
+        "kategori": "teks_gambar",
+        "answer": "Berdasarkan diagram *use case* Lumina AI, terdapat dua aktor yang berinteraksi dengan sistem, yaitu:\n\n1. **Mahasiswa**\n2. **Dosen**\n\n**(LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 45, Gambar 1; Gambar 3.2 - Diagram Use Case Lumina AI.png)**",
+        "sources": [
+          "Gambar 3.2 - Diagram Use Case Lumina AI.png",
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx"
+        ]
+      },
+      {
+        "id": "R-02",
+        "kategori": "teks_gambar",
+        "answer": "Berdasarkan dokumen yang tersedia, terdapat perbedaan informasi mengenai atribut entitas **USER** (atau **users**) pada ERD yang ditampilkan dalam dokumen:\n\n1.  **Berdasarkan ERD pada Gambar 3.4 (LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System, hal. 53; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 53, Gambar 1; Sa",
+        "sources": [
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+          "RAG-Based Intelligent Document Analysis System - ERD.png"
+        ]
+      },
+      {
+        "id": "R-07",
+        "kategori": "teks_gambar",
+        "answer": "Berdasarkan gambar halaman ubah kata sandi pada laporan AAS, tiga kolom input yang ditampilkan adalah:\n\n1. **Password Lama**\n2. **Password Baru**\n3. **Konfirmasi Password Baru**\n\nSetiap kolom input tersebut dilengkapi dengan ikon mata (*eye icon*) di sisi kanannya untuk membantu pengguna dalam melihat kata sandi yang dimasukkan.\n\n**(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis Syst",
+        "sources": [
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+          "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+          "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx"
+        ]
+      }
+    ],
+    "partial": [
+      {
+        "id": "R-03",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 1,
+          "support": 2,
+          "reference": 2,
+          "abstain_success": null,
+          "answer_hits": [
+            "MARTABAK"
+          ],
+          "source_hits": [
+            "MARTABAK",
+            "LUMER",
+            "TELUR"
+          ]
+        },
+        "answer": "Berdasarkan dokumen yang tersedia, halaman login admin hanya menampilkan kolom input untuk **User Name** dan **Password** sebagai bagian dari formulir untuk mengakses sistem. Dokumen tidak menyebutkan atau menampilkan username dan password spesifik yang harus digunakan untuk masuk ke dalam sistem **(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02, hal. 16)**."
+      },
+      {
+        "id": "R-05",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 0,
+          "support": 1,
+          "reference": 1,
+          "abstain_success": null,
+          "answer_hits": [],
+          "source_hits": [
+            "Kata Sandi"
+          ]
+        },
+        "answer": "Maaf, informasi mengenai kolom input yang tersedia pada **halaman masuk (login)** tidak ditemukan pada dokumen yang tersedia.\n\nDokumen yang ada hanya menampilkan tangkapan layar (UI screenshot) untuk **halaman dashboard** (setelah pengguna berhasil masuk/login), yang mencakup area input teks untuk mengajukan pertanyaan kepada chatbot Lumina **(Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx,"
+      },
+      {
+        "id": "R-06",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 0,
+          "support": 1,
+          "reference": 1,
+          "abstain_success": null,
+          "answer_hits": [],
+          "source_hits": [
+            "Kata Sandi"
+          ]
+        },
+        "answer": "Maaf, saya tidak menemukan informasi mengenai kolom-kolom apa saja yang harus diisi dalam formulir pendaftaran pada dokumen yang tersedia.\n\nDokumen hanya menjelaskan bahwa mahasiswa perlu mengisi data yang diperlukan saat melakukan registrasi akun, namun tidak merinci daftar kolom spesifik yang terdapat dalam formulir tersebut **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Doc"
+      }
+    ],
+    "wrong": [
+      {
+        "id": "R-04",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 0,
+          "support": 0,
+          "reference": 2,
+          "abstain_success": null,
+          "answer_hits": [],
+          "source_hits": []
+        },
+        "answer": "Maaf, saya tidak menemukan informasi mengenai produk yang dikonfirmasi untuk dihapus pada dokumen yang tersedia.\n\nDokumen yang diberikan hanya menampilkan antarmuka tabel produk yang memiliki tombol aksi \"Hapus\" untuk mengelola data produk **(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 17, 23)**, namun tidak terdapat gambar dialog konfirmasi penghapusan yang secara spesifi"
+      },
+      {
+        "id": "R-05",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 0,
+          "support": 1,
+          "reference": 1,
+          "abstain_success": null,
+          "answer_hits": [],
+          "source_hits": [
+            "Kata Sandi"
+          ]
+        },
+        "answer": "Maaf, informasi mengenai kolom input yang tersedia pada **halaman masuk (login)** tidak ditemukan pada dokumen yang tersedia.\n\nDokumen yang ada hanya menampilkan tangkapan layar (UI screenshot) untuk **halaman dashboard** (setelah pengguna berhasil masuk/login), yang mencakup area input teks untuk mengajukan pertanyaan kepada chatbot Lumina **(Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx,"
+      },
+      {
+        "id": "R-06",
+        "kategori": "teks_gambar",
+        "scores": {
+          "content": 0,
+          "support": 1,
+          "reference": 1,
+          "abstain_success": null,
+          "answer_hits": [],
+          "source_hits": [
+            "Kata Sandi"
+          ]
+        },
+        "answer": "Maaf, saya tidak menemukan informasi mengenai kolom-kolom apa saja yang harus diisi dalam formulir pendaftaran pada dokumen yang tersedia.\n\nDokumen hanya menjelaskan bahwa mahasiswa perlu mengisi data yang diperlukan saat melakukan registrasi akun, namun tidak merinci daftar kolom spesifik yang terdapat dalam formulir tersebut **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Doc"
+      }
+    ]
+  },
+  "delta_B_minus_A": {
+    "content": 32.85,
+    "support": 25.69,
+    "reference": 40.38
+  }
+}

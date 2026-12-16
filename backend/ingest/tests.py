@@ -186,7 +186,7 @@ class IngestServicesUnitTest(TestCase):
         docx_path = Path(self.temp_dir) / "test.docx"
         docx_path.write_bytes(b"PK\x03\x04 dummy docx content")
 
-        with patch("ingest.services._load_docx_hybrid") as mock_loader:
+        with patch("ingest.services._load_paginated_docx") as mock_loader:
             mock_loader.return_value = [
                 LCDocument(page_content="Isi dari file Word docx pengujian Lumina.", metadata={"source_file": "test.docx"})
             ]
@@ -691,6 +691,9 @@ class IngestViewsTest(TestCase):
 
 class RetrievalUnitTest(TestCase):
     def setUp(self):
+        provider_patch = patch.object(config, "LLM_PROVIDER", "google")
+        provider_patch.start()
+        self.addCleanup(provider_patch.stop)
         self.user = User.objects.create_user(
             email="qa_user@example.com",
             username="qa_user",
@@ -726,6 +729,50 @@ class RetrievalUnitTest(TestCase):
         context = _format_context(results)
         self.assertIn("[Excerpt 1 — Panduan PBL.pdf, hal. 1", context)
         self.assertIn("Bab 1: Pendahuluan", context)
+
+    def test_docx_citation_ignores_stale_saved_page_markers(self):
+        from docx import Document as WordDocument
+        from docx.oxml import OxmlElement
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manual.docx"
+            word_document = WordDocument()
+            word_document.add_paragraph("Halaman pertama")
+            word_document.add_paragraph().add_run()._r.append(
+                OxmlElement("w:lastRenderedPageBreak")
+            )
+            word_document.add_paragraph("Halaman kedua")
+            word_document.save(path)
+            self.doc.document_name = path.name
+            self.doc.path_file = str(path)
+            self.doc.file_type = "docx"
+            self.doc.save(update_fields=["document_name", "path_file", "file_type"])
+            self.chunk1.page = None
+            self.chunk1.metadata = {"section": 2, "source_type": "document_text"}
+
+            context = _format_context([self.chunk1])
+            self.assertIn("[Excerpt 1 — manual.docx;", context)
+            self.assertNotIn("hal.", context)
+            self.assertNotIn("bagian 3", context)
+
+    def test_docx_without_page_markers_cites_document_only(self):
+        from docx import Document as WordDocument
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manual.docx"
+            word_document = WordDocument()
+            word_document.add_paragraph("Teks tanpa penanda halaman")
+            word_document.save(path)
+            self.doc.document_name = path.name
+            self.doc.path_file = str(path)
+            self.doc.file_type = "docx"
+            self.chunk1.page = None
+            self.chunk1.metadata = {"section": 0, "source_type": "document_text"}
+
+            context = _format_context([self.chunk1])
+            self.assertIn("[Excerpt 1 — manual.docx;", context)
+            self.assertNotIn("bagian", context)
+            self.assertNotIn("hal.", context)
 
     def test_rrf_fusion(self):
         # Create a 3rd chunk
@@ -930,6 +977,18 @@ class RetrievalUnitTest(TestCase):
         llm = _build_llm()
         self.assertEqual(llm.model, config.GEMINI_MODEL)
 
+    @patch("langchain_openai.ChatOpenAI")
+    def test_build_llm_paas_uses_paas_endpoint(self, model_class):
+        from ingest.retrieval import _build_llm
+
+        with patch.object(config, "LLM_PROVIDER", "paas"), patch.object(
+            config, "PAAS_AI_API_KEY", "test-paas-key"
+        ):
+            _build_llm()
+
+        self.assertEqual(model_class.call_args.kwargs["base_url"], config.PAAS_AI_BASE_URL)
+        self.assertEqual(model_class.call_args.kwargs["model"], config.PAAS_AI_MODEL)
+
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 5. Serializer Unit Tests
@@ -949,8 +1008,10 @@ class SerializerUnitTest(TestCase):
 
         # Valid DOCX
         docx_file = SimpleUploadedFile("sample.docx", b"PK\x03\x04 dummy zip header", content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
-        s1 = IngestUploadSerializer(data={"document": docx_file})
-        self.assertTrue(s1.is_valid(), s1.errors)
+        with patch("ingest.docx_validation.validate_docx_pages") as mock_validate_docx:
+            s1 = IngestUploadSerializer(data={"document": docx_file})
+            self.assertTrue(s1.is_valid(), s1.errors)
+            mock_validate_docx.assert_called_once()
 
         # Invalid DOCX header
         bad_docx = SimpleUploadedFile("sample.docx", b"NOT_A_ZIP", content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document")
@@ -966,6 +1027,24 @@ class SerializerUnitTest(TestCase):
         txt_file = SimpleUploadedFile("sample.txt", b"plain text content here", content_type="text/plain")
         s3 = IngestUploadSerializer(data={"document": txt_file})
         self.assertTrue(s3.is_valid(), s3.errors)
+
+    def test_serializer_rejects_docx_over_page_limit(self):
+        from ingest.serializers import IngestUploadSerializer
+
+        docx_file = SimpleUploadedFile(
+            "laporan.docx",
+            b"PK\x03\x04 dummy zip header",
+            content_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        )
+        with patch(
+            "ingest.docx_validation.validate_docx_pages",
+            side_effect=ValueError(
+                "Dokumen DOCX berisi 118 halaman, melebihi batas maksimal 100 halaman."
+            ),
+        ):
+            s = IngestUploadSerializer(data={"document": docx_file})
+            self.assertFalse(s.is_valid())
+            self.assertIn("Dokumen DOCX berisi 118 halaman", str(s.errors))
 
     def test_serializer_file_size_exceeded(self):
         from ingest.serializers import IngestUploadSerializer
@@ -1048,7 +1127,7 @@ class RerankerUnitTest(TestCase):
         import time
 
         def slow_predict(pairs):
-            time.sleep(0.2)
+            time.sleep(0.4)
             return [0.5] * len(pairs)
 
         mock_model.predict.side_effect = slow_predict
@@ -1062,6 +1141,7 @@ class RerankerUnitTest(TestCase):
             )
 
             self.assertTrue(fallback_used)
+            self.assertLess(elapsed_ms, 250.0)
             self.assertEqual(len(top_chunks), 7)
             # Fallback returns original order top 7 (chunk 0 to 6)
             self.assertEqual(top_chunks[0].id, self.chunks[0].id)

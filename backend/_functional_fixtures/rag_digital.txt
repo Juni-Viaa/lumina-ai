@@ -1,0 +1,18 @@
+=== Normalisasi Data (1) ===
+doc=9 page=None | Fitur Normalisasi Data digunakan untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum proses pelatihan model Machine Learning. Normalisasi bertujuan untuk meningkatkan stabilitas dan kinerja model, terutama pada algoritma yang sensitif terhadap perbedaan skala data.
+=== skala (6) ===
+doc=9 page=None | Struktur ini mendukung pengembangan modular dan skalabilitas aplikasi.
+doc=9 page=None | Fitur Normalisasi Data digunakan untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum proses pelatihan model Machine Learning. Normalisasi bertujuan untuk meningkatkan stabilitas dan kinerja model, terutama pada algoritma yang sensitif terhadap perbedaan skala data.
+doc=9 page=None | Pengguna dapat mengaktifkan normalisasi dengan mencentang opsi Enable Normalization. Apabila opsi ini tidak dicentang, sistem akan menampilkan status “Normalisasi tidak aktif” dan data akan digunakan dalam bentuk aslinya tanpa proses penskalaan.
+doc=10 page=20 | BAB II TINJAUAN PUSTAKA 2.1 Tinjauan Solusi dan Sistem Terkait Tinjauan solusi dan sistem terkait mencakup tanya jawab berbasis Retrieval- Augmented Generation (RAG), pengenalan teks pada citra, dan analisis informasi visual. Tabel 2.1 membandingkan metode, kelebihan, dan keterbatasan penelitian terdahulu serta sistem semester 4 yang menjadi dasar pengembangan Lumina AI. Tabel 2.1 Tinjauan Penelitian Sejenis Peneliti/Tahun Judul Penelitian Metode
+doc=11 page=15 | 3    2. Proses analisis dokumen menggunakan pendekatan Retrieval- Augmented Generation (RAG).  3. Sistem hanya menerima input pertanyaan dalam bentuk teks.  4. Pengguna sistem dibatasi pada peran mahasiswa dan dosen dengan  hak akses tertentu.  5. Sistem tidak mencakup pemrosesan data selain dokumen teks  (misalnya gambar, audio, atau video).  6. Implementasi sistem difokuskan pada pengujian fungsional, bukan  pada optimasi performa skala besar. 
+doc=11 page=18 | 6    BAB II TINJAUAN PUSTAKA  2.1. Tinjauan Solusi dan Sistem Terkait  Tinjauan solusi dan sistem terkait dilakukan untuk mengidentifikasi  perkembangan penelitian mengenai penerapan Retrieval-Augmented Generation  (RAG) pada sistem tanya jawab berbasis dokumen. Kajian ini bertujuan untuk  memahami pendekatan yang telah digunakan oleh penelitian terdahulu,  membandingkan metode, teknologi, kelebihan, serta keterbatasannya, sehingga  dapat menjadi
+=== seragam (2) ===
+doc=9 page=None | Fitur Normalisasi Data digunakan untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum proses pelatihan model Machine Learning. Normalisasi bertujuan untuk meningkatkan stabilitas dan kinerja model, terutama pada algoritma yang sensitif terhadap perbedaan skala data.
+doc=11 page=32 | 20      Gambar 3.2 Pipeline AI  Sebagaimana ditunjukkan pada Gambar 3.2, pipeline AI terdiri atas dua alur  utama, yaitu alur pembangunan knowledge base (offline indexing) dan alur  pemrosesan pertanyaan pengguna (online retrieval and generation). Pada alur  pertama, dokumen berformat PDF atau DOCX dikumpulkan sebagai sumber  pengetahuan (knowledge base), kemudian diproses melalui tahap preprocessing  untuk mengekstraksi dan membersihkan isi doku
+=== Scaler Type (0) ===
+=== minmax (0) ===
+=== IF421 (0) ===
+=== 120 menit (0) ===
+=== 17 Februari 1963 (0) ===
+=== 1999 (0) ===

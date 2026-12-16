@@ -19,6 +19,10 @@ logger = logging.getLogger(__name__)
 
 # Lazy singleton reranker instance
 _reranker_instance: Any = None
+_rerank_executor = concurrent.futures.ThreadPoolExecutor(
+    max_workers=1,
+    thread_name_prefix="reranker",
+)
 
 
 def get_reranker() -> Any:
@@ -107,14 +111,14 @@ def rerank_chunks(
 
     start_time = time.perf_counter()
     pairs = [(query, chunk.chunk_text) for chunk in chunks]
+    future = None
 
     try:
         reranker = get_reranker()
 
         if timeout_seconds > 0:
-            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as executor:
-                future = executor.submit(_compute_scores, reranker, pairs)
-                scores = future.result(timeout=timeout_seconds)
+            future = _rerank_executor.submit(_compute_scores, reranker, pairs)
+            scores = future.result(timeout=timeout_seconds)
         else:
             scores = _compute_scores(reranker, pairs)
 
@@ -138,6 +142,8 @@ def rerank_chunks(
         return top_reranked, elapsed_ms, False
 
     except concurrent.futures.TimeoutError:
+        if future is not None:
+            future.cancel()
         elapsed_ms = (time.perf_counter() - start_time) * 1000
         logger.warning(
             "Reranker timed out after %.2f ms (limit: %.2fs). Falling back to initial order.",

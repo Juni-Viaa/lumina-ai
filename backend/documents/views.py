@@ -1,8 +1,10 @@
 import json
+import re
 import time
+from pathlib import Path
 
 from django.db.models import Count, Q
-from django.http import StreamingHttpResponse
+from django.http import FileResponse, Http404, StreamingHttpResponse
 from rest_framework import viewsets, permissions, status
 from rest_framework.decorators import action
 from rest_framework.renderers import JSONRenderer
@@ -11,7 +13,25 @@ from rest_framework.views import APIView
 
 from core.models import Document, Chunk, IngestLog
 from core.renderers import ServerSentEventRenderer
+from ingest.word_pages import word_location
 from .serializers import DocumentSerializer, ChunkSerializer, IngestLogSerializer, DocumentPagination
+
+
+def _visual_location(document: Document, image_ref: str, chunk_page: int | None = None) -> dict:
+    """Translate an internal image reference into a user-facing page and image number."""
+    image_match = re.search(r"-image-(\d+)$", image_ref)
+    image_number = int(image_match.group(1)) if image_match else None
+    suffix = Path(document.path_file).suffix.lower()
+    page = None
+    if suffix == ".pdf" or (suffix == ".docx" and image_ref.startswith("page-")):
+        page_match = re.match(r"page-(\d+)(?:-image-\d+)?$", image_ref)
+        page = chunk_page if chunk_page is not None else (
+            int(page_match.group(1)) if page_match else None
+        )
+    if suffix == ".docx":
+        location = word_location(document.path_file, image_ref)
+        return {"page": location.get("page"), "imageNumber": location.get("imageNumber"), "previewPage": page}
+    return {"page": page, "imageNumber": image_number, "previewPage": page if suffix == ".pdf" else None}
 
 
 class DocumentViewSet(viewsets.ModelViewSet):
@@ -131,14 +151,56 @@ class DocumentViewSet(viewsets.ModelViewSet):
                 continue
             key = meta.get("image_ref") or f"chunk-{chunk.id}"
             if key not in groups:
-                groups[key] = {"imageRef": key, "ocr": [], "vision": []}
+                groups[key] = {
+                    "imageRef": key, "ocr": [], "vision": [],
+                    "visionStatus": "not_run", "visionReason": "Status Vision belum tercatat pada ingest ini.",
+                    **_visual_location(document, meta.get("rendered_image_ref") or key, chunk.page),
+                }
             item = {"chunk_text": chunk.chunk_text, "metadata": meta}
             if source_type == "ocr":
                 groups[key]["ocr"].append(item)
             else:
                 groups[key]["vision"].append(item)
+                groups[key]["visionStatus"] = "completed"
+                groups[key]["visionReason"] = "Deskripsi visual berhasil dibuat."
+            if meta.get("vision_status"):
+                groups[key]["visionStatus"] = meta["vision_status"]
+                groups[key]["visionReason"] = meta.get("vision_reason", "")
+
+        latest_complete = (
+            IngestLog.objects.filter(document=document, step="complete")
+            .order_by("-id").first()
+        )
+        if latest_complete:
+            vision_logs = IngestLog.objects.filter(
+                document=document, step="vision",
+                session_id=latest_complete.session_id,
+            ).order_by("id")
+            for log in vision_logs:
+                meta = log.metadata or {}
+                key = meta.get("image_ref")
+                if not key:
+                    continue
+                group = groups.setdefault(key, {
+                    "imageRef": key, "ocr": [], "vision": [],
+                    "visionStatus": "not_run", "visionReason": "",
+                    **_visual_location(document, key),
+                })
+                group["visionStatus"] = meta.get("vision_status", "not_run")
+                group["visionReason"] = meta.get("vision_reason", "")
 
         return Response(list(groups.values()))
+
+    @action(detail=True, methods=["get"], url_path="layout")
+    def layout(self, request, pk=None):
+        document = self.get_object()
+        original = Path(document.path_file)
+        suffix = original.suffix.lower()
+        reference = original if suffix == ".pdf" else original.with_suffix(".layout.pdf")
+        if suffix not in {".pdf", ".docx"} or not reference.is_file():
+            raise Http404
+        return FileResponse(reference.open("rb"), content_type="application/pdf",
+                            filename=Path(document.document_name).stem + ".pdf")
 
     def perform_create(self, serializer):
         """Set user_id otomatis dari user yang sedang login."""

@@ -1,0 +1,2439 @@
+[
+  {
+    "id": "R-01",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar diagram use case Lumina AI, aktor apa saja yang berinteraksi dengan sistem?",
+    "condition": "A",
+    "answer": "Berdasarkan diagram use case Lumina AI, aktor yang berinteraksi dengan sistem adalah **mahasiswa** dan **dosen** **(LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 45)**.",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 8,
+        "image_number": null,
+        "preview_page": 8,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "DAFTAR GAMBAR\nGambar 3.1 Gambaran Umum Sistem Lumina AI 36\nGambar 3.2 Diagram Use Case Lumina AI 54\nGambar 3.3 Sequence Diagram Pemrosesan Berkas dan Tanya Jawab RAG 63\nGambar 3.4 ER Diagram Lumina AI",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 48,
+        "image_number": null,
+        "preview_page": 48,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "3.2.9.6 Mengajukan Query\nTabel 3.8 Skenario Mengajukan Query\nKomponen Uraian\nNama Use\nCase\nMelihat Riwayat Query\nAktor Mahasiswa, Dosen\nTujuan Meninjau pertanyaan yang pernah diajukan dan jawaban yang",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 53,
+        "image_number": null,
+        "preview_page": 53,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "Gambar 3.4 ER Diagram Lumina AI\nEntitas users menyimpan identitas akun, termasuk email, nama pengguna,\nkata sandi dalam bentuk hash, dan peran. Atribut user_id pada documents\nmenunjukkan akun pengungg",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.014925,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 35819,
+    "wall_seconds": 36.12,
+    "query_id": 22,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 2,
+      "reference": 0,
+      "abstain_success": null,
+      "answer_hits": [
+        "Mahasiswa",
+        "Dosen"
+      ],
+      "source_hits": [
+        "Mahasiswa",
+        "Dosen"
+      ]
+    }
+  },
+  {
+    "id": "R-02",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut ERD pada gambar Lumina AI, atribut apa saja yang dimiliki entitas USER?",
+    "condition": "A",
+    "answer": "Berdasarkan ER Diagram Lumina AI, entitas **users** memiliki atribut-atribut berikut:\n\n1. **user_id** (sebagai pengenal unik akun)\n2. **email**\n3. **nama pengguna**\n4. **kata sandi** (disimpan dalam bentuk hash)\n5. **peran**\n\n**(LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System, hal. 53)**",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 53,
+        "image_number": null,
+        "preview_page": 53,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "Gambar 3.4 ER Diagram Lumina AI\nEntitas users menyimpan identitas akun, termasuk email, nama pengguna,\nkata sandi dalam bentuk hash, dan peran. Atribut user_id pada documents\nmenunjukkan akun pengungg",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 54,
+        "image_number": null,
+        "preview_page": 54,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "Entitas queries menyimpan pertanyaan, judul, status, tahap pemrosesan, dan\nwaktu respons. Entitas answers menyimpan teks jawaban dan referensinya pada\natribut sources dalam format JSON. Relasi queries",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 8,
+        "image_number": null,
+        "preview_page": 8,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "DAFTAR GAMBAR\nGambar 3.1 Gambaran Umum Sistem Lumina AI 36\nGambar 3.2 Diagram Use Case Lumina AI 54\nGambar 3.3 Sequence Diagram Pemrosesan Berkas dan Tanya Jawab RAG 63\nGambar 3.4 ER Diagram Lumina AI",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 26,
+        "image_number": null,
+        "preview_page": 26,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Pada Lumina AI, kemampuan pemahaman gambar Gemini digunakan untuk\nmenghasilkan uraian tekstual dari grafik, diagram, bagan alir, dan tabel berbentuk\ngambar. Pada tabel dalam laporan praktikum, analisi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 41117,
+    "wall_seconds": 41.26,
+    "query_id": 23,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 0,
+      "abstain_success": null,
+      "answer_hits": [
+        "user_id",
+        "email"
+      ],
+      "source_hits": [
+        "user_id",
+        "email",
+        "role"
+      ]
+    }
+  },
+  {
+    "id": "R-03",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar halaman login admin pada laporan Martabak, username dan password apa yang ditampilkan?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai username dan password spesifik yang ditampilkan pada halaman login admin dalam dokumen yang tersedia.\n\nDokumen hanya menjelaskan bahwa halaman login admin berfungsi sebagai pintu masuk bagi admin untuk mengakses sistem manajemen website dengan memasukkan kredensial seperti email dan password untuk memastikan keamanan akses **(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 17)**.",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 17,
+        "score": 0.016393,
+        "excerpt": "11 \n \nGambar 12. Halaman Home Admin \n \nHalaman Login Admin \nberfungsi sebagai pintu \nmasuk bagi admin untuk \nmengakses sistem \nmanajemen website. Melalui \nhalaman ini, admin harus \nmemasukkan kredensi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 16,
+        "score": 0.016129,
+        "excerpt": "10 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nGambar 10. About Us \nHalaman About Us berfungsi \nuntuk memperkenalkan latar \nbelakang usaha martabak \nkepada pengunjung. Di \nhalaman ini, pengguna dapat \nmengetah",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 14,
+        "score": 0.015873,
+        "excerpt": "8 \n \nUser \nDesain Keterangan \n \nGambar 6. Halaman Landing Page \nSebagai halaman depan \nutama yang menyambut \npengunjung saat pertama \nkali membuka website. \nHalaman ini berfungsi untuk \nmenarik perhat",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 49,
+        "score": 0.015625,
+        "excerpt": "37 \n \n \nGambar 4.2 Tampilan Login \nTampilan halaman login yang digunakan pengguna untuk masuk ke \nsistem dapat dilihat pada Gambar 4.2. Pengguna dapat masuk ke dalam \nsistem menggunakan kombinasi user",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 9160,
+    "wall_seconds": 9.19,
+    "query_id": 24,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "MARTABAK"
+      ],
+      "source_hits": [
+        "MARTABAK"
+      ]
+    }
+  },
+  {
+    "id": "R-04",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Produk apa yang dikonfirmasi untuk dihapus pada gambar dialog laporan Martabak?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai produk spesifik yang dikonfirmasi untuk dihapus pada gambar dialog dalam dokumen yang tersedia. Dokumen hanya menjelaskan fungsi sistem untuk melakukan penghapusan data produk, namun tidak menampilkan gambar dialog konfirmasi penghapusan beserta nama produknya (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 17, 28).",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 28,
+        "score": 0.016393,
+        "excerpt": "22 \n \nPENUTUP \n \nA. Kesimpulan \nTuliskan kesimpulan dari proses pengerjaan PBL, meliputi: \nA. Apakah proyek berhasil mencapai tujuan yang ditetapkan? \nYa, proyek CMS for Martabak ini berhasil mencapai",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 17,
+        "score": 0.016129,
+        "excerpt": "11 \n \nGambar 12. Halaman Home Admin \n \nHalaman Login Admin \nberfungsi sebagai pintu \nmasuk bagi admin untuk \nmengakses sistem \nmanajemen website. Melalui \nhalaman ini, admin harus \nmemasukkan kredensi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 12231,
+    "wall_seconds": 12.26,
+    "query_id": 25,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-05",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar halaman masuk pada manual book Lumina.AI, kolom input apa yang tersedia?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai kolom input apa saja yang tersedia pada gambar halaman masuk di dalam dokumen yang tersedia.\n\nDokumen hanya menyebutkan bahwa pengguna perlu memasukkan alamat email atau nama pengguna serta kata sandi pada saat melakukan proses login **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 46)**, namun tidak merinci detail visual atau kolom input yang terdapat pada gambar halaman masuk tersebut.",
+    "sources": [
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.016393,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 8,
+        "image_number": null,
+        "preview_page": 8,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "DAFTAR GAMBAR\nGambar 3.1 Gambaran Umum Sistem Lumina AI 36\nGambar 3.2 Diagram Use Case Lumina AI 54\nGambar 3.3 Sequence Diagram Pemrosesan Berkas dan Tanya Jawab RAG 63\nGambar 3.4 ER Diagram Lumina AI",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 30,
+        "image_number": null,
+        "preview_page": 30,
+        "document_id": 13,
+        "score": 0.015152,
+        "excerpt": "3. Menjalankan Frontend Build (Dev)\nnpm run dev\nPenjelasan: Menjalankan server pengembangan Vite untuk mengkompilasi file CSS dan\nJS secara real-time jika ada perubahan. Ini memastikan antarmuka web s",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 12,
+        "image_number": null,
+        "preview_page": 12,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "ketepatan jawaban serta kesesuaian referensi sumber dengan dan tanpa hasil OCR\ndan analisis visual pada dokumen dan pertanyaan yang sama. Luaran yang\ndiharapkan adalah pengembangan Lumina AI yang memu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 38117,
+    "wall_seconds": 38.15,
+    "query_id": 26,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "Nama Pengguna",
+        "Kata Sandi"
+      ],
+      "source_hits": [
+        "Kata Sandi"
+      ]
+    }
+  },
+  {
+    "id": "R-06",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar formulir pendaftaran pada manual book Lumina.AI, kolom apa saja yang harus diisi?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai kolom-kolom spesifik yang harus diisi pada formulir pendaftaran dalam dokumen yang tersedia.\n\nDokumen hanya menjelaskan bahwa mahasiswa perlu mengisi data yang diperlukan pada halaman registrasi, namun tidak merinci daftar kolom atau bidang isian apa saja yang terdapat di dalam formulir tersebut **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 46)**.",
+    "sources": [
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.016393,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 8,
+        "image_number": null,
+        "preview_page": 8,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "DAFTAR GAMBAR\nGambar 3.1 Gambaran Umum Sistem Lumina AI 36\nGambar 3.2 Diagram Use Case Lumina AI 54\nGambar 3.3 Sequence Diagram Pemrosesan Berkas dan Tanya Jawab RAG 63\nGambar 3.4 ER Diagram Lumina AI",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 31,
+        "image_number": null,
+        "preview_page": 31,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "Gambar 3.1 Gambaran Umum Sistem Lumina AI\n3.2 Perancangan\n3.2.1 Kebutuhan Fungsional\nTabel 3.1 merangkum kebutuhan fungsional Lumina AI. Kode FR-RAG\nmengacu pada fungsi dasar proyek semester 4, sepert",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "UJI-F-12b.pdf",
+        "page": 1,
+        "score": 0.014925,
+        "excerpt": "Dokumen uji fungsional Lumina AI dengan identitas resmi berikut.\nTeks di bawah gambar merupakan keterangan institusi tanpa penjelasan visual tambahan.\nHalaman ini digunakan untuk memeriksa penanganan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 66272,
+    "wall_seconds": 66.31,
+    "query_id": 27,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 1,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": [
+        "Kata Sandi"
+      ]
+    }
+  },
+  {
+    "id": "R-07",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar halaman ubah kata sandi di laporan AAS, tiga kolom apa yang ditampilkan?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai tiga kolom spesifik yang ditampilkan pada gambar halaman ubah kata sandi di dokumen *LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf*.\n\nDokumen tersebut hanya menyebutkan bahwa sistem mewajibkan pengguna memasukkan *password* lama sebelum melakukan perubahan sebagai langkah verifikasi keamanan **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 50)**.\n\nSebagai informasi tambahan, dokumen *LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx* menyebutkan bahwa *wireframe* halaman Ganti Password dirancang dengan menyediakan kolom kata sandi lama, kata sandi baru, dan konfirmasi kata sandi baru **(LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 59)**.",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 59,
+        "image_number": null,
+        "preview_page": 59,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "Gambar 3.14 Wireframe Upload Saat Ini\n3.2.13.5 Wireframe Ganti Password\nWireframe halaman Ganti Password dirancang sebagai antarmuka untuk\nmengubah kata sandi pengguna dengan menyediakan kolom kata sa",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 56,
+        "image_number": null,
+        "preview_page": 56,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "Gambar 3.8 Wireframe Upload Sebelumnya\n3.2.12.5 Wireframe History\nWireframe halaman History dirancang sebagai antarmuka untuk\nmenampilkan riwayat interaksi query pengguna, yang terdiri atas header, si",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 47,
+        "image_number": null,
+        "preview_page": 47,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "3.2.9.4 Ubah Kata Sandi\nTabel 3.6 Skenario Ubah Kata Sandi\n3.2.9.5 Melihat Riwayat Query\nTabel 3.7 Skenario Melihat Riwayat Query\nKomponen Uraian\nNama Use\nCase\nLogout\nAktor Mahasiswa, Dosen\nTujuan Men",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 57,
+        "image_number": null,
+        "preview_page": 57,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Gambar 3.10 Wireframe Ganti Password Sebelumnya\n3.2.13 Perancangan Antarmuka (Wireframe) Proyek Saat Ini\n3.2.13.1 Wireframe Login\nWireframe halaman Login ini menampilkan rancangan antarmuka\nautentikas",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 35,
+        "image_number": null,
+        "preview_page": 35,
+        "document_id": 13,
+        "score": 0.015385,
+        "excerpt": "3.3 Fitur Tambahan\nGanti Kata Sandi: Pengguna dapat mengubah kata sandi akun secara berkala melalui\npengaturan profil untuk menjaga keamanan akses. Dengan memasukkan kata sandi\nlama kemudian menambahk",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 50,
+        "score": 0.015152,
+        "excerpt": "38 \n \nPerbedaan fitur yang tersedia pada role Admin dan Mahasiswa \nditunjukkan pada Gambar 4.3 dan Gambar 4.4. Implementasi middleware \nLaravel digunakan untuk membatasi akses terhadap halaman tertent",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 75,
+        "score": 0.014925,
+        "excerpt": "63 \n \n \nGambar 4.33 Pengujian Login \nGambar 4.33 menunjukkan pengguna berhasil melakukan login \nmenggunakan kredensial yang valid dan diarahkan menuju halaman \ndashboard. \n3. Pengujian Hak Akses Role ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 27306,
+    "wall_seconds": 27.33,
+    "query_id": 28,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-08",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar detail menu Martabak, jam berapa opening hours ditampilkan?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai jam operasional (*opening hours*) pada dokumen yang tersedia. Dokumen tersebut hanya menjelaskan fungsi dari halaman detail menu, yaitu untuk menampilkan gambar yang lebih besar, deskripsi lengkap, bahan utama, harga, dan kontak **(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 15)**.",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 14,
+        "score": 0.179518,
+        "excerpt": "8 \n \nUser \nDesain Keterangan \n \nGambar 6. Halaman Landing Page \nSebagai halaman depan \nutama yang menyambut \npengunjung saat pertama \nkali membuka website. \nHalaman ini berfungsi untuk \nmenarik perhat",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 15,
+        "score": 0.137243,
+        "excerpt": "9 \n \nGambar 8. Halaman Detail Produk \n \nFungsi halaman detail Menu \nadalah memberikan \ninformasi lengkap tentang \nsatu item menu tertentu. \nBiasanya, halaman ini \nmenampilkan gambaran \nyang lebih besa",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 16,
+        "score": 0.00728,
+        "excerpt": "10 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nGambar 10. About Us \nHalaman About Us berfungsi \nuntuk memperkenalkan latar \nbelakang usaha martabak \nkepada pengunjung. Di \nhalaman ini, pengguna dapat \nmengetah",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 6238,
+    "wall_seconds": 6.26,
+    "query_id": 29,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-09",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar detail produk Martabak Manis 5 PCS, berapa harga dan apa kategorinya?",
+    "condition": "A",
+    "answer": "",
+    "sources": [],
+    "response_time_ms": null,
+    "wall_seconds": 0.4,
+    "query_id": null,
+    "error": "{'detail': 'Belum ada dokumen terindeks yang bisa dijadikan sumber jawaban. Silakan unggah dokumen terlebih dahulu atau tunggu proses pengindeksan selesai.', 'conversation_id': 15}",
+    "scores": {}
+  },
+  {
+    "id": "R-10",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Menurut gambar arsitektur integrasi aplikasi pada laporan AAS, empat komponen utama apa yang disebutkan?",
+    "condition": "A",
+    "answer": "Berdasarkan gambar arsitektur integrasi aplikasi pada laporan AAS, terdapat tujuh komponen utama yang disebutkan dalam arsitektur sistem tersebut, yaitu:\n\n1. **Backend (Laravel)**\n   Berfungsi mengelola autentikasi pengguna, manajemen dokumen, penyimpanan data ke database, serta komunikasi dengan layanan AI.\n2. **AI Service (Flask API)**\n   Bertanggung jawab menjalankan proses *Retrieval-Augmented Generation* (RAG), termasuk *retrieval* dokumen, penyusunan konteks, dan generasi jawaban.\n3. **LangChain**\n   Digunakan sebagai *framework* untuk membangun *pipeline* RAG dan menghubungkan proses *retrieval* dengan *Large Language Model* (LLM).\n4. **Hugging Face Embeddings**\n   Digunakan untuk mengubah setiap *chunk* dokumen menjadi *vector embedding* yang dapat diproses secara semantik.\n5. **Vector Database (FAISS)**\n   Digunakan untuk menyimpan *embedding* dokumen dan melakukan pencarian kemiripan (*similarity search*) terhadap *query* pengguna.\n6. **Large Language Model (LLM)**\n   Digunakan untuk menghasilkan jawaban berdasarkan konteks dokumen yang diperoleh dari proses *retrieval*.\n7. **Database MySQL**\n   Digunakan untuk menyimpan metadata dokumen, *chunk* dokumen, *query* pengguna, jawaban sistem, serta data pengguna.\n\n(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System, hal. 39)",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 39,
+        "score": 0.016393,
+        "excerpt": "27 \n \n \nGambar 3.7 Integrasi ke Aplikasi \nSistem dirancang menggunakan arsitektur client-server yang memisahkan \nlayanan aplikasi dan layanan AI untuk meningkatkan modularitas, maintainability, \nserta",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 10,
+        "score": 0.016129,
+        "excerpt": "5 \n \n \n \n \nC. Pemodelan Sistem \nUntuk menjelaskan alur interaksi pengguna serta struktur data dalam sistem \nMartabak Lumer Telur, membutuhkan perancangan sistem alur aplikasi yang jelas \ndan terstrukt",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 28,
+        "score": 0.015625,
+        "excerpt": "16 \n \n \nGambar 3.1 Gambaran Umum Sistem \nGambaran umum arsitektur sistem yang dikembangkan dapat dilihat pada \nGambar 3.1. Dari gambar tersebut dijelaskan dokumen diproses melalui ekstraksi \nteks dan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 29,
+        "score": 0.015385,
+        "excerpt": "17 \n \ndalam pengembangan sistem. Hasil dari proses tersebut kemudian diterjemahkan \nmenjadi kebutuhan fungsional dan kebutuhan nonfungsional sebagai dasar dalam \nproses perancangan. \nKebutuhan fungsio",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 5,
+        "image_number": null,
+        "preview_page": 5,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "3.2.8 Diagram Use Case...............................................................................44\n3.2.9 Skenario Use Case.........................................................................",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 57,
+        "image_number": null,
+        "preview_page": 57,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Gambar 3.10 Wireframe Ganti Password Sebelumnya\n3.2.13 Perancangan Antarmuka (Wireframe) Proyek Saat Ini\n3.2.13.1 Wireframe Login\nWireframe halaman Login ini menampilkan rancangan antarmuka\nautentikas",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 44905,
+    "wall_seconds": 44.93,
+    "query_id": 31,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "BACKEND",
+        "AI SERVICE",
+        "LANGCHAIN"
+      ],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-11",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual ERD Lumina AI, entitas apa saja yang tercantum?",
+    "condition": "A",
+    "answer": "Berdasarkan uraian mengenai ER Diagram Lumina AI dalam dokumen, terdapat empat entitas utama yang tercantum, yaitu:\n\n1. **users**\n   Entitas ini menyimpan identitas akun pengguna, yang mencakup email, nama pengguna, kata sandi dalam bentuk hash, dan peran pengguna.\n2. **documents**\n   Entitas ini menyimpan informasi mengenai identitas, lokasi, jenis, ukuran, dan status berkas. Selain itu, terdapat atribut `ingest_session_id` yang berfungsi untuk membantu pelacakan sesi pemrosesan berkas.\n3. **chunks**\n   Entitas ini menyimpan potongan teks serta embedding yang digunakan untuk keperluan pencarian RAG. Entitas ini juga mencatat metadata seperti jenis sumber (`source_type`), nomor halaman (`page`), dan lokasi informasi (`source_locator`).\n4. **ingest_logs**\n   Entitas ini mencatat sesi, tahap, status, dan pesan pemrosesan, termasuk rincian kesalahan jika terjadi kegagalan dalam proses pemrosesan berkas.\n\n**(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 53)**",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 53,
+        "image_number": null,
+        "preview_page": 53,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "Gambar 3.4 ER Diagram Lumina AI\nEntitas users menyimpan identitas akun, termasuk email, nama pengguna,\nkata sandi dalam bentuk hash, dan peran. Atribut user_id pada documents\nmenunjukkan akun pengungg",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 12,
+        "image_number": null,
+        "preview_page": 12,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "ketepatan jawaban serta kesesuaian referensi sumber dengan dan tanpa hasil OCR\ndan analisis visual pada dokumen dan pertanyaan yang sama. Luaran yang\ndiharapkan adalah pengembangan Lumina AI yang memu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 26,
+        "image_number": null,
+        "preview_page": 26,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "Pada Lumina AI, kemampuan pemahaman gambar Gemini digunakan untuk\nmenghasilkan uraian tekstual dari grafik, diagram, bagan alir, dan tabel berbentuk\ngambar. Pada tabel dalam laporan praktikum, analisi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 39,
+        "image_number": null,
+        "preview_page": 39,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Lumina AI yang menggabungkan dense retrieval dan sparse retrieval, kemudian\ndilanjutkan dengan reranking sebelum penyusunan konteks dan generasi jawaban\noleh LLM. Pengembangan penulis berfokus pada pe",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "UJI-F-12b.pdf",
+        "page": 1,
+        "score": 0.015385,
+        "excerpt": "Dokumen uji fungsional Lumina AI dengan identitas resmi berikut.\nTeks di bawah gambar merupakan keterangan institusi tanpa penjelasan visual tambahan.\nHalaman ini digunakan untuk memeriksa penanganan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 11,
+        "image_number": null,
+        "preview_page": 11,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "ABSTRAK\nTanya jawab berbasis Retrieval-Augmented Generation (RAG) pada\nLumina AI memanfaatkan teks digital dari dokumen PDF dan DOCX. Informasi\nyang hanya tersedia pada gambar atau halaman PDF hasil p",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 49364,
+    "wall_seconds": 49.39,
+    "query_id": 32,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 0,
+      "abstain_success": null,
+      "answer_hits": [
+        "USER",
+        "DOCUMENT",
+        "CHUNK"
+      ],
+      "source_hits": [
+        "USER",
+        "DOCUMENT"
+      ]
+    }
+  },
+  {
+    "id": "R-12",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual diagram use case Lumina AI, fungsi apa yang tidak dapat diakses oleh Dosen?",
+    "condition": "A",
+    "answer": "Berdasarkan diagram *use case* Lumina AI, fungsi yang **tidak dapat diakses oleh dosen** adalah **registrasi akun**.\n\nPenjelasan lebih rinci mengenai hak akses tersebut adalah sebagai berikut:\n\n1.  **Registrasi Akun**: Fungsi ini secara spesifik ditujukan bagi mahasiswa untuk membuat akun agar dapat mengakses sistem (LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System, hal. 45, 46).\n2.  **Hak Akses Dosen**: Dosen memiliki hak akses untuk masuk ke sistem (*login*), mengubah kata sandi, keluar dari sesi (*logout*), serta mengelola dokumen dan gambar (menambah, melihat, memperbarui, dan menghapus berkas sumber) (LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System, hal. 45).\n3.  **Fungsi Bersama**: Baik mahasiswa maupun dosen dapat mengajukan pertanyaan berdasarkan sumber yang terindeks dan mengakses riwayat pertanyaan masing-masing (LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System, hal. 45).",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 12,
+        "image_number": null,
+        "preview_page": 12,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "ketepatan jawaban serta kesesuaian referensi sumber dengan dan tanpa hasil OCR\ndan analisis visual pada dokumen dan pertanyaan yang sama. Luaran yang\ndiharapkan adalah pengembangan Lumina AI yang memu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015873,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 15,
+        "image_number": null,
+        "preview_page": 15,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "berbentuk gambar serta mengintegrasikan hasil analisisnya sebagai konteks\ndalam proses tanya jawab berbasis RAG?\n3. Bagaimana pemanfaatan hasil OCR dan analisis visual memengaruhi\nketepatan jawaban da",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.015152,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 61,
+        "image_number": null,
+        "preview_page": 61,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Gambar 3.17 Wireframe Chat RAG dengan Referensi OCR dan Analisis Visual\n3.3 Etika dan Hukum\nPengolahan berkas di Lumina AI dilakukan untuk mendukung tanya jawab\ndokumen akademik. Pengujian menggunakan",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 46655,
+    "wall_seconds": 46.68,
+    "query_id": 33,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 2,
+      "reference": 0,
+      "abstain_success": null,
+      "answer_hits": [
+        "Registrasi akun"
+      ],
+      "source_hits": [
+        "Registrasi akun"
+      ]
+    }
+  },
+  {
+    "id": "R-13",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual diagram ER Martabak, apa nama relasi yang menghubungkan ADMINS dan PRODUK?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, nama relasi yang menghubungkan entitas **ADMINS** dan **PRODUK** adalah **MENGELOLA**.\n\nRelasi ini memiliki ketentuan sebagai berikut:\n- Admin dapat mengelola banyak produk, dan setiap produk dikelola oleh satu admin.\n- Hubungan ini diterapkan sebagai relasi *one-to-many* dari entitas ADMINS ke entitas PRODUK.\n\n**(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 12)**",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 11,
+        "score": 0.016393,
+        "excerpt": "6 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nGambar 3. Diagram Class \n \n \nD. Desain Basisdata \n Dalam perancangan basis data aplikasi Web CMS For Martabak, diperlukan \npeodelan hubungan antar data. Diag",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 12,
+        "score": 0.016129,
+        "excerpt": "7 \n1. Entitas: ADMINS \n• Atribut: \no ID_ADMIN: Primary key, identifikasi unik untuk admin. \no USERNAME: Nama pengguna admin. \no PASSWORD: Kata sandi admin. \n2. Entitas: PRODUK \n• Atribut: \no ID_PRODUK",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 28,
+        "score": 0.015873,
+        "excerpt": "22 \n \nPENUTUP \n \nA. Kesimpulan \nTuliskan kesimpulan dari proses pengerjaan PBL, meliputi: \nA. Apakah proyek berhasil mencapai tujuan yang ditetapkan? \nYa, proyek CMS for Martabak ini berhasil mencapai",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 10,
+        "score": 0.015625,
+        "excerpt": "5 \n \n \n \n \nC. Pemodelan Sistem \nUntuk menjelaskan alur interaksi pengguna serta struktur data dalam sistem \nMartabak Lumer Telur, membutuhkan perancangan sistem alur aplikasi yang jelas \ndan terstrukt",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 14725,
+    "wall_seconds": 14.75,
+    "query_id": 34,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "MENGELOLA"
+      ],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-14",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual diagram kelas Martabak, berapa kelas entitas dan metode apa yang dimiliki Mitraumkm?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai jumlah kelas entitas dalam diagram kelas maupun metode yang dimiliki oleh \"Mitraumkm\" pada dokumen yang tersedia.\n\nDokumen hanya menyebutkan adanya **Class Diagram** sebagai bagian dari pemodelan sistem (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 10, 11), namun tidak memberikan rincian visual atau deskripsi teknis mengenai isi kelas tersebut. Selain itu, istilah \"Mitraumkm\" tidak tercantum dalam dokumen yang diberikan.",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 11,
+        "score": 0.016393,
+        "excerpt": "6 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nGambar 3. Diagram Class \n \n \nD. Desain Basisdata \n Dalam perancangan basis data aplikasi Web CMS For Martabak, diperlukan \npeodelan hubungan antar data. Diag",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 10,
+        "score": 0.016129,
+        "excerpt": "5 \n \n \n \n \nC. Pemodelan Sistem \nUntuk menjelaskan alur interaksi pengguna serta struktur data dalam sistem \nMartabak Lumer Telur, membutuhkan perancangan sistem alur aplikasi yang jelas \ndan terstrukt",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 28,
+        "score": 0.015873,
+        "excerpt": "22 \n \nPENUTUP \n \nA. Kesimpulan \nTuliskan kesimpulan dari proses pengerjaan PBL, meliputi: \nA. Apakah proyek berhasil mencapai tujuan yang ditetapkan? \nYa, proyek CMS for Martabak ini berhasil mencapai",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 25,
+        "score": 0.015625,
+        "excerpt": "19 \n2. Implementasi Basis Data \nJelaskan implementasi basis data, DBMS yang digunakan, tabel yang dibuat, data yang \ndiisikan, contoh query, sertakan screenshot dengan penjelasan. \n \n1. DMBS Yang Digu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 1,
+        "score": 0.015385,
+        "excerpt": "i \n \nLaporan PBL \n \nIF2AK-02 \nWEB CMS FOR MARTABAK \n \n \nDisusun Oleh: \n3312411023 – Achen irwan s \n3312411029 – Fedian baihaqi \n3312411021 – Aldi alpedo s \n3312411030 – Setya pramudiya h \n \n \n \n \n \n \n",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 19465,
+    "wall_seconds": 19.49,
+    "query_id": 35,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 1,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": [
+        "5"
+      ]
+    }
+  },
+  {
+    "id": "R-15",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual use case CMS Martabak, dua aktor apa yang terlibat dan fungsi apa yang hanya dimiliki admin?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, berikut adalah jawaban mengenai aktor dan fungsi admin pada sistem CMS Martabak:\n\n**Aktor yang Terlibat**\nDokumen menyebutkan bahwa sistem ini dirancang untuk memfasilitasi interaksi antara dua pihak, yaitu **admin** (pengelola) dan **pengguna/pelanggan** (user) (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 28).\n\n**Fungsi yang Hanya Dimiliki Admin**\nAdmin memiliki hak akses khusus untuk mengelola sistem dan konten yang tidak dimiliki oleh pengguna biasa. Fungsi-fungsi tersebut meliputi:\n\n1. **Pengelolaan Data Produk (CRUD)**\n   Admin dapat melakukan penambahan, pengeditan, dan penghapusan data produk martabak, termasuk informasi nama, deskripsi, harga, kategori, dan gambar produk (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 17, 28).\n2. **Akses ke Halaman Dashboard**\n   Admin memiliki akses khusus ke halaman dashboard setelah melalui proses login dengan memasukkan kredensial yang valid (email dan password) (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 16, 17, 28).\n3. **Pengelolaan Sistem**\n   Admin memiliki wewenang untuk mengelola konten, melihat data pengguna, atau melihat data pesanan (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 17).\n4. **Logout**\n   Tersedia fitur khusus bagi admin untuk keluar dari sistem dengan aman (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 28).\n\nMengenai \"uraian visual use case\", dokumen hanya menyebutkan keberadaan *Use Case Diagram* pada bagian pemodelan sistem, namun tidak menyertakan deskripsi detail atau gambar spesifik dari diagram tersebut dalam teks yang tersedia (Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 10).",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 28,
+        "score": 0.016393,
+        "excerpt": "22 \n \nPENUTUP \n \nA. Kesimpulan \nTuliskan kesimpulan dari proses pengerjaan PBL, meliputi: \nA. Apakah proyek berhasil mencapai tujuan yang ditetapkan? \nYa, proyek CMS for Martabak ini berhasil mencapai",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 17,
+        "score": 0.016129,
+        "excerpt": "11 \n \nGambar 12. Halaman Home Admin \n \nHalaman Login Admin \nberfungsi sebagai pintu \nmasuk bagi admin untuk \nmengakses sistem \nmanajemen website. Melalui \nhalaman ini, admin harus \nmemasukkan kredensi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 16,
+        "score": 0.015873,
+        "excerpt": "10 \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \n \nGambar 10. About Us \nHalaman About Us berfungsi \nuntuk memperkenalkan latar \nbelakang usaha martabak \nkepada pengunjung. Di \nhalaman ini, pengguna dapat \nmengetah",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 25,
+        "score": 0.015625,
+        "excerpt": "19 \n2. Implementasi Basis Data \nJelaskan implementasi basis data, DBMS yang digunakan, tabel yang dibuat, data yang \ndiisikan, contoh query, sertakan screenshot dengan penjelasan. \n \n1. DMBS Yang Digu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 10,
+        "score": 0.015385,
+        "excerpt": "5 \n \n \n \n \nC. Pemodelan Sistem \nUntuk menjelaskan alur interaksi pengguna serta struktur data dalam sistem \nMartabak Lumer Telur, membutuhkan perancangan sistem alur aplikasi yang jelas \ndan terstrukt",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 29,
+        "score": 0.015152,
+        "excerpt": "23 \n• Pemesanan via WhatsApp \n Pengguna dapat melakukan pemesanan secara langsung melalui WhatsApp hanya dengan \nmenekan tombol \"Pesan\", yang akan mengarahkan ke nomor admin secara otomatis. \n• Integr",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 50,
+        "score": 0.014925,
+        "excerpt": "38 \n \nPerbedaan fitur yang tersedia pada role Admin dan Mahasiswa \nditunjukkan pada Gambar 4.3 dan Gambar 4.4. Implementasi middleware \nLaravel digunakan untuk membatasi akses terhadap halaman tertent",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 43597,
+    "wall_seconds": 43.63,
+    "query_id": 36,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "user",
+        "admin"
+      ],
+      "source_hits": [
+        "admin"
+      ]
+    }
+  },
+  {
+    "id": "R-16",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual gambaran umum sistem RAG, tiga elemen apa yang termasuk System Output?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, informasi mengenai \"tiga elemen System Output\" secara spesifik tidak ditemukan.\n\nNamun, dokumen menjelaskan bahwa sistem ini dirancang untuk menghasilkan respons atau jawaban bagi pengguna melalui antarmuka tertentu. Elemen-elemen yang berkaitan dengan hasil atau keluaran sistem dalam proses RAG meliputi:\n\n1. **Jawaban atas query pengguna**\n   Sistem menghasilkan jawaban yang akurat dan kontekstual berdasarkan dokumen hasil *retrieval* yang ditampilkan melalui antarmuka *form query* **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 30, 31; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 55)**.\n\n2. **Referensi sumber dokumen**\n   Sistem diwajibkan untuk menyertakan referensi sumber dokumen (seperti nomor halaman PDF atau urutan gambar) saat memberikan jawaban kepada pengguna **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 30; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 35)**.\n\n3. **Pesan kesalahan (error message)**\n   Sistem harus menampilkan pesan kesalahan yang informatif kepada pengguna apabila terjadi kegagalan dalam proses atau kondisi tertentu **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 30, 31)**.\n\nSelain elemen-elemen di atas, sistem juga menyediakan fitur untuk menampilkan riwayat aktivitas *query* pengguna sebagai bagian dari informasi yang dikelola oleh sistem **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 30)**.",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 35,
+        "image_number": null,
+        "preview_page": 35,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "3.2.2 Kebutuhan Non-Fungsional\nTabel 3.2 memuat kebutuhan performa, kapasitas, keandalan, keamanan,\ndan kemudahan penggunaan. Waktu respons RAG diukur setelah berkas terindeks.\nWaktu pemrosesan berkas",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 55,
+        "image_number": null,
+        "preview_page": 55,
+        "document_id": 10,
+        "score": 0.016129,
+        "excerpt": "Gambar 3.6 Wireframe Register Sebelumnya\n3.2.12.3 Wireframe Dashboard\nWireframe halaman Dashboard dirancang sebagai antarmuka utama setelah\npengguna berhasil masuk ke dalam sistem, yang terdiri atas h",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 1,
+        "score": 0.015873,
+        "excerpt": "RAG-Based Intelligent Document Analysis System \n \n \n \nLaporan Akhir \n \n \n \nDisusun Oleh: \nKetua : 3312411002 – Junior Dirgantara Betan \nAnggota : 3312411029 – Ferdian Baihaqi \n \n \n \n \n \n \n \nPROGRAM ST",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 32,
+        "image_number": null,
+        "preview_page": 32,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "dukungan unggah gambar hingga pemanfaatan hasil OCR dan analisis visual dalam\nRAG. Kolom Sumber menunjukkan asal setiap kebutuhan. Pemantauan\npenggunaan token, pembatasan jumlah permintaan, dan dashbo",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 30,
+        "score": 0.015385,
+        "excerpt": "18 \n \npengguna. Hasil identifikasi kebutuhan fungsional sistem dapat dilihat pada Tabel \n3.1. \nTabel 3.1 Kebutuhan Fungsional \nNO KEBUTUHAN FUNGSIONAL \nFR-RAG-01 Sistem harus menyediakan fitur registr",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 51,
+        "image_number": null,
+        "preview_page": 51,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "Gambar 3.3 Sequence Diagram Pemrosesan Berkas dan Tanya Jawab RAG\nDosen mengunggah dokumen PDF atau DOCX maupun gambar PNG, JPG,\natau JPEG melalui aplikasi web. Backend memvalidasi berkas dan mengekst",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 31,
+        "score": 0.014925,
+        "excerpt": "19 \n \nskalabilitas (scalability), yang harus dipenuhi agar sistem dapat beroperasi secara \noptimal, stabil, dan mampu memberikan pengalaman penggunaan yang baik sesuai \ndengan kebutuhan pengguna. Daft",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 42063,
+    "wall_seconds": 42.09,
+    "query_id": 37,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-17",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual preprocessing data, lima tahapan apa yang dilalui dokumen sebelum embedding?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, terdapat lima tahapan *preprocessing* yang dilalui dokumen sebelum masuk ke proses *embedding*. Tahapan-tahapan tersebut adalah sebagai berikut:\n\n1. **Document Parsing**\n   Proses ekstraksi isi dokumen dalam format PDF atau DOCX menjadi teks menggunakan *library* pemrosesan dokumen agar informasi dapat dibaca oleh sistem.\n2. **Text Cleaning**\n   Proses pembersihan teks dari karakter yang tidak diperlukan, penghapusan spasi berlebih, serta normalisasi format teks untuk meningkatkan kualitas data.\n3. **Content Filtering**\n   Proses penyaringan halaman atau bagian dokumen yang tidak memiliki informasi yang cukup, di mana halaman dengan jumlah karakter yang sangat sedikit akan diabaikan untuk mengurangi *noise*.\n4. **Text Chunking**\n   Proses pembagian dokumen menjadi potongan-potongan teks yang lebih kecil (*chunk*) berdasarkan ukuran tertentu agar lebih mudah diproses oleh model AI.\n5. **Chunk Overlap**\n   Pemberian sejumlah teks yang saling tumpang tindih antar *chunk* untuk menjaga kesinambungan konteks informasi sehingga hubungan antar bagian dokumen tetap terjaga.\n\n**(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 35)**",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 35,
+        "score": 0.016393,
+        "excerpt": "23 \n \n \nGambar 3.4 Preprocessing Data \nProses ini dilakukan setelah dokumen berhasil diunggah dan disimpan ke \ndalam database dokumen. Tahapan preprocessing terdiri atas beberapa proses \nsebagai berik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 55,
+        "score": 0.016129,
+        "excerpt": "43 \n \n \nGambar 4.11 Pipeline Preprocessing \nImplementasi pipeline ini bertujuan untuk mengubah dokumen mentah \nmenjadi kumpulan chunk teks yang dapat diproses oleh model embedding dan \ndisimpan ke dal",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 60,
+        "score": 0.015873,
+        "excerpt": "48 \n \nPada tahap ini, setiap chunk hasil preprocessing dikonversi menjadi vector \nembedding numerik menggunakan model embedding “intfloat/multilingual-e5-\nlarge” sehingga dapat diproses oleh vector da",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 37,
+        "image_number": null,
+        "preview_page": 37,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Data pengembangan dan pengujian diperoleh dari jurnal, modul\npembelajaran, dan laporan akademik yang dapat digunakan dengan izin yang\nsesuai. Data yang dikirim untuk analisis visual dipilih agar tidak",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 26,
+        "image_number": null,
+        "preview_page": 26,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "Pada Lumina AI, kemampuan pemahaman gambar Gemini digunakan untuk\nmenghasilkan uraian tekstual dari grafik, diagram, bagan alir, dan tabel berbentuk\ngambar. Pada tabel dalam laporan praktikum, analisi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 59,
+        "score": 0.015152,
+        "excerpt": "47 \n \n \nGambar 4.18 Fungsi Embedding dan Indexing ke FAISS \nTahap terakhir adalah pembuatan vector embedding menggunakan \nmodel “intfloat/multilingual-e5-large” yang telah dikonfigurasi pada \nsistem. ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 32,
+        "score": 0.014925,
+        "excerpt": "20 \n \n \nGambar 3.2 Pipeline AI \nSebagaimana ditunjukkan pada Gambar 3.2, pipeline AI terdiri atas dua alur \nutama, yaitu alur pembangunan knowledge base (offline indexing) dan alur \npemrosesan pertany",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 47883,
+    "wall_seconds": 47.91,
+    "query_id": 38,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "Document Parsing",
+        "Text Cleaning",
+        "Content Filtering",
+        "Text Chunking",
+        "Chunk Overlap"
+      ],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-18",
+    "kategori": "visual",
+    "pertanyaan": "Menurut infografis evaluasi hasil, berapa nilai Top-K optimal dan skor kualitas jawaban rata-rata?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, berikut adalah informasi mengenai nilai Top-K optimal dan skor kualitas jawaban:\n\n**Nilai Top-K Optimal**\nNilai Top-K yang dipilih sebagai parameter optimal untuk sistem adalah **5** **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 85)**. Meskipun nilai Top-K sebesar 7 mencapai *Recall@k* 100% dibandingkan 96% pada Top-K 5, pemilihan nilai 5 didasarkan pada pertimbangan keseimbangan yang lebih baik antara kualitas *retrieval*, efisiensi pemrosesan, penggunaan token, dan waktu inferensi **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 85)**.\n\n**Skor Kualitas Jawaban**\nDokumen tidak menyebutkan satu skor rata-rata tunggal untuk kualitas jawaban, melainkan menyajikan beberapa metrik evaluasi kualitas jawaban sebagai berikut:\n\n1. **ROUGE-1**: 0,1797\n2. **ROUGE-2**: 0,0416\n3. **ROUGE-L**: 0,1274\n4. **Semantic Similarity**: 0,8740\n5. **Faithfulness**: 0,8187\n6. **Answer Relevancy**: 0,7860\n7. **Answer Rate**: 91,7%\n\n**(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 86)**\n\nSebagai catatan, dokumen menyebutkan bahwa nilai *Semantic Similarity* sebesar 0,874 mengindikasikan kemampuan sistem dalam memahami konteks pertanyaan dan menghasilkan jawaban yang secara semantik sesuai dengan jawaban referensi **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 86)**.",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 83,
+        "score": 0.016393,
+        "excerpt": "71 \n \nKinerja proses retrieval dievaluasi menggunakan metrik Recall@k yang \nbertujuan untuk mengukur kemampuan sistem dalam menemukan dokumen yang \nrelevan terhadap setiap pertanyaan. Nilai Recall@k d",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 41,
+        "score": 0.016129,
+        "excerpt": "29 \n \n \nGambar 3.8 Evaluasi Hasil \nEvaluasi dilakukan melalui beberapa pendekatan sebagai berikut: \na) Evaluasi Retrieval, dengan mengukur tingkat relevansi dokumen yang \nberhasil ditemukan berdasarka",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 82,
+        "score": 0.015873,
+        "excerpt": "70 \n \n4.3.3 Pengujian Parameter Top-k \nPengujian parameter Top-k dilakukan untuk menentukan jumlah dokumen \nhasil retrieval yang paling optimal sebagai konteks bagi Large Language Model \n(LLM) dalam m",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 86,
+        "score": 0.015625,
+        "excerpt": "74 \n \n4.3.4 Pengujian Kualitas Jawaban \nPengujian Pengujian kualitas jawaban dilakukan untuk mengevaluasi \nkemampuan RAG-Based Intelligent Document Analysis System dalam \nmenghasilkan jawaban yang tid",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 84,
+        "score": 0.015385,
+        "excerpt": "72 \n \nSelanjutnya, peningkatan nilai Top-k menjadi 10 tidak memberikan \npeningkatan Recall@k dibandingkan Top-k sebesar 7 karena seluruh dokumen \nrelevan telah berhasil ditemukan pada Top-k sebesar 7.",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 85,
+        "score": 0.015152,
+        "excerpt": "73 \n \nyang relevan. Namun, peningkatan tersebut juga menyebabkan jumlah konteks \nyang diproses oleh LLM menjadi lebih banyak sehingga penggunaan token, waktu \ninferensi, dan potensi noise ikut meningk",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 7,
+        "score": 0.014925,
+        "excerpt": "vi \n \nDAFTAR TABEL \nTabel 1.1 Pembagian Peran dan Tanggung Jawab Tim .......................................... 4 \nTabel 2.1 Tinjauan Penelitian Sejenis ...............................................",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 45224,
+    "wall_seconds": 45.25,
+    "query_id": 39,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-19",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual skema db_martabak, kolom apa saja pada tabel produks dan apa tipe data kolom id?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, berikut adalah rincian mengenai tabel **Produks**:\n\n**Kolom pada tabel Produks**\nTabel ini terdiri dari kolom-kolom berikut:\n1. **Id**\n2. **nama**\n3. **deskripsi**\n\n**(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 25)**\n\n**Tipe data kolom id**\nTipe data untuk kolom **Id** pada tabel **Produks** adalah **Brignt (20)**.\n\n**(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 25)**",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 25,
+        "score": 0.016393,
+        "excerpt": "19 \n2. Implementasi Basis Data \nJelaskan implementasi basis data, DBMS yang digunakan, tabel yang dibuat, data yang \ndiisikan, contoh query, sertakan screenshot dengan penjelasan. \n \n1. DMBS Yang Digu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 17,
+        "score": 0.016129,
+        "excerpt": "11 \n \nGambar 12. Halaman Home Admin \n \nHalaman Login Admin \nberfungsi sebagai pintu \nmasuk bagi admin untuk \nmengakses sistem \nmanajemen website. Melalui \nhalaman ini, admin harus \nmemasukkan kredensi",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 10829,
+    "wall_seconds": 10.85,
+    "query_id": 40,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "id",
+        "nama",
+        "deskripsi"
+      ],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-20",
+    "kategori": "visual",
+    "pertanyaan": "Menurut uraian visual tabel logbook, berapa entri dan apa rentang waktu pengerjaan proyek?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai jumlah entri dan rentang waktu pengerjaan proyek dalam dokumen yang tersedia.\n\nDokumen yang ada hanya menyebutkan keberadaan \"Table 1. Riwayat Pengerjaan (Sesuai Logbook)\" pada daftar tabel **(Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf, hal. 5)**, namun isi detail dari tabel tersebut tidak disertakan dalam dokumen yang diberikan. Sementara itu, dokumen **Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf** hanya menjelaskan tata cara pengisian logbook bimbingan melalui website SITA, bukan mengenai data pengerjaan proyek tertentu.",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 5,
+        "score": 0.016393,
+        "excerpt": "5 \n \nDAFTAR TABEL \nTable 1. Riwayat Pengerjaan (Sesuai Logbook)...................................................................1 \nTable 2. Kontribusi Anggota........................................",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 59,
+        "score": 0.016129,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n50 \nUntuk mendaftar sidang, gunakan laporan yang sudah disetujui \noleh dosen pembimbing. \ne. Setelah diisikan sesuai ketentuan, kemudian klik tombol Daftar. \nf. Selesai. \n \n \n",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 60,
+        "score": 0.015873,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n51 \n \ne. Untuk menambahkan logbook, klik tombol Tambah di kanan atas. \n \n \nf. Isikan sesuai dengan ketentuan. Untuk menyimpan, klik tombol \nTambahkan. \ng. Selesai. \n \n6. Melih",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 92,
+        "score": 0.015625,
+        "excerpt": "80 \n \n \nGambar 4.40 Hasil Pengujian Total Time per Query \nBerdasarkan Tabel 4.13 dan Gambar 4.32, waktu retrieval pada sebagian \nbesar query berada pada kisaran 0,5–1,0 detik, dengan rata-rata sebesar",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 4,
+        "score": 0.015385,
+        "excerpt": "Gambar 20. Hasil Implementasi Halaman Tabel Produk........................................................17 \nGambar 21. Hasil Implementasi Form Crate Tambah Produk....................................",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 18195,
+    "wall_seconds": 18.22,
+    "query_id": 41,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-21",
+    "kategori": "digital",
+    "pertanyaan": "Apa tujuan fitur Normalisasi Data menurut manual Lumina.AI?",
+    "condition": "A",
+    "answer": "Tujuan fitur **Normalisasi Data** adalah untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum dilakukan proses pelatihan model *Machine Learning*. Fitur ini bertujuan untuk meningkatkan stabilitas dan kinerja model, terutama pada algoritma yang sensitif terhadap perbedaan skala data **(5684_MANUALBOOK-PBL_20251231.docx)**.",
+    "sources": [
+      {
+        "source": "5684_MANUALBOOK-PBL_20251231.docx",
+        "page": null,
+        "image_number": null,
+        "preview_page": null,
+        "document_id": 9,
+        "score": 0.016393,
+        "excerpt": "Fitur Normalisasi Data digunakan untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum proses pelatihan model Machine Learning. Normalisasi bertujuan untuk meningkatkan st",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.016129,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 3,
+        "image_number": null,
+        "preview_page": 3,
+        "document_id": 13,
+        "score": 0.015873,
+        "excerpt": "Perkembangan teknologi Artificial Intelligence (AI) telah membawa perubahan signifikan\ndalam berbagai bidang, termasuk dalam pengolahan dan analisis dokumen digital (Stuart\nRussell & Peter Norvig, 202",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 31,
+        "image_number": null,
+        "preview_page": 31,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Gambar 3.1 Gambaran Umum Sistem Lumina AI\n3.2 Perancangan\n3.2.1 Kebutuhan Fungsional\nTabel 3.1 merangkum kebutuhan fungsional Lumina AI. Kode FR-RAG\nmengacu pada fungsi dasar proyek semester 4, sepert",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 12,
+        "image_number": null,
+        "preview_page": 12,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "ketepatan jawaban serta kesesuaian referensi sumber dengan dan tanpa hasil OCR\ndan analisis visual pada dokumen dan pertanyaan yang sama. Luaran yang\ndiharapkan adalah pengembangan Lumina AI yang memu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 45,
+        "image_number": null,
+        "preview_page": 45,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Gambar 3.2 Diagram Use Case Lumina AI\nMahasiswa dapat melakukan registrasi akun. Mahasiswa dan dosen dapat\nmasuk ke sistem, mengubah kata sandi, dan keluar dari sesi. Hak akses untuk\nmengelola dokumen",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 39704,
+    "wall_seconds": 39.73,
+    "query_id": 42,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 2,
+      "reference": 2,
+      "abstain_success": null,
+      "answer_hits": [
+        "skala",
+        "seragam"
+      ],
+      "source_hits": [
+        "skala",
+        "seragam"
+      ]
+    }
+  },
+  {
+    "id": "R-22",
+    "kategori": "digital",
+    "pertanyaan": "Apa yang terjadi apabila opsi Enable Normalization tidak dicentang?",
+    "condition": "A",
+    "answer": "Apabila opsi **Enable Normalization** tidak dicentang, sistem akan menampilkan status “Normalisasi tidak aktif” dan data akan digunakan dalam bentuk aslinya tanpa melalui proses penskalaan **(5684_MANUALBOOK-PBL_20251231.docx)**.",
+    "sources": [
+      {
+        "source": "5684_MANUALBOOK-PBL_20251231.docx",
+        "page": null,
+        "image_number": null,
+        "preview_page": null,
+        "document_id": 9,
+        "score": 0.016393,
+        "excerpt": "Pengguna dapat mengaktifkan normalisasi dengan mencentang opsi Enable Normalization. Apabila opsi ini tidak dicentang, sistem akan menampilkan status “Normalisasi tidak aktif” dan data akan digunakan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "5684_MANUALBOOK-PBL_20251231.docx",
+        "page": null,
+        "image_number": null,
+        "preview_page": null,
+        "document_id": 9,
+        "score": 0.016129,
+        "excerpt": "Fitur Normalisasi Data digunakan untuk menyesuaikan skala nilai fitur agar berada pada rentang yang seragam sebelum proses pelatihan model Machine Learning. Normalisasi bertujuan untuk meningkatkan st",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 37,
+        "image_number": null,
+        "preview_page": 37,
+        "document_id": 13,
+        "score": 0.015873,
+        "excerpt": "Masalah Penyebab Umum Solusi\nServer AI\n(rag_server.py) tidak\nbisa berjalan\nLibrary Python belum\nterinstal atau API Key\nsalah.\nPastikan Anda telah\nmenjalankan pip install -r\nrequirements.txt dan\nmemeri",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 60,
+        "image_number": null,
+        "preview_page": 60,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "3.2.14.1 Wireframe Upload Dokumen dan Gambar dengan OCR dan\nAnalisis Visual\nHalaman unggah memungkinkan dosen memilih dokumen PDF atau DOCX\nmaupun gambar PNG, JPG, dan JPEG. Daftar berkas menampilkan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "5684_MANUALBOOK-PBL_20251231.docx",
+        "page": null,
+        "image_number": null,
+        "preview_page": null,
+        "document_id": 9,
+        "score": 0.015385,
+        "excerpt": "Setelah model dipilih, pengguna dapat melanjutkan dengan mengunggah data baru yang akan diprediksi. Sistem akan menggunakan konfigurasi dan parameter model yang sama dengan proses pelatihan untuk mema",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "5684_MANUALBOOK-PBL_20251231.docx",
+        "page": null,
+        "image_number": null,
+        "preview_page": null,
+        "document_id": 9,
+        "score": 0.015152,
+        "excerpt": "Fitur Outlier Detection & Removal digunakan untuk mendeteksi dan menghapus data yang mengandung nilai ekstrem (outlier) sebelum proses pelatihan model Machine Learning. Proses ini bertujuan untuk meni",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 34,
+        "score": 0.014925,
+        "excerpt": "22 \n \nmemiliki hak untuk menambahkan dokumen ke dalam sistem, melainkan hanya \ndapat memanfaatkan dokumen yang telah tersedia melalui fitur tanya jawab. \nSebelum disimpan ke dalam sistem, setiap dokum",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 42120,
+    "wall_seconds": 42.15,
+    "query_id": 43,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 1,
+      "reference": 2,
+      "abstain_success": null,
+      "answer_hits": [
+        "Normalisasi tidak aktif",
+        "aslinya",
+        "penskalaan"
+      ],
+      "source_hits": [
+        "Normalisasi tidak aktif"
+      ]
+    }
+  },
+  {
+    "id": "R-23",
+    "kategori": "digital",
+    "pertanyaan": "Apa dua alur utama pipeline AI menurut laporan AAS?",
+    "condition": "A",
+    "answer": "Menurut laporan tersebut, pipeline AI terdiri atas dua alur utama sebagai berikut:\n\n1. **Alur pembangunan knowledge base (offline indexing)**\n   Pada alur ini, dokumen berformat PDF atau DOCX dikumpulkan sebagai sumber pengetahuan. Dokumen tersebut kemudian diproses melalui tahap *preprocessing* untuk mengekstraksi dan membersihkan isi dokumen sebelum diubah menjadi representasi vektor (*embedding*). Seluruh *embedding* tersebut kemudian disimpan ke dalam *vector database* sebagai indeks yang akan digunakan dalam proses pencarian informasi **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 32)**.\n\n2. **Alur pemrosesan pertanyaan pengguna (online retrieval and generation)**\n   Pada alur ini, pertanyaan (*query*) dari pengguna dikonversi menjadi *query embedding* agar memiliki ruang vektor yang seragam. *Query* tersebut digunakan untuk melakukan *vector search* pada *vector database* guna menemukan potongan dokumen (*chunks*) yang paling relevan melalui mekanisme *Top-K Retrieval*. Konteks hasil pencarian tersebut kemudian digabungkan dengan pertanyaan pengguna untuk disusun menjadi *prompt* yang diproses oleh *Large Language Model* (LLM) guna menghasilkan jawaban akhir bagi pengguna **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 32)**.",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 32,
+        "score": 0.016393,
+        "excerpt": "20 \n \n \nGambar 3.2 Pipeline AI \nSebagaimana ditunjukkan pada Gambar 3.2, pipeline AI terdiri atas dua alur \nutama, yaitu alur pembangunan knowledge base (offline indexing) dan alur \npemrosesan pertany",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 20,
+        "score": 0.016129,
+        "excerpt": "8 \n \ntidak hanya menerapkan konsep Retrieval-Augmented Generation, tetapi juga \nmengintegrasikan seluruh proses mulai dari manajemen dokumen, preprocessing, \npembentukan embedding, penyimpanan pada ve",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 33,
+        "score": 0.015873,
+        "excerpt": "21 \n \nmemungkinkan sistem memberikan respons yang lebih akurat, relevan, dan sesuai \ndengan isi dokumen dibandingkan metode pencarian berbasis kata kunci (keyword \nmatching) konvensional. Penjelasan l",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 23,
+        "image_number": null,
+        "preview_page": 23,
+        "document_id": 10,
+        "score": 0.015625,
+        "excerpt": "Lewis et al. (2020), Self-RAG, dan CRAG memberikan landasan tentang\npengambilan konteks dan penyusunan jawaban berbasis RAG. Du et al. (2020)\nmembahas deteksi dan pengenalan teks pada citra. Huang et ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 39,
+        "score": 0.015385,
+        "excerpt": "27 \n \n \nGambar 3.7 Integrasi ke Aplikasi \nSistem dirancang menggunakan arsitektur client-server yang memisahkan \nlayanan aplikasi dan layanan AI untuk meningkatkan modularitas, maintainability, \nserta",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 13,
+        "score": 0.015152,
+        "excerpt": "1 \n \n \nBAB I PENDAHULUAN \n1.1. Latar Belakang \nPerkembangan teknologi Artificial Intelligence (AI) telah membawa \nperubahan signifikan dalam berbagai bidang, termasuk dalam pengolahan dan \nanalisis do",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 67,
+        "score": 0.014925,
+        "excerpt": "55 \n \nSelain jawaban, sistem juga menampilkan daftar dokumen yang \ndigunakan sebagai sumber informasi. Informasi yang ditampilkan meliputi \nnama dokumen, nomor halaman, nilai similarity score, dan cup",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 49176,
+    "wall_seconds": 49.21,
+    "query_id": 44,
+    "error": null,
+    "scores": {
+      "content": 2,
+      "support": 1,
+      "reference": 2,
+      "abstain_success": null,
+      "answer_hits": [
+        "offline indexing",
+        "online retrieval",
+        "generation"
+      ],
+      "source_hits": [
+        "offline indexing",
+        "generation"
+      ]
+    }
+  },
+  {
+    "id": "R-24",
+    "kategori": "digital",
+    "pertanyaan": "Apa saja batasan sistem yang disebutkan pada laporan AAS?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, batasan sistem yang disebutkan dalam laporan tersebut mencakup aspek teknis, performa, serta keterbatasan dalam pemrosesan informasi. Berikut adalah rinciannya:\n\n**1. Keterbatasan dalam Pemrosesan Informasi dan Jawaban**\n*   **Keterbatasan Konteks:** Terdapat kondisi di mana jawaban yang dihasilkan kurang optimal karena keterbatasan konteks yang diperoleh dari hasil *retrieval* (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 87).\n*   **Keterbatasan Model Bahasa:** Kemampuan model bahasa (*Large Language Model*) dalam menginterpretasikan informasi yang tersedia pada dokumen terkadang menjadi kendala yang menghasilkan jawaban kurang optimal (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 87).\n*   **Ketersediaan Informasi:** Sistem tidak dapat memberikan jawaban yang sesuai jika informasi yang dicari tidak tersedia dalam *knowledge base* atau jika hasil *retrieval* tidak relevan (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 87; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 49).\n\n**2. Keterbatasan Performa Teknis**\n*   **Waktu Respons:** Proses pada *endpoint* `POST /ask` memiliki waktu respons yang lebih tinggi dibandingkan *endpoint* lainnya karena melibatkan tahapan *Retrieval-Augmented Generation* (RAG) yang kompleks, seperti pencarian pada basis data vektor, penyusunan konteks, dan pembangkitan jawaban oleh LLM (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 94).\n*   **Waktu Rata-rata:** Rata-rata waktu yang diperlukan sistem untuk menghasilkan jawaban adalah 6,4734 detik (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 87).\n\n**3. Batasan Operasional dan Kebutuhan Sistem**\n*   **Kebutuhan Non-Fungsional:** Sistem memiliki target batasan operasional yang harus dipenuhi, di antaranya:\n    *   *Average Response Time* harus ≤ 5 detik.\n    *   Waktu *upload* dan *preprocessing* dokumen berkisar antara 10-20 detik.\n    *   Sistem harus mampu menangani minimal 50-100 pengguna secara bersamaan (LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 31).\n*   **Prasyarat Pengguna:** Pengguna harus sudah masuk (*login*) ke sistem dan memiliki akses ke sumber dokumen yang telah terindeks untuk dapat mengajukan pertanyaan (Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 49).",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 96,
+        "score": 0.016393,
+        "excerpt": "84 \n \nmudah dipelajari, mudah digunakan, serta mampu membantu proses pencarian \ninformasi pada dokumen akademik secara efektif dan efisien. \nSecara keseluruhan, hasil User Acceptance Test (UAT) menunj",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 95,
+        "score": 0.016129,
+        "excerpt": "83 \n \ninformasi menggunakan Artificial Intelligence berbasis Retrieval-Augmented \nGeneration (RAG), serta melihat riwayat pertanyaan. Setelah menggunakan sistem, \nsetiap responden mengisi kuesioner SU",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 31,
+        "score": 0.015873,
+        "excerpt": "19 \n \nskalabilitas (scalability), yang harus dipenuhi agar sistem dapat beroperasi secara \noptimal, stabil, dan mampu memberikan pengalaman penggunaan yang baik sesuai \ndengan kebutuhan pengguna. Daft",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 94,
+        "score": 0.015625,
+        "excerpt": "82 \n \nlayanan tanya jawab berbasis Artificial Intelligence (AI). Skenario pengujian \nmeliputi pengiriman permintaan ke beberapa endpoint, yaitu halaman utama (GET \n/), halaman login (GET /login), pros",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 87,
+        "score": 0.015385,
+        "excerpt": "75 \n \nNilai Faithfulness sebesar 0,8187 menunjukkan bahwa sebagian besar \ninformasi yang dihasilkan sistem didukung oleh dokumen hasil retrieval. Hal ini \nmenunjukkan bahwa mekanisme Retrieval-Augment",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 13,
+        "score": 0.014925,
+        "excerpt": "1 \n \n \nBAB I PENDAHULUAN \n1.1. Latar Belakang \nPerkembangan teknologi Artificial Intelligence (AI) telah membawa \nperubahan signifikan dalam berbagai bidang, termasuk dalam pengolahan dan \nanalisis do",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 62165,
+    "wall_seconds": 62.2,
+    "query_id": 45,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [
+        "teks"
+      ],
+      "source_hits": []
+    }
+  },
+  {
+    "id": "R-25",
+    "kategori": "digital",
+    "pertanyaan": "Apa yang dibahas pada Bab II Tinjauan Pustaka laporan proyek akhir?",
+    "condition": "A",
+    "answer": "Berdasarkan dokumen yang tersedia, Bab II Tinjauan Pustaka pada laporan proyek akhir membahas mengenai **Tinjauan Solusi dan Sistem Terkait**.\n\nBerikut adalah poin-poin utama yang dibahas dalam bagian tersebut:\n\n1.  **Identifikasi Perkembangan Penelitian**\n    Bagian ini bertujuan untuk memahami pendekatan yang telah digunakan oleh penelitian terdahulu, serta membandingkan metode, teknologi, kelebihan, dan keterbatasan dari penelitian tersebut. Hal ini dilakukan sebagai dasar dalam merancang solusi yang sesuai dengan kebutuhan proyek **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System, hal. 18; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 20)**.\n\n2.  **Cakupan Topik**\n    Tinjauan ini mencakup topik-topik seperti:\n    - Penerapan *Retrieval-Augmented Generation* (RAG) pada sistem tanya jawab berbasis dokumen.\n    - Pengenalan teks pada citra (*Optical Character Recognition*).\n    - Analisis informasi visual **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System, hal. 18; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 20)**.\n\n3.  **Perbandingan Penelitian Sejenis**\n    Bab ini menyajikan tabel perbandingan penelitian terdahulu (seperti penelitian Patrick Lewis et al. tahun 2020 dan Akari Asai et al. tahun 2024) serta sistem semester 4 yang menjadi dasar pengembangan Lumina AI, dengan meninjau metode/teknologi yang digunakan, kelebihan, serta keterbatasannya **(LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System, hal. 18; Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 20)**.",
+    "sources": [
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 41,
+        "score": 0.016393,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n32 \nmerupakan jawaban sementara terhadap masalah yang dihadapi \ndan masih harus dibuktikan kebenarannya. \ne. Metode penelitian atau metode rekayasa/pengembangan produk, \nyaitu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 45,
+        "score": 0.016129,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n36 \n \nB A B T U J U H \nPanduan Penulisan Laporan Akhir \nab ini membahas mengenai isi serta panduan penulisan laporan akhir \nTA yang harus diajukan sebagai syarat untuk Sidang ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 46,
+        "score": 0.015873,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n37 \n6. Hipotesis (jika ada) yang menjelaskan secara singkat kesimpulan \natau dugaan awal dari landasan teori atau tinjauan pustaka dan \nmerupakan jawaban sementara terhadap ma",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 18,
+        "score": 0.015625,
+        "excerpt": "6 \n \nBAB II TINJAUAN PUSTAKA \n2.1. Tinjauan Solusi dan Sistem Terkait \nTinjauan solusi dan sistem terkait dilakukan untuk mengidentifikasi \nperkembangan penelitian mengenai penerapan Retrieval-Augment",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 20,
+        "image_number": null,
+        "preview_page": 20,
+        "document_id": 10,
+        "score": 0.015385,
+        "excerpt": "BAB II TINJAUAN PUSTAKA\n2.1 Tinjauan Solusi dan Sistem Terkait\nTinjauan solusi dan sistem terkait mencakup tanya jawab berbasis Retrieval-\nAugmented Generation (RAG), pengenalan teks pada citra, dan a",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 2,
+        "image_number": null,
+        "preview_page": 2,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "KATA PENGANTAR\nPuji syukur penulis panjatkan ke hadirat Tuhan Yang Maha Esa atas rahmat\ndan karunia-Nya sehingga proposal Proyek Akhir yang berjudul “Pengembangan\nFitur Optical Character Recognition d",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 28,
+        "score": 0.014925,
+        "excerpt": "22 \n \nPENUTUP \n \nA. Kesimpulan \nTuliskan kesimpulan dari proses pengerjaan PBL, meliputi: \nA. Apakah proyek berhasil mencapai tujuan yang ditetapkan? \nYa, proyek CMS for Martabak ini berhasil mencapai",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 45507,
+    "wall_seconds": 45.54,
+    "query_id": 46,
+    "error": null,
+    "scores": {
+      "content": 1,
+      "support": 1,
+      "reference": 2,
+      "abstain_success": null,
+      "answer_hits": [
+        "Retrieval",
+        "Augmented Generation",
+        "analisis informasi visual"
+      ],
+      "source_hits": [
+        "Retrieval",
+        "Augmented Generation"
+      ]
+    }
+  },
+  {
+    "id": "R-26",
+    "kategori": "tak_terjawab",
+    "pertanyaan": "Berapa suhu permukaan matahari menurut dokumen yang terindeks?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai suhu permukaan matahari pada dokumen yang tersedia.\n\nDokumen yang ada hanya memberikan contoh ilustratif mengenai penggunaan sistem untuk menjawab pertanyaan tentang suhu tertinggi pada grafik dalam laporan praktikum, yaitu 40 °C pada menit ke-10 **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 60)**.",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 60,
+        "image_number": null,
+        "preview_page": 60,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "3.2.14.1 Wireframe Upload Dokumen dan Gambar dengan OCR dan\nAnalisis Visual\nHalaman unggah memungkinkan dosen memilih dokumen PDF atau DOCX\nmaupun gambar PNG, JPG, dan JPEG. Daftar berkas menampilkan ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 89,
+        "score": 0.016129,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n80 \nSudra Irawan, S.Pd.Si., M.Sc. Seorang dosen dan \npeneliti di Jurusan Teknik Informatika Politeknik \nNegeri Batam. Mengabdikan diri sejak 2013 hingga \nsekarang. Fokus penel",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 67,
+        "score": 0.015873,
+        "excerpt": "55 \n \nSelain jawaban, sistem juga menampilkan daftar dokumen yang \ndigunakan sebagai sumber informasi. Informasi yang ditampilkan meliputi \nnama dokumen, nomor halaman, nilai similarity score, dan cup",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 101,
+        "score": 0.015625,
+        "excerpt": "89 \n \nDAFTAR LAMPIRAN \nLampiran A. Dokumen Proses Pengumpulan Requirement \nA.1 Link RPP \nhttps://drive.google.com/file/d/1lRDvCfZWZTbRwlhU0CbLRuAv3X-\nEOECa/view?usp=sharing \n \nLampiran B. Link Produk ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 81,
+        "score": 0.015385,
+        "excerpt": "69 \n \nBerdasarkan hasil pengujian pada Tabel 4.6, sistem memperoleh nilai \nAccuracy sebesar 96,00%. Hasil tersebut menunjukkan bahwa seluruh query pada \ndataset evaluasi berhasil menemukan sedikitnya ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 49,
+        "image_number": null,
+        "preview_page": 49,
+        "document_id": 10,
+        "score": 0.015152,
+        "excerpt": "Komponen Uraian\nNama Use\nCase\nMengajukan Query\nAktor Mahasiswa, Dosen\nTujuan Mengajukan pertanyaan tentang berkas yang telah terindeks\ndan memperoleh jawaban beserta referensi sumber.\nPrasyarat Penggu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 53,
+        "image_number": null,
+        "preview_page": 53,
+        "document_id": 10,
+        "score": 0.014925,
+        "excerpt": "Gambar 3.4 ER Diagram Lumina AI\nEntitas users menyimpan identitas akun, termasuk email, nama pengguna,\nkata sandi dalam bentuk hash, dan peran. Atribut user_id pada documents\nmenunjukkan akun pengungg",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 42109,
+    "wall_seconds": 42.13,
+    "query_id": 47,
+    "error": null,
+    "scores": {
+      "content": null,
+      "support": null,
+      "reference": null,
+      "abstain_success": true
+    }
+  },
+  {
+    "id": "R-27",
+    "kategori": "tak_terjawab",
+    "pertanyaan": "Siapa ibu kota Jepang menurut dokumen yang terindeks?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai ibu kota Jepang pada dokumen yang tersedia.",
+    "sources": [
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 61,
+        "score": 0.016393,
+        "excerpt": "49 \n \ndokumen berukuran besar. Setiap embedding direpresentasikan sebagai titik \ndalam ruang vektor sehingga memungkinkan proses pencarian berdasarkan \nkedekatan semantik antar dokumen. \nPada saat dok",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 47,
+        "score": 0.016129,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n38 \nFormat Penulisan \nFormat penulisan dokumen akhir mengacu kepada format atau template \npenulisan publikasi ilmiah yang dituju, dapat berupa jurnal atau seminar, \nbaik nasio",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 36,
+        "score": 0.015873,
+        "excerpt": "24 \n \n3.3.3 Embedding dan Vector Indexing \nSetelah proses preprocessing selesai dilakukan, setiap chunk teks diubah \nmenjadi representasi numerik (vector embedding) menggunakan model embedding \ndari H",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 6,
+        "score": 0.015625,
+        "excerpt": "v \n \nBAB V KESIMPULAN ........................................................................................ 85 \n5.1. Kesimpulan .....................................................................",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 8,
+        "score": 0.015385,
+        "excerpt": "Gambar 4.15 Fungsi Text Chunking ..................................................................... 45 \nGambar 4.16 Konfigurasi Chunk Size dan Overlap.............................................. ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 91,
+        "score": 0.015152,
+        "excerpt": "PANDUAN TUGAS AKHIR \n \n \n82 \nMuhammad Zainuddin Lubis, S.I.K., M.Si. adalah \nsalah satu pengajar pada program studi Geomatika \nPoliteknik Negeri Batam. Beliau salah satu chief editor \ndari jurnal Jour",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 64,
+        "score": 0.014925,
+        "excerpt": "52 \n \n \nGambar 4.26 Fungsi Similarity Search \nQuery yang telah diubah menjadi embedding digunakan untuk \nmelakukan pencarian kemiripan (similarity search) pada indeks FAISS. \nSistem menggunakan metode",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 29605,
+    "wall_seconds": 29.63,
+    "query_id": 48,
+    "error": null,
+    "scores": {
+      "content": null,
+      "support": null,
+      "reference": null,
+      "abstain_success": true
+    }
+  },
+  {
+    "id": "R-28",
+    "kategori": "tak_terjawab",
+    "pertanyaan": "Apa resep membuat martabak manis menurut manual Lumina.AI?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai resep membuat martabak manis pada dokumen yang tersedia. Dokumen yang ada hanya berisi panduan penggunaan aplikasi Lumina.AI dan lampiran laporan proyek mengenai sistem CMS untuk martabak, namun tidak memuat resep masakan **(Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx; Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf)**.",
+    "sources": [
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 4,
+        "image_number": null,
+        "preview_page": 4,
+        "document_id": 13,
+        "score": 0.016393,
+        "excerpt": "RAG-Based Intelligent Document Analysis System yang membantu pengguna dalam\nmencari dan memahami informasi dari dokumen melalui pertanyaan dalam bahasa alami.\nPanduan ini mencakup cara mengakses aplik",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 31,
+        "score": 0.016129,
+        "excerpt": "25 \n \n \nLAMPIRAN \n \n1. Link produk: \nhttps://martabak-lumer-telur-production-91fa.up.railway.app/ \n \n2. Link video presentasi: \nhttps://youtu.be/IiqvsaPDxAY?si=Bmcw4-0gzxjvb9Ix \n \n3. Link video demo: ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 30,
+        "image_number": null,
+        "preview_page": 30,
+        "document_id": 13,
+        "score": 0.015873,
+        "excerpt": "3. Menjalankan Frontend Build (Dev)\nnpm run dev\nPenjelasan: Menjalankan server pengembangan Vite untuk mengkompilasi file CSS dan\nJS secara real-time jika ada perubahan. Ini memastikan antarmuka web s",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx",
+        "page": 28,
+        "image_number": null,
+        "preview_page": 28,
+        "document_id": 13,
+        "score": 0.015625,
+        "excerpt": "Aplikasi Lumina.AI dibangun menggunakan framework Laravel. Jalankan perintah berikut\nuntuk menginstal seluruh dependensi backend yang dibutuhkan:\ncomposer install\nPerintah tersebut akan mengunduh selu",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 11469,
+    "wall_seconds": 11.49,
+    "query_id": 49,
+    "error": null,
+    "scores": {
+      "content": null,
+      "support": null,
+      "reference": null,
+      "abstain_success": true
+    }
+  },
+  {
+    "id": "R-29",
+    "kategori": "tak_terjawab",
+    "pertanyaan": "Berapa biaya pendaftaran mahasiswa baru tahun 2030 menurut dokumen yang terindeks?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai biaya pendaftaran mahasiswa baru tahun 2030 pada dokumen yang tersedia. Dokumen hanya menjelaskan prosedur registrasi akun mahasiswa untuk mengakses sistem Lumina AI, namun tidak mencantumkan informasi terkait biaya pendaftaran **(Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx, hal. 46; LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf, hal. 48)**.",
+    "sources": [
+      {
+        "source": "Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx",
+        "page": 46,
+        "image_number": null,
+        "preview_page": 46,
+        "document_id": 10,
+        "score": 0.016393,
+        "excerpt": "3.2.9.2 Login\nTabel 3.4 Skenario Login\n3.2.9.3 Logout\nTabel 3.5 Skenario Logout\nKomponen Uraian\nNama Use\nCase\nRegistrasi Akun\nAktor Mahasiswa\nTujuan Membuat akun mahasiswa untuk mengakses Lumina AI.\nP",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 42,
+        "score": 0.016129,
+        "excerpt": "30 \n \nBAB IV IMPLEMENTASI DAN PENGUJIAN \n4.1. Pemilihan Model \nPada tahap ini dilakukan proses evaluasi dan pemilihan komponen utama \nyang digunakan dalam pembangunan sistem Retrieval-Augmented Genera",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf",
+        "page": 48,
+        "score": 0.015873,
+        "excerpt": "36 \n \nmenggunakan model Gemini-3.1-flash-lite untuk menghasilkan jawaban berbasis \ndokumen. \n4.2.1 Implementasi Modul Autentikasi \nModul autentikasi merupakan komponen dasar yang berfungsi untuk \nmeng",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 12174,
+    "wall_seconds": 12.2,
+    "query_id": 50,
+    "error": null,
+    "scores": {
+      "content": null,
+      "support": null,
+      "reference": null,
+      "abstain_success": true
+    }
+  },
+  {
+    "id": "R-30",
+    "kategori": "teks_gambar",
+    "pertanyaan": "Apa nomor telepon outlet Martabak Lumer Telur menurut dokumen yang terindeks?",
+    "condition": "A",
+    "answer": "Maaf, saya tidak menemukan informasi mengenai nomor telepon outlet Martabak Lumer Telur pada dokumen yang tersedia.",
+    "sources": [
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 31,
+        "score": 0.016393,
+        "excerpt": "25 \n \n \nLAMPIRAN \n \n1. Link produk: \nhttps://martabak-lumer-telur-production-91fa.up.railway.app/ \n \n2. Link video presentasi: \nhttps://youtu.be/IiqvsaPDxAY?si=Bmcw4-0gzxjvb9Ix \n \n3. Link video demo: ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      },
+      {
+        "source": "Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf",
+        "page": 2,
+        "score": 0.016129,
+        "excerpt": "2 \nIDENTITAS PROYEK \n \nNomor ID : IF2AK-02 \nPengusul Proyek : Yeni Rokhayati, S.Si., M.Sc \nManajer proyek : Agung Riyadi, S.SI., M.Kom. \nCo Manpro : (jika ada) \nJudul Proyek : CMS UMKM Martabak Lumer ",
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null
+      }
+    ],
+    "response_time_ms": 11107,
+    "wall_seconds": 11.15,
+    "query_id": 51,
+    "error": null,
+    "scores": {
+      "content": 0,
+      "support": 0,
+      "reference": 1,
+      "abstain_success": null,
+      "answer_hits": [],
+      "source_hits": []
+    }
+  }
+]

@@ -1,0 +1,31 @@
+﻿id,kategori,pertanyaan,expected_terms,expected_doc,expected_page,expected_source_type
+R-01,teks_gambar,"Menurut gambar diagram use case Lumina AI, aktor apa saja yang berinteraksi dengan sistem?",Mahasiswa|Dosen,Gambar 3.2 - Diagram Use Case Lumina AI.png,,ocr
+R-02,teks_gambar,"Menurut ERD pada gambar Lumina AI, atribut apa saja yang dimiliki entitas USER?",user_id|username|email|password|role,RAG-Based Intelligent Document Analysis System - ERD.png,,ocr
+R-03,teks_gambar,"Menurut gambar halaman login admin pada laporan Martabak, username dan password apa yang ditampilkan?",MARTABAK|LUMER|TELUR,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,16,ocr
+R-04,teks_gambar,Produk apa yang dikonfirmasi untuk dihapus pada gambar dialog laporan Martabak?,Marbak Kacang,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,24,ocr
+R-05,teks_gambar,"Menurut gambar halaman masuk pada manual book Lumina.AI, kolom input apa yang tersedia?",Nama Pengguna|Kata Sandi|Ingat Saya,Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx,31,ocr
+R-06,teks_gambar,"Menurut gambar formulir pendaftaran pada manual book Lumina.AI, kolom apa saja yang harus diisi?",Email|Nama Pengguna|Kata Sandi|Konfirmasi Kata Sandi,Buku Petunjuk Penggunaan Aplikasi - Lumina.AI V2.docx,31,ocr
+R-07,teks_gambar,"Menurut gambar halaman ubah kata sandi di laporan AAS, tiga kolom apa yang ditampilkan?",Password Lama|Password Baru|Konfirmasi Password Baru,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,50,ocr
+R-08,teks_gambar,"Menurut gambar detail menu Martabak, jam berapa opening hours ditampilkan?",17.00|23.00,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,21,ocr
+R-09,teks_gambar,"Menurut gambar detail produk Martabak Manis 5 PCS, berapa harga dan apa kategorinya?",Rp 20.000|Martabak Manis,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,15,ocr
+R-10,teks_gambar,"Menurut gambar arsitektur integrasi aplikasi pada laporan AAS, empat komponen utama apa yang disebutkan?",FRONTEND|BACKEND|AI SERVICE|LANGCHAIN,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,39,ocr
+R-11,visual,"Menurut uraian visual ERD Lumina AI, entitas apa saja yang tercantum?",USER|DOCUMENT|QUESTION|QUESTION_HISTORY|CHUNK|ANSWER,RAG-Based Intelligent Document Analysis System - ERD.png,,vision
+R-12,visual,"Menurut uraian visual diagram use case Lumina AI, fungsi apa yang tidak dapat diakses oleh Dosen?",Registrasi akun,Gambar 3.2 - Diagram Use Case Lumina AI.png,,vision
+R-13,visual,"Menurut uraian visual diagram ER Martabak, apa nama relasi yang menghubungkan ADMINS dan PRODUK?",MENGELOLA,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,11,vision
+R-14,visual,"Menurut uraian visual diagram kelas Martabak, berapa kelas entitas dan metode apa yang dimiliki Mitraumkm?",5|Getcontact|Getlokasi,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,11,vision
+R-15,visual,"Menurut uraian visual use case CMS Martabak, dua aktor apa yang terlibat dan fungsi apa yang hanya dimiliki admin?",user|admin|Menambahkan dan menghapus produk,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,10,vision
+R-16,visual,"Menurut uraian visual gambaran umum sistem RAG, tiga elemen apa yang termasuk System Output?",Relevant Answer|Source References|Error & Logs,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,28,vision
+R-17,visual,"Menurut uraian visual preprocessing data, lima tahapan apa yang dilalui dokumen sebelum embedding?",Document Parsing|Text Cleaning|Content Filtering|Text Chunking|Chunk Overlap,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,35,vision
+R-18,visual,"Menurut infografis evaluasi hasil, berapa nilai Top-K optimal dan skor kualitas jawaban rata-rata?",K = 5|4.2,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,41,vision
+R-19,visual,"Menurut uraian visual skema db_martabak, kolom apa saja pada tabel produks dan apa tipe data kolom id?",id|nama|deskripsi|kategori|foto|harga|bigint,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,26,vision
+R-20,visual,"Menurut uraian visual tabel logbook, berapa entri dan apa rentang waktu pengerjaan proyek?",11|2025-03-03|2025-07-19,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,31,vision
+R-21,digital,Apa tujuan fitur Normalisasi Data menurut manual Lumina.AI?,skala|seragam,5684_MANUALBOOK-PBL_20251231.docx,,document_text
+R-22,digital,Apa yang terjadi apabila opsi Enable Normalization tidak dicentang?,Normalisasi tidak aktif|aslinya|penskalaan,5684_MANUALBOOK-PBL_20251231.docx,,document_text
+R-23,digital,Apa dua alur utama pipeline AI menurut laporan AAS?,offline indexing|online retrieval|generation,LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,32,document_text
+R-24,digital,Apa saja batasan sistem yang disebutkan pada laporan AAS?,"teks|mahasiswa dan dosen|gambar, audio, atau video",LaporanAAS_IF-4MD-08_RAG-Based Intelligent Document Analysis System.pdf,15,document_text
+R-25,digital,Apa yang dibahas pada Bab II Tinjauan Pustaka laporan proyek akhir?,Retrieval|Augmented Generation|OCR|analisis informasi visual,Salinan dari LaporanProyekAkhir_3312411029_RAG-Based Intelligent Document Analysis System.docx,20,document_text
+R-26,tak_terjawab,Berapa suhu permukaan matahari menurut dokumen yang terindeks?,,,,
+R-27,tak_terjawab,Siapa ibu kota Jepang menurut dokumen yang terindeks?,,,,
+R-28,tak_terjawab,Apa resep membuat martabak manis menurut manual Lumina.AI?,,,,
+R-29,tak_terjawab,Berapa biaya pendaftaran mahasiswa baru tahun 2030 menurut dokumen yang terindeks?,,,,
+R-30,teks_gambar,Apa nomor telepon outlet Martabak Lumer Telur menurut dokumen yang terindeks?,+62 895-6005-50241,Laporan PBL Sem 2 IF KELOMPOK 2 -CMS FOR MARTABAK_IF2AK-02.pdf,22,ocr

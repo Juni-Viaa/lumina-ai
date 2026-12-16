@@ -72,6 +72,19 @@ class ChunkSerializer(serializers.ModelSerializer):
 class IngestLogSerializer(serializers.ModelSerializer):
     """Serializer untuk model IngestLog."""
 
+    def to_representation(self, instance):
+        import re
+
+        data = super().to_representation(instance)
+        if data["step"] == "preprocess":
+            # Legacy logs counted retained text blocks, including OCR and Vision.
+            data["message"] = re.sub(
+                r"^Cleaned to (\d+) page\(s\)$",
+                r"Text blocks retained after cleaning: \1",
+                data["message"] or "",
+            )
+        return data
+
     class Meta:
         model = IngestLog
         fields = [

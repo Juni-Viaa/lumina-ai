@@ -1,0 +1,121 @@
+[
+  {
+    "id": "F-01",
+    "expected": "202 + is_ocr + terindeks",
+    "actual": "HTTP 202, status=indexed, is_ocr=True, chunks=1",
+    "status": "LULUS",
+    "evidence": "{'message': 'Dokumen berhasil diupload dan sedang diproses.', 'document_id': 18, 'session_id': '0daddcdd-fd8a-470f-b22e-54974115a595', 'status': 'processing'} | [{'id': 237, 'step': 'database', 'status': 'started', 'message': 'Saved 1 chunks to pgvector', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:49:08.085600+00:00'}, {'id': 238, 'step': 'complete', 'status': 'success', 'message': 'All chunks stored', 'error_message': None, 'meta"
+  },
+  {
+    "id": "F-02",
+    "expected": "terindeks tanpa chunk OCR/Vision",
+    "actual": "HTTP 202, status=indexed, types=['document_text']",
+    "status": "LULUS",
+    "evidence": "[{'id': 246, 'step': 'database', 'status': 'started', 'message': 'Saved 1 chunks to pgvector', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:49:45.622280+00:00'}, {'id': 247, 'step': 'complete', 'status': 'success', 'message': 'All chunks stored', 'error_message': None, 'meta"
+  },
+  {
+    "id": "F-03",
+    "expected": "halaman pindai ter-OCR + confidence + halaman",
+    "actual": "HTTP 202, status=indexed, chunk OCR=2, confidence=[0.998, 0.9997]",
+    "status": "LULUS",
+    "evidence": "[{'id': 256, 'step': 'database', 'status': 'started', 'message': 'Saved 2 chunks to pgvector', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:50:21.419317+00:00'}, {'id': 257, 'step': 'complete', 'status': 'success', 'message': 'All chunks stored', 'error_message': None, 'meta"
+  },
+  {
+    "id": "F-04",
+    "expected": "teks digital + OCR/Vision hanya pada gambar",
+    "actual": "HTTP 202, status=indexed, types=['document_text', 'ocr']",
+    "status": "LULUS",
+    "evidence": "[{'id': 302, 'step': 'database', 'status': 'started', 'message': 'Saved 2 chunks to pgvector', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:52:59.180310+00:00'}, {'id': 303, 'step': 'complete', 'status': 'success', 'message': 'All chunks stored', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:52:59.185060+00:00'}, {'id': 304, 'step': 'cleanup', 'stat"
+  },
+  {
+    "id": "F-05",
+    "expected": "DOCX dikonversi + halaman render",
+    "actual": "HTTP 202, status=indexed, page_basis=['rendered_pdf']",
+    "status": "LULUS",
+    "evidence": "[{'id': 275, 'step': 'database', 'status': 'started', 'message': 'Saved 2 chunks to pgvector', 'error_message': None, 'metadata': None, 'created_at': '2026-12-15T14:50:57.803397+00:00'}, {'id': 276, 'step': 'complete', 'status': 'success', 'message': 'All chunks stored', 'error_message': None, 'meta"
+  },
+  {
+    "id": "F-06",
+    "expected": "400 tipe file tidak didukung",
+    "actual": "valid=False, errors={'document': [ErrorDetail(string='Tipe file tidak didukung: .gif', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-07",
+    "expected": "400 konten PDF tidak valid",
+    "actual": "valid=False, errors={'document': [ErrorDetail(string='MIME type tidak sesuai untuk file .pdf. Terdeteksi: text/plain', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-08",
+    "expected": "400 PDF terenkripsi",
+    "actual": "valid=False, errors={'document': [ErrorDetail(string='PDF tidak dapat dibaca. Pastikan berkas valid dan tidak dilindungi kata sandi.', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-09",
+    "expected": "50 MB diterima",
+    "actual": "valid=True, errors={} | +1 byte: {'document': [ErrorDetail(string='Ukuran file melebihi batas 50 MB.', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-09b",
+    "expected": "50 MB + 1 byte ditolak",
+    "actual": "valid=False, errors={'document': [ErrorDetail(string='Ukuran file melebihi batas 50 MB.', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-10",
+    "expected": "101 halaman ditolak",
+    "actual": "valid=False, errors={'document': [ErrorDetail(string='PDF berisi 101 halaman, melebihi batas maksimal 100 halaman.', code='invalid')]}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-11",
+    "expected": "403 untuk mahasiswa",
+    "actual": "HTTP 403, body={'detail': 'Anda tidak memiliki izin untuk mengunggah dokumen.'}",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-12",
+    "expected": "logo dekoratif dilewati, OCR tetap ada",
+    "actual": "HTTP 202, status=indexed, vision_statuses=[]",
+    "status": "LULUS",
+    "evidence": "page-1-image-1: Logo atau lencana dekoratif; teks OCR tetap disimpan. {'page': 1, 'image_ref': 'page-1-image-1', 'vision_reason': 'Logo atau lencana dekoratif; teks OCR tetap disimpan.', 'vision_status': 'skipped'}"
+  },
+  {
+    "id": "F-13",
+    "expected": "status not_needed atau setara",
+    "actual": "HTTP 202, status=indexed, vision_statuses=[]",
+    "status": "LULUS",
+    "evidence": "92ab8f228ed95946_2421d0c5ef90477e86540937f649a143.png: Tidak ada informasi visual tambahan yang perlu dijelaskan. {'image_ref': '92ab8f228ed95946_2421d0c5ef90477e86540937f649a143.png', 'vision_reason': 'Tidak ada informasi visual tambahan yang perlu dijelaskan.', 'vision_status': 'not_needed'}"
+  },
+  {
+    "id": "F-14",
+    "expected": "Kegagalan Vision dicatat sebagai failed, berbeda dari skipped",
+    "actual": "test_logo_skipped_but_chart_analyzed LULUS; test_vision_failure_is_distinct_from_skipped GAGAL (assertion 'tidak menghasilkan' tidak cocok dengan pesan kode 'Permintaan Vision gagal atau responsnya tidak dapat dibaca.')",
+    "status": "GAGAL",
+    "evidence": "python manage.py test ingest.test_ocr.VisionAnalysisTests.test_vision_failure_is_distinct_from_skipped ingest.test_ocr.VisionAnalysisTests.test_logo_skipped_but_chart_analyzed -v 2"
+  },
+  {
+    "id": "F-15",
+    "expected": "400 saat dokumen masih processing",
+    "actual": "HTTP 400, body={'detail': 'Dokumen sedang diproses, coba lagi nanti.'}, doc_id=25",
+    "status": "LULUS",
+    "evidence": ""
+  },
+  {
+    "id": "F-16",
+    "expected": "Endpoint visual 200 + metadata identitas dokumen, halaman, gambar, jenis sumber",
+    "actual": "HTTP 200, groups=1, chunk.page=1, metadata_keys=['image_ref', 'ocr_confidence', 'ocr_used', 'source_type', 'start_index', 'vision_reason', 'vision_status']",
+    "status": "LULUS",
+    "evidence": "{'imageRef': '81919cba8665aed4_0ff90b5cc4244c1ea6f1ee87c9458008.png', 'ocr': [{'chunk_text': 'POLITEKNIK NEGERI BATAM', 'metadata': {'ocr_used': True, 'image_ref': '81919cba8665aed4_0ff90b5cc4244c1ea6f1ee87c9458008.png', 'source_type': 'ocr', 'start_index': 0, 'vision_reason': 'Tidak ada informasi visual tambahan yang perlu dijelaskan.', 'vision_status': 'not_needed', 'ocr_confidence': 0.9983}}], 'vision': [], 'visionStatus': 'not_needed', 'visionReason': 'Tidak ada informasi visual tambahan yan | {'ocr_used': True, 'image_ref': '81919cba8665aed4_0ff90b5cc4244c1ea6f1ee87c9458008.png', 'source_type': 'ocr', 'start_index': 0, 'vision_reason': 'Tidak ada informasi visual tambahan yang perlu dijelaskan.', 'vision_status': 'not_needed', 'ocr_confidence': 0.9983}"
+  }
+]

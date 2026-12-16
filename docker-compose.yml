@@ -1,10 +1,15 @@
-name: lumina-django
+name: lumina-refactor-ui
 
 services:
+  docx-renderer:
+    image: gotenberg/gotenberg:8
+    restart: unless-stopped
+    networks: [render]
+    command: ["gotenberg", "--chromium-disable-routes=true", "--api-timeout=120s"]
   # ── PostgreSQL dengan pgvector ──────────────────────────────────────────────
   postgres:
     image: pgvector/pgvector:pg16
-    container_name: lumina-django-postgres
+    container_name: lumina-refactor-ui-postgres
     restart: unless-stopped
     env_file:
       - ./backend/.env
@@ -13,7 +18,7 @@ services:
       POSTGRES_USER: ${DB_USER:-lumina}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-lumina_secret}
     ports:
-      - "5433:5432"
+      - "5434:5432"
     volumes:
       - pgvector_data:/var/lib/postgresql/data
     healthcheck:
@@ -25,10 +30,10 @@ services:
   # ── Redis broker untuk Celery ───────────────────────────────────────────────
   redis:
     image: redis:7-alpine
-    container_name: lumina-django-redis
+    container_name: lumina-refactor-ui-redis
     restart: unless-stopped
     ports:
-      - "6379:6379"
+      - "6380:6379"
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 10s
@@ -37,18 +42,20 @@ services:
 
   # ── Backend (Django) ────────────────────────────────────────────────────────
   backend:
+    networks: [default, render]
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: lumina-backend:latest
-    container_name: lumina-django-backend
+    image: lumina-refactor-ui-backend:local
+    container_name: lumina-refactor-ui-backend
     restart: unless-stopped
+    entrypoint: []
     command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
     volumes:
       - ./backend:/app
       - ./models:/app/models
     ports:
-      - "8000:8000"
+      - "8001:8000"
     env_file:
       - ./backend/.env
     environment:
@@ -60,7 +67,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD:-lumina_secret}
       DB_HOST: postgres
       DB_PORT: "5432"
-      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:3000,http://127.0.0.1:3000}
+      CORS_ALLOWED_ORIGINS: http://localhost:3001,http://127.0.0.1:3001
       CELERY_BROKER_URL: redis://redis:6379/0
       CELERY_RESULT_BACKEND: redis://redis:6379/0
       HF_HOME: /app/models/huggingface
@@ -70,8 +77,10 @@ services:
       EMBEDDING_MODEL_CACHE_DIR: /app/models
       HF_HUB_ENABLE_HF_TRANSFER: "0"
       HF_HUB_DISABLE_XET: "1"
-      RUN_WARMUP: "1"
+      RUN_WARMUP: "0"
     depends_on:
+      docx-renderer:
+        condition: service_started
       postgres:
         condition: service_healthy
       redis:
@@ -79,14 +88,16 @@ services:
 
   # ── Celery Worker ───────────────────────────────────────────────────────────
   celery:
+    networks: [default, render]
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: lumina-backend:latest
-    container_name: lumina-django-celery
+    image: lumina-refactor-ui-backend:local
+    container_name: lumina-refactor-ui-celery
     restart: unless-stopped
+    entrypoint: []
     mem_limit: 4g
-    command: celery -A lumina worker --loglevel=info
+    command: celery -A lumina worker --loglevel=info --concurrency=1 --prefetch-multiplier=1
     volumes:
       - ./backend:/app
       - ./models:/app/models
@@ -110,8 +121,10 @@ services:
       EMBEDDING_MODEL_CACHE_DIR: /app/models
       HF_HUB_ENABLE_HF_TRANSFER: "0"
       HF_HUB_DISABLE_XET: "1"
-      RUN_WARMUP: "1"
+      RUN_WARMUP: "0"
     depends_on:
+      docx-renderer:
+        condition: service_started
       postgres:
         condition: service_healthy
       redis:
@@ -122,9 +135,10 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    image: lumina-backend:latest
-    container_name: lumina-django-celery-beat
+    image: lumina-refactor-ui-backend:local
+    container_name: lumina-refactor-ui-celery-beat
     restart: unless-stopped
+    entrypoint: []
     command: celery -A lumina beat --loglevel=info --schedule /tmp/celerybeat-schedule
     volumes:
       - ./backend:/app
@@ -161,7 +175,7 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: lumina-django-frontend
+    container_name: lumina-refactor-ui-frontend
     restart: unless-stopped
     command: npm run dev
     volumes:
@@ -169,13 +183,17 @@ services:
       - /app/node_modules
       - /app/.next
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       NODE_ENV: development
-      NEXT_PUBLIC_API_URL: http://localhost:8000
-      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000/api
+      NEXT_PUBLIC_API_URL: http://localhost:8001
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8001/api
     depends_on:
       - backend
+
+networks:
+  render:
+    internal: true
 
 volumes:
   pgvector_data:

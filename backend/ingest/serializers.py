@@ -20,7 +20,7 @@ class IngestUploadSerializer(serializers.Serializer):
     document_id = serializers.IntegerField(required=False, allow_null=True)
 
     ALLOWED_EXTENSIONS = {".pdf", ".docx", ".txt", ".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
-    MAX_SIZE_KB = 102400  # 100 MB
+    MAX_SIZE_KB = 51200  # 50 MB
     ALLOWED_MIME_TYPES = {
         ".jpg": {"image/jpeg"},
         ".jpeg": {"image/jpeg"},
@@ -49,7 +49,7 @@ class IngestUploadSerializer(serializers.Serializer):
 
         if value.size and value.size > self.MAX_SIZE_KB * 1024:
             raise serializers.ValidationError(
-                "Ukuran file melebihi batas 100 MB."
+                "Ukuran file melebihi batas 50 MB."
             )
 
         # Read the first few bytes for header signature verification
@@ -110,6 +110,34 @@ class IngestUploadSerializer(serializers.Serializer):
                     image.verify()
             except (UnidentifiedImageError, OSError, ValueError) as exc:
                 raise serializers.ValidationError("Konten file bukan gambar yang valid.") from exc
+        if suffix == ".pdf":
+            from .pdf_validation import validate_pdf_pages
+
+            try:
+                value.seek(0)
+                validate_pdf_pages(value)
+            except ValueError as exc:
+                raise serializers.ValidationError(str(exc)) from exc
+            except Exception as exc:
+                raise serializers.ValidationError(
+                    "PDF tidak dapat dibaca. Pastikan berkas valid dan tidak dilindungi kata sandi."
+                ) from exc
+            finally:
+                value.seek(0)
+        if suffix == ".docx":
+            from .docx_validation import validate_docx_pages
+
+            try:
+                value.seek(0)
+                validate_docx_pages(value)
+            except ValueError as exc:
+                raise serializers.ValidationError(str(exc)) from exc
+            except Exception as exc:
+                raise serializers.ValidationError(
+                    "Dokumen DOCX tidak dapat dibaca. Pastikan berkas valid dan tidak dilindungi kata sandi."
+                ) from exc
+            finally:
+                value.seek(0)
         value.seek(0)
         return value
 

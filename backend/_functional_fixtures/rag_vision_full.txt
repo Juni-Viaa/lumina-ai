@@ -1,0 +1,106 @@
+=== doc=11 page=28 ref=page-28-image-1 ===
+[Analisis visual]
+Jenis visual: flowchart
+Judul: Gambaran Umum Sistem
+Deskripsi: Diagram alur yang menunjukkan proses sistem RAG mulai dari input pengguna hingga output sistem.
+Teks terlihat: User Inputs; Query; Questions; Document Upload; PDF / DOCX; User Query & Docs; Retrieval-Augmented Generation (RAG); Vector Database; Document Retrieval; Large Language Model (LLM); Answer Generation; System Output:; Relevant Answer; Source References; Error & Logs
+Fakta visual: Sistem terdiri dari tiga bagian utama: User Inputs, Retrieval-Augmented Generation (RAG), dan System Output.; Input pengguna berupa pertanyaan (Questions) dan dokumen (PDF/DOCX).; Komponen inti RAG terdiri dari Vector Database dan Large Language Model (LLM).; Output sistem terdiri dari tiga elemen: Relevant Answer, Source References, dan Error & Logs.
+Hubungan visual: User Inputs (Query dan Dokumen) mengalir menuju komponen RAG.; Di dalam komponen RAG, terdapat interaksi dua arah antara Vector Database dan LLM.; Komponen R
+=== doc=11 page=32 ref=page-32-image-1 ===
+[Analisis visual]
+Jenis visual: flowchart
+Judul: Gambar 3.2 Pipeline AI
+Deskripsi: Diagram alur yang menunjukkan proses sistem RAG, mulai dari pemrosesan dokumen hingga pemberian respons kepada pengguna.
+Teks terlihat: Documents (PDF/DOCX); Preprocessing; Embedding; Vector Database; Vector Search; Top-K Retrieval; User; Query; Query Embedding; Search; Context (Top-K); Augment; LLM (Generation); Response
+Fakta visual: Proses dimulai dari dua titik awal: 'Documents' dan 'User'.; Alur dokumen melalui: Preprocessing -> Embedding -> Vector Database.; Alur query melalui: User -> Query -> Query Embedding -> Search.; Hasil pencarian (Search) berinteraksi dengan Vector Database.; Hasil akhir dari Top-K Retrieval dan Augment diteruskan ke LLM (Generation) untuk menghasilkan Response.
+Hubungan visual: Alur atas (offline indexing) mengalir dari Documents ke Vector Database.; Alur bawah (online retrieval) mengalir dari User melalui Query hingga ke LLM.; Terdapat hubungan dua arah antara Search dan 
+=== doc=11 page=35 ref=page-35-image-1 ===
+[Analisis visual]
+Jenis visual: flowchart
+Judul: Preprocessing Data
+Deskripsi: Diagram alur yang menjelaskan tahapan preprocessing data dokumen sebelum masuk ke tahap embedding.
+Teks terlihat: Input; Dokumen telah diunggah dan disimpan ke database; Database Dokumen; 1 Document Parsing; 2 Text Cleaning; 3 Content Filtering; 4 Text Chunking; 5 Chunk Overlap; Hasil Preprocessing; Kumpulan chunk teks yang telah dibersihkan dan siap digunakan pada proses pembentukan embedding; Selanjutnya; Embedding Generation (Vector Representation)
+Fakta visual: Proses dimulai dari dokumen (PDF/DOCX) yang tersimpan di database.; Terdapat 5 tahapan utama: Document Parsing, Text Cleaning, Content Filtering, Text Chunking, dan Chunk Overlap.; Tahap Chunk Overlap menggunakan tumpang tindih sebesar 20-30%.; Hasil akhir dari preprocessing adalah kumpulan chunk teks yang siap untuk proses embedding.; Proses setelah preprocessing adalah Embedding Generation (Vector Representation).
+Hubungan visual: Diagram menunj
+=== doc=11 page=37 ref=page-37-image-1 ===
+[Analisis visual]
+Jenis visual: flowchart
+Judul: Penerapan Metode AI (Proses RAG)
+Deskripsi: Diagram alur yang menjelaskan dua proses utama dalam sistem RAG: proses online (Query Processing hingga Answer Generation) dan proses offline (Indexing Dokumen).
+Teks terlihat: Query Processing; Similarity Search; Top-k Retrieval; Context Construction; Prompt Construction; Answer Generation; Proses Indexing Dokumen (Offline); LangChain; FAISS; Hugging Face Embeddings; LLM
+Fakta visual: Sistem menggunakan FAISS sebagai vector database dan Hugging Face untuk embedding.; Proses online dimulai dari input pertanyaan pengguna hingga menghasilkan jawaban dengan referensi sumber.; Proses offline melibatkan pemecahan dokumen (text chunking) dan penyimpanan vektor ke database.; Tahap Top-k Retrieval menampilkan daftar dokumen dengan skor kemiripan (misal: 0.92, 0.89, 0.85, 0.76).; Hasil akhir mencakup jawaban, sumber dokumen, dan waktu respons.
+Hubungan visual: Alur proses online bergerak secara linear d
+=== doc=11 page=39 ref=page-39-image-1 ===
+[Analisis visual]
+Jenis visual: flowchart
+Judul: Integrasi ke Aplikasi
+Deskripsi: Diagram arsitektur sistem yang menunjukkan komponen utama, skema database MySQL, serta alur kerja sistem untuk proses upload dokumen dan tanya jawab (RAG).
+Teks terlihat: 1. FRONTEND; 2. BACKEND (LARAVEL); 3. AI SERVICE (FLASK API); 4. LANGCHAIN (ORKESTRASI RAG); 5. HUGGING FACE EMBEDDINGS; 6. VECTOR DATABASE (FAISS); 7. LARGE LANGUAGE MODEL (LLM); 8. DATABASE MYSQL; ALUR 1: UPLOAD DOKUMEN; ALUR 2: TANYA JAWAB DOKUMEN (RAG)
+Fakta visual: Sistem terdiri dari 8 komponen utama: Frontend, Backend (Laravel), AI Service (Flask), LangChain, Hugging Face, FAISS, LLM, dan MySQL.; Backend berkomunikasi dengan AI Service menggunakan protokol HTTP (REST API) dengan format JSON.; Database MySQL menyimpan 5 entitas data: Metadata Dokumen, Chunk Dokumen, Query Pengguna, Jawaban Sistem, dan Riwayat Interaksi.; Alur 1 (Upload) melibatkan proses parsing, chunking, pembuatan embedding, penyimpanan ke FAISS, dan penyimpanan 
+=== doc=11 page=41 ref=page-41-image-1 ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: Evaluasi Hasil
+Deskripsi: Infografis yang merangkum empat aspek evaluasi sistem RAG: evaluasi retrieval, pengaruh parameter Top-K, kualitas jawaban, dan kinerja sistem.
+Teks terlihat: Evaluasi Retrieval; Evaluasi Pengaruh Parameter Top-K; Evaluasi Kualitas Jawaban; Evaluasi Kinerja Sistem; Top-K Optimal K = 5; Skor Kualitas Jawaban (Rata-rata Keseluruhan) 4.2 / 5; KESIMPULAN EVALUASI
+Fakta visual: Evaluasi dilakukan pada empat parameter Top-K: 3, 5, 10, 20, dan 50.; Nilai Top-K optimal ditetapkan pada K = 5.; Skor kualitas jawaban rata-rata keseluruhan adalah 4.2/5.; Metrik kinerja sistem mencakup: Waktu respon (1.48 detik), CPU Usage (32%), Memory Usage (1.2 GB), Tingkat Keberhasilan Query (98.6%), dan Stabilitas Sistem (99.7%).; Distribusi similarity score menunjukkan kategori: Sangat Relevan (≥ 0.80) 60%, Relevan (0.50 - 0.79) 25%, dan Kurang Relevan (< 0.50) 15%.
+Hubungan visual: Tren pada grafik 'Perbandingan Kinerja' menunjukkan bahw
+=== doc=12 page=8 ref=page-8-image-1 ===
+[Analisis visual]
+Jenis visual: diagram
+Deskripsi: Diagram yang menunjukkan interaksi antara tiga entitas (Database, Admin, dan User) dengan sistem pusat (diwakili ikon komputer/jaringan).
+Teks terlihat: Database; Admin; User; Menyimpan data dari aplikasi; Memanajemen Penggunaan Data; Menganalisa Data Penjualan; Backup dan pemulihan data; Admin dapat melakukan login; Admin dapat mengakses panel admin; Admin dapat mengelola produk; Admin dapat melakukan logout; User dapat melakukan login dan registrasi; User dapat melihat banner produk; User dapat melihat detail produk; User dapat melakukan pemesanan produk melalui kontak mitra
+Fakta visual: Sistem terdiri dari tiga aktor utama: Database, Admin, dan User.; Terdapat komponen pusat (ikon komputer) yang menjadi perantara interaksi.; Database memiliki fungsi penyimpanan, manajemen penggunaan data, analisis penjualan, serta backup dan pemulihan.; Admin memiliki akses untuk login, panel admin, pengelolaan produk, dan logout.; User memiliki ak
+=== doc=12 page=10 ref=page-10-image-1 ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: Content Management System For Martabak MTC
+Deskripsi: Use Case Diagram yang menunjukkan interaksi aktor 'user' dan 'admin' terhadap fungsi-fungsi dalam sistem Content Management System Martabak MTC.
+Teks terlihat: Content Management System For Martabak MTC; user; admin; melakukan login; Memilih dan mencari produk; Melihat detail produk; Memilih kategori produk; Mengakses contact mitra umkm; Mengakses lokasi mitra umkm; Menambahkan dan menghapus produk; Menambahkan harga produk dan memilih kategori produk; Mengubah lokasi mitra umkm; Menambahkan dan menghapus gambar produk; Menambahkan dan mengubah contact mitra umkm; melakukan logout
+Fakta visual: Terdapat dua aktor dalam sistem: 'user' dan 'admin'.; Aktor 'user' memiliki akses ke fungsi: login, memilih dan mencari produk, melihat detail produk, memilih kategori produk, mengakses contact mitra umkm, mengakses lokasi mitra umkm, dan logout.; Aktor 'admin' memiliki akses ke fungsi: login, me
+=== doc=12 page=11 ref=page-11-image-1 ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: Gambar 4. ER Diagram
+Deskripsi: Diagram Entity-Relationship (ER) yang menunjukkan entitas ADMINS dan PRODUK beserta atributnya dan relasi di antara keduanya.
+Teks terlihat: ID_ADMIN; USERNAME; ADMINS; PASSWORD; MENGELOLA; ID_PRODUK; NAMA PRODUK; PRODUK; FOTO; DESKRIPSI; HARGA
+Fakta visual: Entitas ADMINS memiliki atribut: ID_ADMIN, USERNAME, dan PASSWORD.; Entitas PRODUK memiliki atribut: ID_PRODUK, NAMA PRODUK, FOTO, DESKRIPSI, dan HARGA.; Terdapat relasi bernama MENGELOLA yang menghubungkan entitas ADMINS dan PRODUK.
+Hubungan visual: Entitas ADMINS terhubung ke relasi MENGELOLA.; Entitas PRODUK terhubung ke relasi MENGELOLA.; Atribut-atribut yang berbentuk oval terhubung langsung ke entitas kotak masing-masing (ADMINS atau PRODUK).
+=== doc=12 page=11 ref=page-11-image-2 ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: Diagram Class
+Deskripsi: Diagram kelas yang menunjukkan entitas sistem, atribut, metode, dan hubungan antar kelas dalam aplikasi.
+Teks terlihat: User; Produk; Admin; Kategori; Mitraumkm; Login(); Tambahproduk(); Getdetail(); Getcontact(); Getlokasi()
+Fakta visual: Terdapat 5 kelas entitas: User, Produk, Admin, Kategori, dan Mitraumkm.; Kelas User memiliki atribut Id, Username, Password dan metode seperti Login, Logout, Cariproduk, dll.; Kelas Produk memiliki atribut Id produk, Nama, Kategori, Harga, Gambar dan metode Getdetail.; Kelas Admin memiliki atribut Id, Username, Password dan metode untuk manajemen produk (Tambah, Hapus, Ubah).; Kelas Kategori memiliki atribut Id kategori dan Nama kategori.; Kelas Mitraumkm memiliki atribut Id produk, Nama, Kontak, Lokasi dan metode Getcontact, Getlokasi.
+Hubungan visual: Terdapat hubungan asosiasi antara User dengan Produk.; Terdapat hubungan asosiasi antara Admin dengan Produk.; Terdapat hubungan
+=== doc=12 page=26 ref=page-26-image-1 ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: db_martabak
+Deskripsi: Diagram skema basis data yang menampilkan struktur tabel 'produks' dan 'admins'.
+Teks terlihat: db_martabak produks; id : bigint(20) unsigned; created_at : timestamp; updated_at : timestamp; nama : varchar(100); deskripsi : text; kategori : varchar(50); foto : varchar(100); harga : int(11); db_martabak admins; id : int(11); username : varchar(100); password : varchar(255)
+Fakta visual: Tabel 'produks' memiliki kolom: id, created_at, updated_at, nama, deskripsi, kategori, foto, dan harga.; Tabel 'admins' memiliki kolom: id, username, password, created_at, dan updated_at.; Kolom 'id' pada tabel 'produks' menggunakan tipe data bigint(20) unsigned.; Kolom 'id' dan 'username' pada tabel 'admins' ditandai dengan ikon kunci (primary key).; Kolom 'id' pada tabel 'produks' ditandai dengan ikon kunci (primary key).
+Hubungan visual: Gambar menunjukkan dua entitas tabel yang berada dalam satu basis data yang sama yaitu 'db_marta
+=== doc=12 page=31 ref=page-31-image-1 ===
+[Analisis visual]
+Jenis visual: table
+Judul: List Logbook Tim - IF2AK-02
+Deskripsi: Tabel logbook pengerjaan proyek yang mencatat tahapan, detail pengerjaan, output, durasi waktu, dan persentase progress dari 11 item pekerjaan.
+Teks terlihat: List Logbook Tim - IF2AK-02; ID; Tahapan; Detail Pengerjaan; Ouput; Mulai; Selesai; Progress; Hapus
+Fakta visual: Terdapat 11 entri logbook yang tercatat.; Rentang waktu pengerjaan proyek dimulai dari 2025-03-03 hingga 2025-07-19.; Progress pengerjaan meningkat secara bertahap dari 10% pada entri pertama hingga 100% pada entri ke-11.; Setiap baris memiliki tombol aksi 'Hapus'.
+Hubungan visual: Terdapat korelasi positif antara urutan ID dengan tanggal pengerjaan (Mulai dan Selesai) serta persentase progress.; Tahapan pekerjaan dikategorikan menjadi planning, analysis, design, dan implementasi.; Output yang dihasilkan bervariasi sesuai dengan tahapan, mulai dari dokumen RPP, desain Figma, hingga laporan akhir dan media presentasi.
+=== doc=14 page=1 ref=151a5e82a5b2278e_4a9f2616a4ed494f8f57bca618d923e2.png ===
+[Analisis visual]
+Jenis visual: diagram
+Judul: Lumina AI
+Deskripsi: Diagram use case yang menunjukkan interaksi antara aktor Mahasiswa dan Dosen dengan sistem Lumina AI.
+Teks terlihat: Lumina AI; Registrasi akun; Masuk (login); Ubah kata sandi; Ajukan pertanyaan; Mahasiswa; Dosen; Lihat riwayat pertanyaan; Keluar (logout); Kelola dokumen dan gambar
+Fakta visual: Terdapat dua aktor: Mahasiswa dan Dosen.; Terdapat tujuh fungsi sistem dalam Lumina AI: Registrasi akun, Masuk (login), Ubah kata sandi, Ajukan pertanyaan, Lihat riwayat pertanyaan, Keluar (logout), dan Kelola dokumen dan gambar.; Aktor Mahasiswa terhubung ke semua tujuh fungsi sistem.; Aktor Dosen terhubung ke enam fungsi sistem (Masuk, Ubah kata sandi, Ajukan pertanyaan, Lihat riwayat pertanyaan, Keluar, dan Kelola dokumen dan gambar), kecuali Registrasi akun.
+Hubungan visual: Mahasiswa memiliki akses ke seluruh fungsi yang ada di dalam kotak sistem Lumina AI.; Dosen memiliki akses ke semua fungsi kecuali 'Registrasi akun'.; 
+=== doc=15 page=1 ref=93577eeed1986330_cd23785cee834b318452bc826e646f55.png ===
+[Analisis visual]
+Jenis visual: diagram
+Deskripsi: Diagram hubungan entitas (ERD) yang menunjukkan struktur tabel basis data dan relasi antar entitas dalam sistem.
+Teks terlihat: USER; DOCUMENT; QUESTION; QUESTION_HISTORY; CHUNK; ANSWER; user_id; username; email; password; role; created_at; update_date; delete_date; document_id; document_name; path_file; file_type; upload_date; question_id; query_text; history_id; query_id; timestamp; chunk_id; chunk_text; deleted_at; answer_id; answer_text
+Fakta visual: Terdapat 6 entitas: USER, DOCUMENT, QUESTION, QUESTION_HISTORY, CHUNK, dan ANSWER.; Entitas USER memiliki atribut: user_id, username, email, password, role, created_at, update_date, delete_date.; Entitas DOCUMENT memiliki atribut: document_id, user_id, document_name, path_file, file_type, upload_date, update_date, delete_date.; Entitas QUESTION memiliki atribut: question_id, user_id, query_text, created_at.; Entitas QUESTION_HISTORY memiliki atribut: history_id, user_id, query_id, time

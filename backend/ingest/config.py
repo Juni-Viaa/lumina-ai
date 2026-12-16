@@ -28,6 +28,20 @@ else:
 
 # ── API Keys ───────────────────────────────────────────────────────────────────
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "google").strip().lower()
+PAAS_AI_BASE_URL = os.getenv("PAAS_AI_BASE_URL", "https://ai.paas.id").rstrip("/")
+PAAS_AI_API_KEY = os.getenv("PAAS_AI_API_KEY", "")
+PAAS_AI_MODEL = os.getenv("PAAS_AI_MODEL", "gemini-3.1-flash-lite")
+
+
+def llm_api_key() -> str:
+    """Return the configured credential for the selected provider."""
+    return PAAS_AI_API_KEY if LLM_PROVIDER == "paas" else GEMINI_API_KEY
+
+
+def vision_model() -> str:
+    """Use the selected PaaS model for both text and visual analysis."""
+    return PAAS_AI_MODEL if LLM_PROVIDER == "paas" else GEMINI_VISION_MODEL
 
 # ── Embedding ──────────────────────────────────────────────────────────────────
 EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
@@ -62,6 +76,7 @@ GEMINI_RETRY_DELAY_SECONDS = max(
 VISION_ENABLED = os.getenv("VISION_ENABLED", "False").lower() == "true"
 GEMINI_VISION_MODEL = os.getenv("GEMINI_VISION_MODEL", GEMINI_MODEL)
 GEMINI_VISION_MAX_TOKENS = int(os.getenv("GEMINI_VISION_MAX_TOKENS", "768"))
+VISION_REQUEST_TIMEOUT_SECONDS = int(os.getenv("VISION_REQUEST_TIMEOUT_SECONDS", "45"))
 VISION_CONTEXT_MAX_CHARS = int(os.getenv("VISION_CONTEXT_MAX_CHARS", "3000"))
 
 # ── RAG system prompt ──────────────────────────────────────────────────────────
@@ -166,11 +181,12 @@ Setiap fakta atau informasi yang berasal dari dokumen HARUS disertai sitasi.
 
 Format sitasi:
 
-**(Nama Dokumen, hal. X)**
+**(Nama Dokumen, hal. X)** jika header sumber mencantumkan halaman; jika tidak, **(Nama Dokumen)**.
 
 Aturan sitasi:
 
-- Gunakan nama dokumen asli dari metadata.
+- Gunakan nama dokumen asli dari metadata. Untuk sumber gambar dengan nomor halaman, tuliskan (Nama Dokumen · Halaman X) dan tambahkan · Gambar N hanya jika nomor gambar diberikan pada lokasi sumber.
+- Jangan menebak nomor halaman atau menampilkan nomor bagian internal sebagai halaman.
 - Jangan menggunakan "Excerpt", "Chunk", "Context", atau "Kutipan".
 - Jika satu paragraf berasal dari sumber yang sama, cukup berikan satu sitasi di akhir paragraf.
 - Jika satu bullet berasal dari sumber tertentu, letakkan sitasi di akhir bullet tersebut.
@@ -203,6 +219,9 @@ OCR_USE_TEXTLINE_ORIENTATION = os.getenv(
 ).lower() == "true"
 OCR_PDF_MIN_TEXT_CHARS = int(os.getenv("OCR_PDF_MIN_TEXT_CHARS", "80"))
 OCR_PDF_DPI = int(os.getenv("OCR_PDF_DPI", "250"))
+OCR_CPU_THREADS = max(1, int(os.getenv("OCR_CPU_THREADS", "2")))
+OCR_DET_MAX_SIDE = max(640, int(os.getenv("OCR_DET_MAX_SIDE", "1280")))
+OCR_REC_BATCH_SIZE = max(1, int(os.getenv("OCR_REC_BATCH_SIZE", "1")))
 VISION_PDF_MIN_IMAGE_PIXELS = int(os.getenv("VISION_PDF_MIN_IMAGE_PIXELS", "20000"))
 VISION_PDF_MAX_IMAGES_PER_PAGE = int(os.getenv("VISION_PDF_MAX_IMAGES_PER_PAGE", "4"))
 VISION_DOCX_MIN_IMAGE_PIXELS = int(os.getenv("VISION_DOCX_MIN_IMAGE_PIXELS", "20000"))

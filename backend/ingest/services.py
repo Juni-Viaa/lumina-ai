@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import logging
+import os
 import re
 import shutil
 import tempfile
@@ -176,6 +177,28 @@ def _ocr_confidence(blocks: list[dict[str, Any]]) -> float | None:
     return round(sum(scores) / len(scores), 4) if scores else None
 
 
+def _load_paginated_docx(file_path: Path, document_id: int | None, session_id: str | None) -> list[Document]:
+    """Index the same fixed layout that users can open from the source panel."""
+    from .docx_validation import DOCX_PAGE_LIMIT_MESSAGE_LABEL, render_docx_to_pdf
+    from .pdf_validation import validate_page_count
+
+    reference = file_path.with_suffix(".layout.pdf")
+    if not reference.exists():
+        with tempfile.TemporaryDirectory(dir=reference.parent) as folder:
+            pending = Path(folder) / "layout.pdf"
+            with file_path.open("rb") as source:
+                render_docx_to_pdf(source, pending)
+            try:
+                os.link(pending, reference)
+            except FileExistsError:
+                pass
+    validate_page_count(reference, DOCX_PAGE_LIMIT_MESSAGE_LABEL)
+    docs = _load_pdf_hybrid(reference, document_id, session_id)
+    for doc in docs:
+        doc.metadata.update(source_file=file_path.name, page_basis="rendered_pdf")
+    return docs
+
+
 def _load_document(file_path: Path, document_id: int | None, session_id: str | None, is_ocr: bool = False) -> list[Document]:
     """Load a PDF/DOCX/TXT/image file into LangChain Documents.
     Image files use OCR via PaddleOCR when is_ocr=True."""
@@ -184,15 +207,30 @@ def _load_document(file_path: Path, document_id: int | None, session_id: str | N
 
     if is_ocr or suffix in image_ext:
         from ingest.ocr_service import ocr_document
-        from ingest.vision_service import analyze_image, format_visual_analysis
+        from ingest.vision_service import analyze_image_with_status, format_visual_analysis
         try:
             result = ocr_document(file_path)
-            visual_text = format_visual_analysis(analyze_image(file_path, result["text"]))
+            visual_analysis, vision_status, vision_reason = analyze_image_with_status(
+                file_path, result["text"], inspect_decorative=False,
+            )
+            visual_text = format_visual_analysis(visual_analysis)
         except Exception as exc:
             logger.error("OCR failed for %s: %s", file_path.name, exc)
             raise ValueError(f"OCR gagal untuk {file_path.name}: {exc}")
         _log_ingest(document_id, "ocr", f"OCR extracted {len(result['text'])} chars from {file_path.name}", session_id)
-        base_metadata = {"source_file": file_path.name, "page": 0, "image_ref": file_path.name, "ocr_used": True}
+        base_metadata = {
+            "source_file": file_path.name, "page": 0, "image_ref": file_path.name,
+            "ocr_used": True, "vision_status": vision_status,
+            "vision_reason": vision_reason,
+        }
+        _log_ingest(
+            document_id, "vision", f"{file_path.name}: {vision_reason}", session_id,
+            status="failed" if vision_status == "failed" else "success",
+            metadata={
+                "image_ref": file_path.name, "vision_status": vision_status,
+                "vision_reason": vision_reason,
+            },
+        )
         documents = []
         if result["text"].strip():
             documents.append(Document(
@@ -207,9 +245,12 @@ def _load_document(file_path: Path, document_id: int | None, session_id: str | N
         return documents
 
     if suffix == ".pdf":
+        from .pdf_validation import validate_pdf_pages
+
+        validate_pdf_pages(file_path)
         return _load_pdf_hybrid(file_path, document_id, session_id)
     elif suffix == ".docx":
-        return _load_docx_hybrid(file_path, document_id, session_id)
+        return _load_paginated_docx(file_path, document_id, session_id)
     elif suffix == ".txt":
         try:
             docs = TextLoader(str(file_path), encoding="utf-8").load()
@@ -235,37 +276,53 @@ def _load_document(file_path: Path, document_id: int | None, session_id: str | N
     return docs
 
 
-def _select_docx_vision_relationships(document_part: Any) -> set[str]:
-    """Select the largest unique DOCX images for Gemini Vision enrichment."""
+def _select_docx_vision_relationships(word_document: Any) -> set[str]:
+    """Prioritize images next to table/chart/diagram text within the Vision budget."""
+    from docx.oxml.ns import qn
     from PIL import Image
+    from ingest.vision_service import VISUAL_CONTENT_HINT
 
     max_images = max(0, config.VISION_DOCX_MAX_IMAGES)
     if max_images == 0:
         return set()
 
     supported_extensions = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
-    candidates: list[tuple[int, str]] = []
-    seen_hashes: set[bytes] = set()
-    for relationship_id, image_part in document_part.related_parts.items():
-        suffix = Path(str(image_part.partname)).suffix.lower()
-        if suffix not in supported_extensions:
-            continue
-        blob = image_part.blob
-        fingerprint = hashlib.sha256(blob).digest()
-        if fingerprint in seen_hashes:
-            continue
-        seen_hashes.add(fingerprint)
-        try:
-            with Image.open(BytesIO(blob)) as image:
-                pixel_count = image.width * image.height
-        except Exception:  # noqa: BLE001 - malformed image is skipped by Vision
-            logger.warning("Skipping unreadable DOCX image for Vision: %s", image_part.partname)
-            continue
-        if pixel_count >= config.VISION_DOCX_MIN_IMAGE_PIXELS:
-            candidates.append((pixel_count, relationship_id))
+    candidates: dict[bytes, dict[str, Any]] = {}
+    last_text = ""
+    for element in word_document.element.body.iterchildren():
+        current_text = " ".join(
+            node.text or "" for node in element.xpath(".//w:t")
+        ).strip()
+        context = f"{last_text} {current_text}".strip()
+        if current_text:
+            last_text = current_text
+        has_visual_hint = bool(VISUAL_CONTENT_HINT.search(context))
+        for blip in element.xpath(".//a:blip"):
+            relationship_id = blip.get(qn("r:embed"))
+            image_part = word_document.part.related_parts.get(relationship_id)
+            if image_part is None:
+                continue
+            suffix = Path(str(image_part.partname)).suffix.lower()
+            if suffix not in supported_extensions:
+                continue
+            digest = hashlib.sha256(image_part.blob).digest()
+            if digest not in candidates:
+                try:
+                    with Image.open(BytesIO(image_part.blob)) as image:
+                        pixel_count = image.width * image.height
+                except (OSError, ValueError):
+                    logger.warning("Skipping unreadable DOCX image for Vision: %s", image_part.partname)
+                    continue
+                if pixel_count < config.VISION_DOCX_MIN_IMAGE_PIXELS:
+                    continue
+                candidates[digest] = {"area": pixel_count, "hint": False, "ids": set()}
+            candidates[digest]["hint"] |= has_visual_hint
+            candidates[digest]["ids"].add(relationship_id)
 
-    candidates.sort(key=lambda item: (-item[0], item[1]))
-    return {relationship_id for _, relationship_id in candidates[:max_images]}
+    ranked = sorted(
+        candidates.values(), key=lambda item: (-int(item["hint"]), -item["area"])
+    )
+    return set().union(*(item["ids"] for item in ranked[:max_images])) if ranked else set()
 
 
 def _ocr_docx_images(
@@ -276,14 +333,20 @@ def _ocr_docx_images(
     section_index: int = 0,
     source_file: str = "",
     vision_relationship_ids: set[str] | None = None,
+    seen_images: list[dict[str, Any]] | None = None,
+    document_id: int | None = None,
+    session_id: str | None = None,
 ) -> list[Document]:
     """Extract OCR and visual descriptions as separate source documents."""
     from docx.oxml.ns import qn
-    from ingest.ocr_service import ocr_image
-    from ingest.vision_service import analyze_image, format_visual_analysis
+    from PIL import Image
+    from ingest.ocr_service import _image_fingerprint, _same_image, ocr_image
+    from ingest.vision_service import analyze_image_with_status, format_visual_analysis
 
     supported_extensions = {".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"}
     results: list[Document] = []
+    if seen_images is None:
+        seen_images = []
     for image_number, blip in enumerate(element.xpath(".//a:blip"), start=1):
         relationship_id = blip.get(qn("r:embed"))
         image_part = document_part.related_parts.get(relationship_id)
@@ -295,31 +358,80 @@ def _ocr_docx_images(
             logger.info("Skipping unsupported DOCX image format: %s", suffix)
             continue
 
+        blob = image_part.blob
+        digest = hashlib.sha256(blob).digest()
+        try:
+            with Image.open(BytesIO(blob)) as image:
+                fingerprint = _image_fingerprint(image)
+        except (OSError, ValueError):
+            fingerprint = None
+        previous = next(
+            (
+                entry for entry in seen_images
+                if entry["digest"] == digest
+                or (
+                    fingerprint is not None
+                    and entry["fingerprint"] is not None
+                    and _same_image(entry["fingerprint"], fingerprint)
+                )
+            ),
+            None,
+        )
+        if previous is not None:
+            for previous_doc in previous["documents"]:
+                sections = previous_doc.metadata.setdefault(
+                    "sections", [previous_doc.metadata["section"]],
+                )
+                if section_index not in sections:
+                    sections.append(section_index)
+            continue
+
         image_path = temp_dir / f"image-{image_number}{suffix}"
-        image_path.write_bytes(image_part.blob)
+        image_path.write_bytes(blob)
         blocks = ocr_image(image_path)
         ocr_text = " ".join(block["text"] for block in blocks).strip()
-        visual_text = ""
-        if vision_relationship_ids is None or relationship_id in vision_relationship_ids:
-            visual_text = format_visual_analysis(
-                analyze_image(image_path, ocr_text, surrounding_text)
-            )
+        visual_analysis, vision_status, vision_reason = analyze_image_with_status(
+            image_path, ocr_text, surrounding_text,
+            selected=(
+                vision_relationship_ids is None
+                or relationship_id in vision_relationship_ids
+            ),
+        )
+        visual_text = format_visual_analysis(visual_analysis)
+        image_ref = f"section-{section_index}-image-{image_number}"
+        _log_ingest(
+            document_id, "vision", f"{image_ref}: {vision_reason}", session_id,
+            status="failed" if vision_status == "failed" else "success",
+            metadata={
+                "image_ref": image_ref, "vision_status": vision_status,
+                "vision_reason": vision_reason, "section": section_index,
+            },
+        )
         metadata = {
             "source_file": source_file,
             "section": section_index,
-            "image_ref": f"section-{section_index}-image-{image_number}",
+            "image_ref": image_ref,
             "ocr_used": True,
+            "vision_status": vision_status,
+            "vision_reason": vision_reason,
         }
+        image_docs: list[Document] = []
         if ocr_text:
-            results.append(Document(
+            image_docs.append(Document(
                 page_content=ocr_text,
                 metadata={**metadata, "source_type": "ocr", "ocr_confidence": _ocr_confidence(blocks)},
             ))
         if visual_text:
-            results.append(Document(
+            image_docs.append(Document(
                 page_content=visual_text,
                 metadata={**metadata, "source_type": "vision"},
             ))
+        results.extend(image_docs)
+        seen_images.append({
+            "digest": digest,
+            "fingerprint": fingerprint,
+            "documents": image_docs,
+        })
     return results
 
 
@@ -336,7 +448,9 @@ def _load_docx_hybrid(
     word_document = WordDocument(str(file_path))
     sections: list[Document] = []
     image_count = 0
-    vision_relationship_ids = _select_docx_vision_relationships(word_document.part)
+    vision_relationship_ids = _select_docx_vision_relationships(word_document)
+    seen_images: list[dict[str, Any]] = []
+    previous_text = ""
 
     with tempfile.TemporaryDirectory(prefix="lumina-docx-ocr-") as temp_name:
         temp_dir = Path(temp_name)
@@ -357,10 +471,13 @@ def _load_docx_hybrid(
                     element,
                     word_document.part,
                     temp_dir,
-                    extracted_text,
+                    f"{previous_text} {extracted_text}".strip(),
                     section_index,
                     file_path.name,
                     vision_relationship_ids,
+                    seen_images,
+                    document_id,
+                    session_id,
                 )
             except Exception as exc:
                 logger.error("DOCX image OCR failed for %s: %s", file_path.name, exc)
@@ -377,6 +494,8 @@ def _load_docx_hybrid(
                     },
                 ))
             sections.extend(image_texts)
+            if extracted_text:
+                previous_text = extracted_text
 
     _log_ingest(
         document_id,
@@ -447,6 +566,11 @@ def _load_pdf_hybrid(
             file_path,
             selected_pages,
             analyze_visuals=True,
+            full_page_numbers={
+                index for index in selected_pages
+                if index >= len(docs)
+                or len(docs[index].page_content.strip()) < config.OCR_PDF_MIN_TEXT_CHARS
+            },
             page_contexts={
                 index: docs[index].page_content
                 for index in selected_pages if index < len(docs)
@@ -474,7 +598,21 @@ def _load_pdf_hybrid(
             "page": page_index,
             "image_ref": f"page-{result['page_num']}",
             "ocr_used": True,
+            "vision_status": result.get("visual_status", "not_run"),
+            "vision_reason": result.get("visual_reason", "Vision belum dijalankan."),
         }
+        if result.get("full_page"):
+            _log_ingest(
+                document_id, "vision",
+                f"{metadata['image_ref']}: {metadata['vision_reason']}", session_id,
+                status="failed" if metadata["vision_status"] == "failed" else "success",
+                metadata={
+                    "image_ref": metadata["image_ref"],
+                    "vision_status": metadata["vision_status"],
+                    "vision_reason": metadata["vision_reason"],
+                    "page": result["page_num"],
+                },
+            )
         if ocr_text:
             visual_docs.append(Document(
                 page_content=ocr_text,
@@ -490,7 +628,24 @@ def _load_pdf_hybrid(
                 metadata={**metadata, "source_type": "vision"},
             ))
         for region in result.get("visual_regions", []):
-            region_metadata = {**metadata, "image_ref": region["image_ref"]}
+            region_metadata = {
+                **metadata,
+                "image_ref": region["image_ref"],
+                "pages": region.get("pages", [result["page_num"]]),
+                "vision_status": region.get("vision_status", "not_run"),
+                "vision_reason": region.get("vision_reason", "Vision belum dijalankan."),
+            }
+            _log_ingest(
+                document_id, "vision",
+                f"{region['image_ref']}: {region_metadata['vision_reason']}", session_id,
+                status="failed" if region_metadata["vision_status"] == "failed" else "success",
+                metadata={
+                    "image_ref": region["image_ref"],
+                    "vision_status": region_metadata["vision_status"],
+                    "vision_reason": region_metadata["vision_reason"],
+                    "page": result["page_num"],
+                },
+            )
             if region["text"].strip():
                 visual_docs.append(Document(
                     page_content=region["text"],
@@ -512,7 +667,7 @@ def _load_pdf_hybrid(
     _log_ingest(
         document_id,
         "ocr",
-        f"OCR processed {len(selected_pages)} of {len(docs)} PDF page(s); "
+        f"OCR inspected {len(selected_pages)} of {len(docs)} PDF page(s); "
         f"{sum(len(result.get('visual_regions', [])) for result in ocr_results)} image region(s) analyzed",
         session_id,
     )
@@ -520,7 +675,7 @@ def _load_pdf_hybrid(
 
 
 def _preprocess_documents(docs: list[Document], document_id: int | None, session_id: str | None) -> list[Document]:
-    """Clean text: collapse excess newlines/whitespace, drop empty pages."""
+    """Clean text: collapse excess newlines/whitespace, filter short text blocks."""
     def clean(text: str) -> str:
         text = re.sub(r"\n{3,}", "\n\n", text)
         text = re.sub(r"[ \t]{2,}", " ", text)
@@ -533,7 +688,7 @@ def _preprocess_documents(docs: list[Document], document_id: int | None, session
             10 if d.metadata.get("source_type") in {"ocr", "vision"} else 50
         )
     ]
-    _log_ingest(document_id, "preprocess", f"Cleaned to {len(cleaned)} page(s)", session_id)
+    _log_ingest(document_id, "preprocess", f"Text blocks retained after cleaning: {len(cleaned)}", session_id)
     return cleaned
 
 
@@ -582,7 +737,7 @@ def _embed_and_persist(
             page = chunk.metadata.get("page")
             provenance = {
                 key: chunk.metadata[key]
-                for key in ("source_type", "image_ref", "section", "ocr_confidence", "ocr_used", "start_index")
+                for key in ("page_basis", "source_type", "image_ref", "pages", "section", "sections", "ocr_confidence", "ocr_used", "vision_status", "vision_reason", "start_index")
                 if key in chunk.metadata
             }
             chunk_objs.append(

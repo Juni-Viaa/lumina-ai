@@ -53,7 +53,7 @@ Fitur utama:
 ### Document & OCR Processing
 - **Unstructured** — parsing dokumen dengan layout kompleks.
 - **Adaptive / Structure-aware Chunking** — chunking berbasis heading/paragraf/section.
-- **PaddleOCR** & **Tesseract OCR** — ekstraksi teks dari gambar/dokumen hasil scan.
+- **PaddleOCR** — ekstraksi teks dari gambar/dokumen hasil scan.
 - **pdf2image** — konversi halaman PDF ke gambar untuk OCR.
 
 ### Evaluation

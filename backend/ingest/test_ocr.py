@@ -11,6 +11,7 @@ from langchain_core.documents import Document
 from .services import (
     _load_document,
     _load_docx_hybrid,
+    _load_paginated_docx,
     _load_pdf_hybrid,
     _merge_pdf_page_text,
     _ocr_confidence,
@@ -23,6 +24,7 @@ from .vision_service import (
     VisualAnalysis,
     _parse_visual_analysis,
     analyze_image,
+    analyze_image_with_status,
     format_visual_analysis,
 )
 
@@ -44,7 +46,53 @@ class ImageUploadValidationTests(SimpleTestCase):
         self.assertFalse(serializer.is_valid())
 
 
+class DocxPageLimitPipelineTests(SimpleTestCase):
+    def test_paginated_docx_rejects_over_100_pages_before_loading(self):
+        from pypdf import PdfWriter
+
+        with TemporaryDirectory() as folder:
+            docx_path = Path(folder) / "source.docx"
+            docx_path.write_bytes(b"docx")
+            layout_path = docx_path.with_suffix(".layout.pdf")
+            writer = PdfWriter()
+            for _ in range(101):
+                writer.add_blank_page(width=72, height=72)
+            with layout_path.open("wb") as layout_file:
+                writer.write(layout_file)
+
+            with patch("ingest.services._load_pdf_hybrid") as mock_load:
+                with self.assertRaisesRegex(
+                    ValueError,
+                    "Dokumen DOCX berisi 101 halaman, melebihi batas maksimal 100 halaman\\.",
+                ):
+                    _load_paginated_docx(docx_path, None, None)
+                mock_load.assert_not_called()
+
+
 class PdfHybridOcrTests(SimpleTestCase):
+    @patch("ingest.ocr_service._analyze_pdf_image_regions")
+    @patch("ingest.ocr_service.ocr_image")
+    @patch("pypdf.PdfReader")
+    @patch("pdf2image.convert_from_path")
+    def test_pdf_with_digital_text_ocr_only_embedded_image(
+        self, convert_mock, reader_mock, ocr_mock, regions_mock,
+    ):
+        reader_mock.return_value.pages = [object()]
+        regions_mock.return_value = [{
+            "image_ref": "page-1-image-1", "text": "label dalam gambar",
+            "confidence": 0.9, "visual_analysis": None,
+        }]
+
+        results = ocr_pdf_pages(
+            Path("sample.pdf"), [0], analyze_visuals=True,
+            page_contexts={0: "teks digital"}, full_page_numbers=set(),
+        )
+
+        convert_mock.assert_not_called()
+        ocr_mock.assert_not_called()
+        self.assertEqual(results[0]["text"], "")
+        self.assertEqual(results[0]["visual_regions"][0]["text"], "label dalam gambar")
+
     @patch("ingest.vision_service.analyze_image")
     @patch("ingest.ocr_service.ocr_image")
     def test_analyzes_embedded_pdf_image_instead_of_decorative_icon(self, ocr_mock, vision_mock):
@@ -72,6 +120,70 @@ class PdfHybridOcrTests(SimpleTestCase):
         self.assertEqual(regions[0]["text"], "standard minmax robust")
         self.assertEqual(regions[0]["visual_analysis"]["description"], "Pilihan scaler pada gambar")
         self.assertEqual(vision_mock.call_args.args[2], "Normalisasi data")
+
+    @patch("ingest.vision_service.analyze_image", return_value=None)
+    @patch("ingest.ocr_service.ocr_image")
+    def test_reuses_ocr_for_same_logo_with_different_encoding(self, ocr_mock, _vision_mock):
+        from PIL import Image, ImageDraw
+
+        logo = Image.new("RGB", (320, 160), "white")
+        draw = ImageDraw.Draw(logo)
+        draw.rectangle((30, 25, 110, 105), fill="navy")
+        draw.text((120, 60), "LUMINA", fill="black")
+
+        def embedded(image, file_format):
+            data = BytesIO()
+            image.save(data, format=file_format, quality=90)
+            return SimpleNamespace(image=image, data=data.getvalue())
+
+        compressed = BytesIO()
+        logo.save(compressed, format="JPEG", quality=90)
+        compressed.seek(0)
+        jpeg_logo = Image.open(compressed)
+        ocr_mock.return_value = [{"text": "LUMINA", "confidence": 0.98}]
+        seen_images = []
+
+        with TemporaryDirectory() as temp_dir:
+            first = _analyze_pdf_image_regions(
+                SimpleNamespace(images=[embedded(logo, "PNG")]),
+                1, Path(temp_dir), "", seen_images,
+            )
+            second = _analyze_pdf_image_regions(
+                SimpleNamespace(images=[embedded(jpeg_logo, "JPEG")]),
+                2, Path(temp_dir), "", seen_images,
+            )
+
+        self.assertEqual(ocr_mock.call_count, 1)
+        self.assertEqual(len(first), 1)
+        self.assertEqual(second, [])
+        self.assertEqual(first[0]["pages"], [1, 2])
+
+    @patch("ingest.vision_service.analyze_image", return_value=None)
+    @patch("ingest.ocr_service.ocr_image", return_value=[{"text": "isi", "confidence": 0.9}])
+    def test_distinct_images_still_get_ocr(self, ocr_mock, _vision_mock):
+        from PIL import Image, ImageDraw
+
+        def embedded(color):
+            image = Image.new("RGB", (320, 160), "white")
+            ImageDraw.Draw(image).rectangle((30, 25, 110, 105), fill=color)
+            data = BytesIO()
+            image.save(data, format="PNG")
+            return SimpleNamespace(image=image, data=data.getvalue())
+
+        seen_images = []
+        with TemporaryDirectory() as temp_dir:
+            first = _analyze_pdf_image_regions(
+                SimpleNamespace(images=[embedded("navy")]),
+                1, Path(temp_dir), "", seen_images,
+            )
+            second = _analyze_pdf_image_regions(
+                SimpleNamespace(images=[embedded("maroon")]),
+                2, Path(temp_dir), "", seen_images,
+            )
+
+        self.assertEqual(ocr_mock.call_count, 2)
+        self.assertEqual(len(first), 1)
+        self.assertEqual(len(second), 1)
 
     @patch("ingest.ocr_service.config.VISION_PDF_MAX_IMAGES_PER_PAGE", 2)
     @patch("ingest.vision_service.analyze_image")
@@ -140,7 +252,8 @@ class PdfHybridOcrTests(SimpleTestCase):
             "page_num": 1, "text": "Teks halaman PDF", "confidence": 0.8,
             "visual_analysis": None,
             "visual_regions": [{
-                "image_ref": "page-1-image-1", "text": "standard minmax robust", "confidence": 0.91,
+                "image_ref": "page-1-image-1", "pages": [1, 3],
+                "text": "standard minmax robust", "confidence": 0.91,
                 "visual_analysis": {"visual_type": "ui_screenshot", "description": "Menu scaler"},
             }],
         }]
@@ -151,6 +264,7 @@ class PdfHybridOcrTests(SimpleTestCase):
         self.assertEqual([doc.metadata["source_type"] for doc in region_docs], ["ocr", "vision"])
         self.assertEqual(region_docs[0].metadata["ocr_confidence"], 0.91)
         self.assertEqual(region_docs[0].metadata["page"], 0)
+        self.assertEqual(region_docs[0].metadata["pages"], [1, 3])
 
     @patch("ingest.ocr_service.ocr_pdf_pages")
     @patch("ingest.services._pdf_pages_requiring_ocr", return_value=[0])
@@ -213,6 +327,68 @@ class PdfHybridOcrTests(SimpleTestCase):
 
 
 class DocxHybridOcrTests(SimpleTestCase):
+    @patch("ingest.vision_service.config.VISION_ENABLED", True)
+    @patch("ingest.vision_service.config.llm_api_key", return_value="test-key")
+    @patch("ingest.services.config.VISION_DOCX_MIN_IMAGE_PIXELS", 1)
+    @patch("ingest.services.config.VISION_DOCX_MAX_IMAGES", 1)
+    @patch("ingest.vision_service.analyze_image")
+    @patch("ingest.ocr_service.ocr_image")
+    def test_docx_chart_caption_outweighs_larger_photo(self, ocr_mock, vision_mock, _key_mock):
+        from docx import Document as WordDocument
+        from PIL import Image
+
+        ocr_mock.return_value = [{"text": "A 10 B 20", "confidence": 0.9}]
+        vision_mock.return_value = VisualAnalysis(
+            visual_type="chart", description="Grafik A dan B",
+        )
+        with TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+            photo = folder / "photo.png"
+            chart = folder / "chart.png"
+            Image.new("RGB", (500, 350), "red").save(photo)
+            Image.new("RGB", (200, 100), "blue").save(chart)
+            word_document = WordDocument()
+            word_document.add_paragraph("Foto kegiatan").add_run().add_picture(str(photo))
+            word_document.add_paragraph("Grafik perbandingan")
+            word_document.add_paragraph().add_run().add_picture(str(chart))
+            path = folder / "figures.docx"
+            word_document.save(path)
+            docs = _load_docx_hybrid(path, None, None)
+
+        self.assertEqual(vision_mock.call_count, 1)
+        ocr_docs = [doc for doc in docs if doc.metadata.get("source_type") == "ocr"]
+        self.assertEqual(ocr_docs[0].metadata["vision_status"], "skipped")
+        self.assertEqual(ocr_docs[1].metadata["vision_status"], "completed")
+
+    @patch("ingest.ocr_service.ocr_image")
+    @patch("ingest.vision_service.analyze_image", return_value=None)
+    def test_repeated_docx_logo_is_ocrd_once(self, _vision_mock, ocr_mock):
+        from docx import Document as WordDocument
+        from PIL import Image, ImageDraw
+
+        ocr_mock.return_value = [{"text": "LUMINA", "confidence": 0.98}]
+        with TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+            logo = Image.new("RGB", (320, 160), "white")
+            ImageDraw.Draw(logo).rectangle((30, 25, 110, 105), fill="navy")
+            png_path = folder / "logo.png"
+            jpeg_path = folder / "logo.jpg"
+            logo.save(png_path)
+            logo.save(jpeg_path, quality=90)
+
+            word_document = WordDocument()
+            word_document.add_paragraph("Logo pertama").add_run().add_picture(str(png_path))
+            word_document.add_paragraph("Logo kedua").add_run().add_picture(str(jpeg_path))
+            docx_path = folder / "logos.docx"
+            word_document.save(docx_path)
+
+            docs = _load_docx_hybrid(docx_path, None, None)
+
+        logo_docs = [doc for doc in docs if doc.metadata.get("source_type") == "ocr"]
+        self.assertEqual(ocr_mock.call_count, 1)
+        self.assertEqual(len(logo_docs), 1)
+        self.assertEqual(logo_docs[0].metadata["sections"], [0, 1])
+
     @patch("ingest.services.config.VISION_DOCX_MIN_IMAGE_PIXELS", 1)
     @patch("ingest.services.config.VISION_DOCX_MAX_IMAGES", 2)
     @patch("ingest.ocr_service.ocr_image")
@@ -311,6 +487,45 @@ class ImageProvenanceTests(SimpleTestCase):
 
 
 class VisionAnalysisTests(SimpleTestCase):
+    @patch("ingest.vision_service.config.VISION_ENABLED", True)
+    @patch("ingest.vision_service.config.llm_api_key", return_value="test-key")
+    @patch("ingest.vision_service.analyze_image")
+    def test_logo_skipped_but_chart_analyzed(self, vision_mock, _key_mock):
+        from PIL import Image
+
+        vision_mock.return_value = VisualAnalysis(
+            visual_type="chart", description="Grafik batang",
+        )
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "image.png"
+            Image.new("RGB", (320, 120), "white").save(path)
+            logo, logo_status, _ = analyze_image_with_status(
+                path, "BHATARA PT. BHAKTI TIDAR NUSANTARA", "Kop laporan",
+            )
+            chart, chart_status, _ = analyze_image_with_status(
+                path, "A 10 B 20", "Grafik perbandingan",
+            )
+
+        self.assertIsNone(logo)
+        self.assertEqual(logo_status, "skipped")
+        self.assertEqual(chart_status, "completed")
+        self.assertEqual(chart.visual_type, "chart")
+        vision_mock.assert_called_once()
+
+    @patch("ingest.vision_service.config.VISION_ENABLED", True)
+    @patch("ingest.vision_service.config.llm_api_key", return_value="test-key")
+    @patch("ingest.vision_service.analyze_image", return_value=None)
+    def test_vision_failure_is_distinct_from_skipped(self, _vision_mock, _key_mock):
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "image.png"
+            result, status, reason = analyze_image_with_status(
+                path, "A 10 B 20", "Grafik perbandingan",
+            )
+        self.assertIsNone(result)
+        self.assertEqual(status, "failed")
+        self.assertIn("tidak menghasilkan", reason)
+
+    @patch("ingest.vision_service.config.LLM_PROVIDER", "google")
     @patch("ingest.vision_service.config.GEMINI_API_KEY", "test-key")
     @patch("ingest.vision_service.config.VISION_ENABLED", True)
     @patch("ingest.vision_service.ChatGoogleGenerativeAI")
@@ -328,6 +543,7 @@ class VisionAnalysisTests(SimpleTestCase):
             VisualAnalysis, method="json_schema"
         )
 
+    @patch("ingest.vision_service.config.LLM_PROVIDER", "google")
     @patch("ingest.vision_service.config.GEMINI_API_KEY", "test-key")
     @patch("ingest.vision_service.config.VISION_ENABLED", True)
     @patch("ingest.vision_service.ChatGoogleGenerativeAI")
@@ -339,6 +555,26 @@ class VisionAnalysisTests(SimpleTestCase):
             path = Path(temp_dir) / "image.png"
             path.write_bytes(b"image")
             self.assertIsNone(analyze_image(path))
+
+    @patch("ingest.vision_service.requests.post")
+    @patch("ingest.vision_service.config.LLM_PROVIDER", "paas")
+    @patch("ingest.vision_service.config.PAAS_AI_API_KEY", "test-paas-key")
+    @patch("ingest.vision_service.config.VISION_ENABLED", True)
+    def test_paas_vision_uses_image_and_validates_json(self, post_mock):
+        post_mock.return_value.json.return_value = {
+            "choices": [{"message": {"content": (
+                '{"visual_type":"ui_screenshot","description":"Menu scaler"}'
+            )}}],
+        }
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "image.png"
+            path.write_bytes(b"image")
+            result = analyze_image(path)
+
+        self.assertEqual(result.description, "Menu scaler")
+        payload = post_mock.call_args.kwargs["json"]
+        self.assertEqual(payload["model"], "gemini-3.1-flash-lite")
+        self.assertEqual(payload["messages"][0]["content"][1]["type"], "image_url")
 
     def test_parses_and_formats_structured_visual_analysis(self):
         raw = """```json

@@ -11,8 +11,8 @@ interface UploadModalProps {
     uploadError: string | null;
 }
 
-const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".txt"];
-const MAX_FILE_SIZE_BYTES = 100 * 1024 * 1024; // 100 MB
+const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".txt", ".png", ".jpg", ".jpeg"];
+const MAX_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB
 
 function formatBytes(bytes: number): string {
     if (bytes < 1024) return `${bytes} B`;
@@ -57,12 +57,12 @@ export default function UploadModal({
         const ext = "." + file.name.split(".").pop()?.toLowerCase();
 
         if (!ALLOWED_EXTENSIONS.includes(ext)) {
-            setValidationError(`Format file "${ext}" tidak didukung. Harap pilih file PDF, DOCX, atau TXT.`);
+            setValidationError(`Format file "${ext}" tidak didukung. Harap pilih file PDF, DOCX, TXT, PNG, JPG, atau JPEG.`);
             return;
         }
 
         if (file.size > MAX_FILE_SIZE_BYTES) {
-            setValidationError(`Ukuran file (${formatBytes(file.size)}) melebihi batas maksimum 100 MB.`);
+            setValidationError(`Ukuran file (${formatBytes(file.size)}) melebihi batas maksimum 50 MB.`);
             return;
         }
 
@@ -165,7 +165,7 @@ export default function UploadModal({
                     <input
                         ref={fileInputRef}
                         type="file"
-                        accept=".pdf,.docx,.txt"
+                        accept={ALLOWED_EXTENSIONS.join(",")}
                         className="hidden"
                         onChange={handleFileInputChange}
                         disabled={isUploading}
@@ -194,11 +194,16 @@ export default function UploadModal({
                                 atau <span className="text-primary font-medium underline underline-offset-2">pilih dari perangkat</span>
                             </p>
 
-                            <div className="mt-4 flex items-center gap-2">
+                            <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                                 <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase bg-red-500/10 text-red-600 dark:text-red-400">PDF</span>
                                 <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase bg-blue-500/10 text-blue-600 dark:text-blue-400">DOCX</span>
                                 <span className="rounded-md px-2 py-0.5 text-[10px] font-semibold tracking-wide uppercase bg-slate-500/10 text-slate-600 dark:text-slate-400">TXT</span>
-                                <span className="text-[11px] text-[#0f2436]/50 dark:text-[#f0f6fc]/50">· Maks 100 MB</span>
+                                {["PNG", "JPG", "JPEG"].map((format) => (
+                                    <span key={format} className="rounded-md px-2 py-0.5 text-[10px] font-semibold tracking-wide bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                                        {format}
+                                    </span>
+                                ))}
+                                <span className="text-[11px] text-[#0f2436]/50 dark:text-[#f0f6fc]/50">· Maks 50 MB</span>
                             </div>
                         </div>
                     ) : (

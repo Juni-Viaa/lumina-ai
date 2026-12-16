@@ -2,7 +2,9 @@ from django.test import TestCase
 from rest_framework import status
 from rest_framework.test import APIClient
 
-from core.models import User, Document, Chunk
+from uuid import uuid4
+
+from core.models import User, Document, Chunk, IngestLog
 
 
 class DocumentAccessControlTestCase(TestCase):
@@ -120,6 +122,8 @@ class DocumentVisualActionTests(TestCase):
         self.assertEqual(len(data), 1)
         group = data[0]
         self.assertEqual(group["imageRef"], "page-1-image-1")
+        self.assertEqual(group["page"], 1)
+        self.assertEqual(group["imageNumber"], 1)
         self.assertEqual(len(group["ocr"]), 1)
         self.assertEqual(group["ocr"][0]["chunk_text"], "OCR text for image 1")
         self.assertEqual(group["ocr"][0]["metadata"]["ocr_confidence"], 0.95)
@@ -131,6 +135,57 @@ class DocumentVisualActionTests(TestCase):
         response = self.client.get(f"/api/documents/{self.doc.id}/visual/")
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(response.json(), [])
+
+    def test_visual_action_does_not_guess_docx_page_from_saved_breaks(self):
+        from docx import Document as WordDocument
+        from docx.oxml import OxmlElement
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+
+        with TemporaryDirectory() as temp_dir:
+            path = Path(temp_dir) / "manual.docx"
+            word_document = WordDocument()
+            word_document.add_paragraph("Halaman pertama")
+            word_document.add_paragraph().add_run()._r.append(
+                OxmlElement("w:lastRenderedPageBreak")
+            )
+            word_document.add_paragraph("Halaman kedua")
+            word_document.save(path)
+            self.doc.path_file = str(path)
+            self.doc.file_type = "docx"
+            self.doc.save(update_fields=["path_file", "file_type"])
+            Chunk.objects.create(
+                document=self.doc, chunk_text="Teks pada gambar",
+                metadata={"source_type": "ocr", "image_ref": "section-2-image-1", "section": 2},
+            )
+            self.client.force_authenticate(user=self.user)
+            response = self.client.get(f"/api/documents/{self.doc.id}/visual/")
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIsNone(response.json()[0]["page"])
+        self.assertEqual(response.json()[0]["imageNumber"], 1)
+
+    def test_visual_action_shows_skipped_image_without_a_chunk(self):
+        session_id = uuid4()
+        IngestLog.objects.create(
+            document=self.doc, session_id=session_id, step="vision", status="success",
+            message="Gambar dekoratif dilewati",
+            metadata={
+                "image_ref": "page-2-image-1", "vision_status": "skipped",
+                "vision_reason": "Logo dekoratif",
+            },
+        )
+        IngestLog.objects.create(
+            document=self.doc, session_id=session_id, step="complete",
+            status="success", message="All chunks stored",
+        )
+        self.client.force_authenticate(user=self.user)
+
+        response = self.client.get(f"/api/documents/{self.doc.id}/visual/")
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(response.json()[0]["imageRef"], "page-2-image-1")
+        self.assertEqual(response.json()[0]["visionStatus"], "skipped")
+        self.assertEqual(response.json()[0]["visionReason"], "Logo dekoratif")
 
     def test_visual_action_404_for_missing_or_unauthorized_document(self):
         # 404 for non-existent document

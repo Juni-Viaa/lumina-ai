@@ -3,11 +3,15 @@
 import { memo, useState } from "react";
 import Image from "next/image";
 import Markdown from "@/components/Markdown";
+import { api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 export interface Source {
     source: string;
     page: number | null;
+    image_number?: number | null;
+    preview_page?: number | null;
+    document_id?: number;
     score: number | null;
     excerpt: string;
 }
@@ -127,13 +131,16 @@ export const ChatBubble = memo(function ChatBubble({
                                             className="glass-inner rounded-xl p-3 border border-white/30 dark:border-blue-900/40 text-xs"
                                         >
                                             <div className="flex items-center justify-between font-semibold text-[#0f2436] dark:text-[#93c5fd]">
-                                                <span>{s.source}</span>
-                                                {s.page != null && (
-                                                    <span className="text-[10px] font-normal text-slate-500 dark:text-slate-400">
-                                                        Halaman {s.page}
-                                                    </span>
-                                                )}
+                                                <span className="min-w-0 break-words">
+                                                    {s.source}{s.page != null && ` · Halaman ${s.page}`}
+                                                    {s.image_number != null && ` · Gambar ${s.image_number}`}
+                                                </span>
                                             </div>
+                                            {s.document_id != null && s.preview_page != null && (
+                                                <a className="mt-1 inline-block text-blue-700 underline dark:text-blue-300"
+                                                    href={api.getEventSourceUrl(`/documents/${s.document_id}/layout/#page=${s.preview_page}`)}
+                                                    target="_blank" rel="noreferrer">Lihat pratinjau</a>
+                                            )}
                                             {s.excerpt && (
                                                 <p className="mt-1 line-clamp-3 text-slate-600 dark:text-slate-300 leading-normal">
                                                     {s.excerpt}

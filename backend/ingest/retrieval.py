@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import logging
 import time
+from pathlib import Path
 from typing import Any
 
 from django.contrib.postgres.search import SearchQuery, SearchRank
@@ -24,6 +25,7 @@ from langchain_core.output_parsers import StrOutputParser
 
 from core.models import Answer, Chunk, Document as DocumentModel, History, Query
 from . import config
+from .word_pages import word_location
 from .reranker import rerank_chunks
 from .services import get_embeddings
 
@@ -172,22 +174,46 @@ def _expand_visual_pairs(chunks: list[Chunk], user_id: int) -> list[Chunk]:
     return expanded
 
 
+def _source_location(chunk):
+    suffix = Path(chunk.document.path_file).suffix.lower()
+    if suffix == ".docx":
+        metadata = chunk.metadata or {}
+        ref = metadata.get("rendered_image_ref") or metadata.get("image_ref")
+        if not ref and metadata.get("page_basis") == "rendered_pdf" and chunk.page:
+            ref = f"page-{chunk.page}"
+        location = word_location(chunk.document.path_file, ref)
+        import re
+        match = re.fullmatch(r"page-(\d+)(?:-image-\d+)?", ref or "")
+        return {
+            "page": location.get("page"),
+            "image_number": location.get("imageNumber"),
+            "preview_page": int(match.group(1)) if match else None,
+            "document_id": chunk.document_id,
+        }
+    return {"page": chunk.page if suffix == ".pdf" else None}
+
+
+def _citation_page(chunk: Chunk) -> int | None:
+    return _source_location(chunk)["page"]
+
+
 def _format_context(chunks: list[Chunk]) -> str:
     """Format retrieved chunks into the context block for the LLM prompt."""
     parts = []
     for i, chunk in enumerate(chunks, 1):
         source = chunk.document.document_name
-        page = chunk.page
+        location = _source_location(chunk)
+        page = location["page"]
         loc = source + (f", hal. {int(page)}" if page is not None else "")
+        if location.get("image_number"):
+            loc += f", Gambar {location['image_number']}"
         metadata = chunk.metadata or {}
-        if page is None and metadata.get("section") is not None:
-            loc += f", bagian {int(metadata['section']) + 1}"
         origin = {
             "document_text": "teks dokumen",
             "ocr": "OCR",
             "vision": "Gemini Vision",
         }.get(metadata.get("source_type"), "asal belum tercatat")
-        if metadata.get("image_ref"):
+        if metadata.get("image_ref") and "preview_page" not in location:
             origin += f", gambar {metadata['image_ref']}"
         if metadata.get("source_type") == "ocr" and metadata.get("ocr_confidence") is not None:
             origin += f", keyakinan OCR {metadata['ocr_confidence']:.2f}"
@@ -197,7 +223,20 @@ def _format_context(chunks: list[Chunk]) -> str:
 
 
 
-def _build_llm(streaming: bool = False) -> ChatGoogleGenerativeAI:
+def _build_llm(streaming: bool = False) -> Any:
+    if config.LLM_PROVIDER == "paas":
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            model=config.PAAS_AI_MODEL,
+            api_key=config.PAAS_AI_API_KEY,
+            base_url=config.PAAS_AI_BASE_URL,
+            temperature=config.GEMINI_TEMPERATURE,
+            max_tokens=config.GEMINI_MAX_TOKENS,
+            streaming=streaming,
+        )
+    if config.LLM_PROVIDER != "google":
+        raise ValueError(f"LLM provider tidak didukung: {config.LLM_PROVIDER}")
     return ChatGoogleGenerativeAI(
         model=config.GEMINI_MODEL,
         google_api_key=config.GEMINI_API_KEY,
@@ -293,8 +332,8 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     except Query.DoesNotExist:
         raise RagPipelineError("Pertanyaan tidak ditemukan.", http_status=404)
 
-    if not config.GEMINI_API_KEY:
-        logger.error("GEMINI_API_KEY is not set")
+    if not config.llm_api_key():
+        logger.error("LLM key is not set for provider %s", config.LLM_PROVIDER)
         raise RagPipelineError(
             "Server belum dikonfigurasi untuk menghasilkan jawaban "
             "(API key LLM belum tersedia). Hubungi administrator.",
@@ -380,7 +419,7 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
     sources = [
         {
             "source": chunk.document.document_name,
-            "page": chunk.page,
+            **_source_location(chunk),
             "score": round(float(chunk.rerank_score), 6) if hasattr(chunk, "rerank_score") else (
                 round(float(chunk.rrf_score), 6) if hasattr(chunk, "rrf_score") else (
                     round(float(1.0 - chunk.distance), 4) if hasattr(chunk, "distance") else None
@@ -428,8 +467,8 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
         yield {"type": "error", "message": "Pertanyaan tidak ditemukan."}
         return
 
-    if not config.GEMINI_API_KEY:
-        logger.error("GEMINI_API_KEY is not set")
+    if not config.llm_api_key():
+        logger.error("LLM key is not set for provider %s", config.LLM_PROVIDER)
         yield {
             "type": "error",
             "message": "Server belum dikonfigurasi untuk menghasilkan jawaban (API key LLM belum tersedia).",
@@ -528,7 +567,7 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     sources = [
         {
             "source": chunk.document.document_name,
-            "page": chunk.page,
+            **_source_location(chunk),
             "score": round(float(chunk.rerank_score), 6) if hasattr(chunk, "rerank_score") else (
                 round(float(chunk.rrf_score), 6) if hasattr(chunk, "rrf_score") else (
                     round(float(1.0 - chunk.distance), 4) if hasattr(chunk, "distance") else None
