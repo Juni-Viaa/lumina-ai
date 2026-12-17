@@ -32,7 +32,7 @@ class RegisterSerializer(serializers.Serializer):
     password_confirm = serializers.CharField(write_only=True)
 
     def validate_email(self, value: str) -> str:
-        target = User.objects.filter(email__iexact=value).first()
+        target = User.objects.filter(email__iexact=value, deleted_at__isnull=True).first()
         if target:
             if not target.email_verified_at:
                 raise serializers.ValidationError(
@@ -42,7 +42,7 @@ class RegisterSerializer(serializers.Serializer):
         return value
 
     def validate_username(self, value: str) -> str:
-        if User.objects.filter(username__iexact=value).exists():
+        if User.objects.filter(username__iexact=value, deleted_at__isnull=True).exists():
             raise serializers.ValidationError("Username sudah digunakan.")
         return value
 
@@ -92,7 +92,7 @@ class ResendOtpSerializer(serializers.Serializer):
 
     def validate(self, attrs: dict) -> dict:
         email = attrs["email"].strip().lower()
-        user = User.objects.filter(email__iexact=email).first()
+        user = User.objects.filter(email__iexact=email, deleted_at__isnull=True).first()
         attrs["user"] = user
         if user:
             if user.email_verified_at:
@@ -119,7 +119,8 @@ class LoginSerializer(serializers.Serializer):
         password = attrs.get("password") or ""
 
         target_user = User.objects.filter(
-            Q(email__iexact=identifier) | Q(username__iexact=identifier)
+            Q(email__iexact=identifier) | Q(username__iexact=identifier),
+            deleted_at__isnull=True
         ).first()
 
         username_to_auth = target_user.email if target_user else identifier
