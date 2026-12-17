@@ -273,3 +273,105 @@ class QueryLogsStreamView(APIView):
                 time.sleep(1.5)
 
         return sse_streaming_response(event_stream())
+
+
+class RequestLogDeleteView(APIView):
+    """
+    DELETE /api/monitoring/request-logs/{id}/
+    Soft-delete satu request log. Khusus administrator.
+    """
+
+    permission_classes = [IsAdminUserRole]
+
+    def delete(self, request, id):
+        try:
+            log = UserRequestLog.objects.get(id=id, deleted_at__isnull=True)
+            log.deleted_at = timezone.now()
+            log.save()
+            return Response({"detail": "Request log berhasil dihapus."})
+        except UserRequestLog.DoesNotExist:
+            return Response(
+                {"detail": "Request log tidak ditemukan."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+
+class RequestLogBulkDeleteView(APIView):
+    """
+    POST /api/monitoring/request-logs/bulk-delete/
+    Soft-delete multiple request logs berdasarkan kriteria (user, date, status_code).
+    Khusus administrator.
+    """
+
+    permission_classes = [IsAdminUserRole]
+
+    def post(self, request):
+        qs = UserRequestLog.objects.filter(deleted_at__isnull=True)
+
+        user_id = request.data.get("user_id")
+        if user_id:
+            qs = qs.filter(user_id=user_id)
+
+        status_code = request.data.get("status_code")
+        if status_code:
+            qs = qs.filter(status_code=status_code)
+
+        date_str = request.data.get("date")
+        if date_str:
+            try:
+                target_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+                qs = qs.filter(created_at__date=target_date)
+            except ValueError:
+                return Response(
+                    {"detail": "Format date tidak valid (gunakan YYYY-MM-DD)."},
+                    status=status.HTTP_400_BAD_REQUEST,
+                )
+
+        count = qs.count()
+        qs.update(deleted_at=timezone.now())
+        return Response({
+            "detail": f"{count} request log berhasil dihapus.",
+            "deleted_count": count,
+        })
+
+
+class UserTokenUsageResetView(APIView):
+    """
+    POST /api/monitoring/token-usage/{user_id}/reset/
+    Soft-delete token usage record untuk user tertentu (reset kuota).
+    Khusus administrator.
+    """
+
+    permission_classes = [IsAdminUserRole]
+
+    def post(self, request, user_id):
+        date_str = request.data.get("date")
+        if not date_str:
+            date_str = str(timezone.localdate())
+
+        try:
+            target_date = datetime.strptime(date_str, "%Y-%m-%d").date()
+        except ValueError:
+            return Response(
+                {"detail": "Format date tidak valid (gunakan YYYY-MM-DD)."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        try:
+            usage = UserTokenUsage.objects.get(
+                user_id=user_id,
+                date=target_date,
+                deleted_at__isnull=True,
+            )
+            usage.deleted_at = timezone.now()
+            usage.save()
+            return Response({
+                "detail": f"Token usage untuk user {user_id} pada {date_str} berhasil di-reset.",
+                "user_id": user_id,
+                "date": date_str,
+            })
+        except UserTokenUsage.DoesNotExist:
+            return Response(
+                {"detail": f"Token usage tidak ditemukan untuk user {user_id} pada {date_str}."},
+                status=status.HTTP_404_NOT_FOUND,
+            )

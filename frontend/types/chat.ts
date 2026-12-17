@@ -1,5 +1,5 @@
 /**
- * Shared TypeScript interfaces for chat functionality.
+ * Type definitions untuk chat-related data structures.
  * Used across components, hooks, and API layers.
  */
 

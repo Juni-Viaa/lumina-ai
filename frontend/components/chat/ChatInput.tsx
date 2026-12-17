@@ -1,3 +1,6 @@
+/**
+ * Input form untuk mengirim pertanyaan ke RAG pipeline.
+ */
 "use client";
 
 import { useRef } from "react";

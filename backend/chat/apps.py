@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk chat."""
+
 from django.apps import AppConfig
 
 

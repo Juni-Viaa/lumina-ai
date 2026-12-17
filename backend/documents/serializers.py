@@ -1,3 +1,5 @@
+"""Serializers untuk endpoint dokumen."""
+
 from rest_framework import serializers, pagination
 
 from core.models import Document, Chunk, IngestLog

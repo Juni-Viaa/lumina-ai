@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk documents."""
+
 from django.apps import AppConfig
 
 

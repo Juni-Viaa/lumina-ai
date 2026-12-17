@@ -1,3 +1,6 @@
+"""
+Views API CRUD dokumen dengan SSE streaming untuk status ingest.
+"""
 import json
 import time
 

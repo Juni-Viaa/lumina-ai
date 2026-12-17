@@ -1,4 +1,4 @@
-"""Optional Gemini Vision enrichment for document images."""
+"""Gemini Vision integration untuk memproses gambar/diagram dalam dokumen."""
 
 from __future__ import annotations
 

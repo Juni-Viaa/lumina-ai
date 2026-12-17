@@ -108,9 +108,7 @@ export default function LoginPage() {
 
     return (
         <div className="flex h-screen h-[100dvh] max-h-screen w-full flex-col lg:flex-row bg-[#ebf4fa] text-[#1a3a52] overflow-hidden">
-            {/* ── Left Panel (50% Desktop, Hidden on Mobile) ──────────────────── */}
             <div className="relative hidden w-full h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0d346c] via-[#1a5db4] to-[#2b7de9] p-6 lg:flex lg:w-1/2 xl:p-10 text-white">
-                {/* Decorative Glowing Orbs */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl"
@@ -124,7 +122,6 @@ export default function LoginPage() {
                     className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl"
                 />
 
-                {/* Ambient Grid overlay */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -135,7 +132,6 @@ export default function LoginPage() {
                     }}
                 />
 
-                {/* Top Header: Brand Logo & Badge */}
                 <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 p-2 backdrop-blur-md border border-white/30 shadow-inner">
@@ -158,9 +154,7 @@ export default function LoginPage() {
                     </div>
                 </div>
 
-                {/* Center Content: SVG Illustration & Tagline */}
                 <div className="relative z-10 my-auto flex flex-col items-center py-2 text-center">
-                    {/* SVG Illustration: Document + AI Robot + Knowledge Nodes */}
                     <div className="relative mb-4 w-full max-w-[240px] xl:mb-6 xl:max-w-[300px]">
                         <svg
                             aria-hidden="true"
@@ -192,7 +186,6 @@ export default function LoginPage() {
                                 </filter>
                             </defs>
 
-                            {/* Background Tech Rings & Connectors */}
                             <ellipse cx="200" cy="270" rx="140" ry="24" fill="url(#glowRing)" />
                             <circle
                                 cx="200"
@@ -210,7 +203,6 @@ export default function LoginPage() {
                                 strokeWidth="1.5"
                             />
 
-                            {/* Neural Beam connecting Doc and Robot */}
                             <path
                                 d="M125 155 Q 160 110 195 155 T 265 145"
                                 stroke="url(#accentBlue)"
@@ -220,7 +212,6 @@ export default function LoginPage() {
                                 className="animate-pulse"
                             />
 
-                            {/* Left Document Card (Knowledge Source) */}
                             <g transform="translate(60, 80) rotate(-6)">
                                 <rect
                                     width="100"
@@ -255,7 +246,6 @@ export default function LoginPage() {
                                 />
                             </g>
 
-                            {/* Right Robot / AI Assistant */}
                             <g transform="translate(230, 85)">
                                 <ellipse cx="50" cy="145" rx="35" ry="8" fill="rgba(0,0,0,0.2)" />
                                 <line
@@ -304,7 +294,6 @@ export default function LoginPage() {
                                 <rect x="82" y="88" width="10" height="30" rx="5" fill="#bfdbfe" />
                             </g>
 
-                            {/* Floating Sparkles & Badges */}
                             <g transform="translate(180, 50)">
                                 <circle cx="12" cy="12" r="14" fill="rgba(255,255,255,0.2)" />
                                 <path
@@ -331,7 +320,6 @@ export default function LoginPage() {
                     </p>
                 </div>
 
-                {/* Bottom Chips / Trust Badges */}
                 <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-2">
                     <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md xl:text-xs">
                         Dense + Sparse RRF
@@ -345,19 +333,15 @@ export default function LoginPage() {
                 </div>
             </div>
 
-            {/* ── Right Panel (50% Desktop, Full Width Mobile) ────────────────── */}
             <div
                 className="relative flex h-full w-full items-center justify-center p-4 sm:p-6 lg:w-1/2 lg:p-8 overflow-hidden bg-cover bg-center"
                 style={{ backgroundImage: "var(--bg-overlay), url('/images/Background.png')" }}
             >
-                {/* Glass Card Form */}
                 <GlassCard
                     variant="interactive"
                     className="relative my-auto w-full max-w-md overflow-hidden rounded-[24px] p-6 backdrop-blur-[20px] sm:p-8"
                 >
-                    {/* Header inside Card */}
                     <div className="mb-5 text-center sm:mb-6">
-                        {/* Mobile Brand Header */}
                         <div className="mb-3 flex flex-col items-center lg:hidden">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/10 dark:bg-blue-600/20 p-2 border border-blue-600/20 shadow-sm">
                                 <Image
@@ -384,7 +368,6 @@ export default function LoginPage() {
                         </p>
                     </div>
 
-                    {/* Error Summary: focusable + linked to invalid fields */}
                     {summaryMessage && (
                         <div
                             ref={errorSummaryRef}
@@ -445,9 +428,7 @@ export default function LoginPage() {
                         </div>
                     )}
 
-                    {/* Form Fields */}
                     <form onSubmit={handleSubmit} className="space-y-3.5 sm:space-y-4" noValidate>
-                        {/* Email Field */}
                         <div>
                             <label
                                 htmlFor="login-email"
@@ -495,7 +476,6 @@ export default function LoginPage() {
                             )}
                         </div>
 
-                        {/* Password Field with "Tampilkan Sandi" Toggle */}
                         <div>
                             <label
                                 htmlFor="login-password"
@@ -593,7 +573,6 @@ export default function LoginPage() {
                             )}
                         </div>
 
-                        {/* "Ingat Saya" Checkbox & "Lupa kata sandi?" Link */}
                         <div className="flex items-center justify-between pt-0.5">
                             <label
                                 htmlFor="login-remember"
@@ -617,7 +596,6 @@ export default function LoginPage() {
                             </Link>
                         </div>
 
-                        {/* Button "Masuk" */}
                         <div className="pt-1.5">
                             <GlassButton
                                 type="submit"
@@ -657,7 +635,6 @@ export default function LoginPage() {
                             </GlassButton>
                         </div>
 
-                        {/* Link "Daftar di sini" ke halaman register */}
                         <div className="pt-2 text-center text-xs text-[#52748d] dark:text-[#94a3b8]">
                             <span>Belum punya akun? </span>
                             <Link

@@ -1,5 +1,5 @@
 /**
- * TypeScript interfaces untuk fitur Monitoring Token dan Query Logs.
+ * Type definitions untuk monitoring & token usage.
  */
 
 export interface MonitoringLimits {

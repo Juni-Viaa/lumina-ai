@@ -1,3 +1,6 @@
+/**
+ * Sidebar utama: daftar conversation, navigasi, theme toggle.
+ */
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";

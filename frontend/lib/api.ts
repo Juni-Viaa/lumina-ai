@@ -310,6 +310,11 @@ export const monitoringApi = {
         return api.get<PaginatedQueryLogs>(`/monitoring/query-logs/${qs ? `?${qs}` : ""}`);
     },
     getQueryLogsStreamUrl: () => api.getEventSourceUrl("/monitoring/query-logs/stream/"),
+    deleteRequestLog: (id: number) => api.delete<{ detail: string }>(`/monitoring/request-logs/${id}/`),
+    bulkDeleteRequestLogs: (params: { user_id?: number; status_code?: number; date?: string }) =>
+        api.post<{ detail: string; deleted_count: number }>("/monitoring/request-logs/bulk-delete/", params),
+    resetUserTokenUsage: (userId: number, date?: string) =>
+        api.post<{ detail: string; user_id: number; date: string }>(`/monitoring/token-usage/${userId}/reset/`, date ? { date } : {}),
 };
 
 export type { RequestOptions };

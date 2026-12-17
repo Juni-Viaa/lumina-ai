@@ -1,3 +1,6 @@
+"""
+Views API chat & Q&A (streaming SSE, conversation management).
+"""
 import json
 import logging
 

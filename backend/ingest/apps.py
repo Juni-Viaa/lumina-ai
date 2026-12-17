@@ -1,6 +1,4 @@
-"""
-apps.py — Django app config for the ingest app.
-"""
+"""Konfigurasi Django app untuk ingest pipeline."""
 
 from django.apps import AppConfig
 

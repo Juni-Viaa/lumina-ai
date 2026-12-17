@@ -1,3 +1,6 @@
+/**
+ * Hook wrapper untuk EventSource dengan reconnection logic.
+ */
 "use client";
 
 import { useEffect, useRef } from "react";

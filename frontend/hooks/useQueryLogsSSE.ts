@@ -1,3 +1,6 @@
+/**
+ * Hook untuk streaming query logs via SSE.
+ */
 "use client";
 
 import { useCallback } from "react";

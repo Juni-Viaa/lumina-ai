@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk core models."""
+
 from django.apps import AppConfig
 
 

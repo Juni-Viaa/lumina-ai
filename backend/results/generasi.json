@@ -1,0 +1,217 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-08T07:25:46+00:00",
+    "query": "Apa saja berkas final Tugas Akhir yang harus dikumpulkan setelah mahasiswa dinyatakan lulus Sidang Hasil?",
+    "user_id": 4,
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.2,
+    "max_tokens": 1024,
+    "dense_top_k": 20,
+    "sparse_top_k": 20,
+    "rrf_k": 60,
+    "reranker_input_k": 10,
+    "top_k": 7
+  },
+  "retrieval_summary": {
+    "dense": 20,
+    "sparse": 20,
+    "rrf": 10,
+    "reranked": 7,
+    "rerank_ms": 59945.23,
+    "rerank_fallback_used": false
+  },
+  "context_construction": {
+    "excerpt_count": 7,
+    "visual_pairs_added": 0,
+    "excerpts": [
+      {
+        "index": 1,
+        "chunk_id": 3444,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 31,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.032522,
+        "rerank_score": 0.998182,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n22 \n• Tugas tambahan dari tim penguji sejalan dengan topik \nTA, \n• Syarat-syarat lain dari tim penguji. \nc. Keputusan Sidang Ulang \nKeputusan Sidang Hasil TA dinyatakan sidang ulang apabila \nsyarat-syarat dalam keputusan lulus tidak terpenuhi, namun \nmasih bisa diperbaiki dan tidak perlu mengganti judul. \n \nd. Keputusan Tidak Lulus \nKeputusan sidang Hasil TA dinyatakan tidak lulus apabila \nsyarat-syarat dalam keputusan lulus tidak terpenuhi. Jika \nmahasiswa dinyatakan tidak lulus, maka mahasiswa harus \nmengganti judul/topik TA dan memulai kembali seluruh alur \npelaksanaan TA. \n4. Pengumpulan berkas final TA \nJika mahasiswa dinyatakan lulus, maka selanjutnya mahasiswa \nharus mengumpulan berkas final TA. Kelengkapan yang \nberhubungan dengan TA harus dikumpulkan setelah pelaksanaan \nSidang Hasil berupa: \na. Halaman judul \nb. Halaman pengesahan \nc. Bukti cek plagiarisme menggunakan iThenticate \nd. Poster ilmiah \ne. Laporan yang telah direvisi sesuai dengan catatan perbaikan \nSidang Hasil dan revisinya telah disetujui oleh penguji. \nf. Produk berupa link"
+      },
+      {
+        "index": 2,
+        "chunk_id": 3443,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 30,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.032002,
+        "rerank_score": 0.991616,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n21 \nJika ditentukan oleh Jurusan atau Program Studi, maka mahasiswa \ndapat dinyatakan tidak perlu mengikuti Sidang Proposal. \n3. Pelaksanaan Sidang Hasil \nSetelah mahasiswa menyelesaikan topiknya, maka mahasiswa harus \nmelakukan Sidang Hasil. \nSyarat pengajuan Sidang Hasil adalah: \na. Telah melaksanakan pra-sidang dengan dosen \npembimbing. Pra-sidang ini dimaksudkan bagi dosen \npembimbing untuk pemeriksaan terakhir penyelesaian TA \ndan kesiapan mahasiswa maju ke Sidang Hasil. \nb. Telah disetujui oleh dosen pembimbing untuk mengikuti \nSidang Hasil. \nc. Dokumen yang harus dipersiapkan untuk Sidang Hasil \nyaitu (1) laporan akhir TA yang telah disetujui oleh \npembimbing, (2) hasil Pra-Sidang, (3) lampiran lain yang \nditentukan oleh Koordinator TA atau dosen pembimbing. \nd. Semua berkas dikumpulkan sesuai jadwal yang ditentukan. \nHasil keputusan Sidang Hasil berupa keputusan lulus tanpa syarat, lulus \nbersyarat, sidang ulang, dan tidak lulus, yang dapat dijabarkan sebagai \nberikut: \na. Keputusan Lulus Tanpa Syarat \nKeputusan Sidang Hasil TA dinyatakan lulus tanpa syarat \napabila hasil keputusan menyatakan lulus, tanpa syarat-syarat \nyang harus dipenuhi kembali. \nb. Keputusan Lulus Bersyarat \nKeputusan Sidang Hasil TA dinyatakan lulus bersyarat apabila \nhasil keputusan menyatakan lulus tapi masih terdapat hal-hal \nyang harus diselesaikan antara lain: \n• Perbaikan yang diperlukan pada setiap tahapan TA,"
+      },
+      {
+        "index": 3,
+        "chunk_id": 3493,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 84,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.031498,
+        "rerank_score": 0.979928,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n75 \nd. Pilih menu Approval Berkas Final TA, maka tampil daftar \nmahasiswa bimbingan yang telah lulus Sidang Hasil/TA 2 dan \nmengajukan berkas final. \n \nJika berkas belum lengkap, maka status verifikasi berisi Belum \nLengkap dan dosen pembimbing belum perlu memeriksa. \nJika berkas sudah dilengkapi oleh mahasiswa dan diajukan untuk \npersetujuan, maka status verifikasinya menjadi Diajukan ke \nPembimbing. \n \ne. Jika tombol Lihat Berkas di-klik, maka akan muncul daftar berkas \nyang harus dikumpulkan oleh mahasiswa. \n \nIsi setiap berkas dapat dilihat dengan menekan tombol View. \nf. Untuk melakukan verifikasi, dilakukan pada form Verifikasi Berkas \nFinal di bagian bawah daftar tersebut."
+      },
+      {
+        "index": 4,
+        "chunk_id": 3474,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 65,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.031545,
+        "rerank_score": 0.938671,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n56 \n \nd. Pilih menu Berkas Final, maka tampil daftar berkas yang harus \ndilengkapi oleh mahasiswa. \n \nJika mahasiswa belum mengikuti Sidang Hasil, atau perbaikan \nSidang Hasil belum diselesaikan, atau identitas TA judul dalam \nBahasa Inggris belum dilengkapi, maka mahasiswa tidak bisa \nmelengkapi berkas final dan muncul notifikasi seperti berikut. \n \ne. Setelah melengkapi semua berkas, maka harus diajukan ke dosen \npembimbing. Pilih status Diajukan ke dosen pembimbing kemudian \nklik tombol Simpan. \n \n \nf. Selesai."
+      },
+      {
+        "index": 5,
+        "chunk_id": 3448,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 36,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.029877,
+        "rerank_score": 0.915429,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n27 \nasesmen mandiri disertai bukti pendukung diserahkan ke Tata \nUsaha Jurusan untuk direviu. \n2. Reviu, dilakukan untuk melakukan validasi terhadap asesmen \nmandiri. Reviu dilakukan dalam sebuah rapat dan berdasarkan hasil \nasesmen mandiri beserta bukti pendukung yang memadai, valid, \ndan dapat dibuktikan keasliannya. Reviu tersebut dilakukan oleh \nKetua Jurusan, Sekretaris Jurusan, Ketua Program Studi, dan \nKoordinator TA dengan melibatkan wali akademik/dosen lainnya \nyang relevan. Selanjutnya hasil reviu disampaikan kepada Direktur \nuntuk ditetapkan. \n3. Penetapan dilakukan oleh Direktur dalam sebuah Surat Keputusan \nDirektur. \nDokumen Tugas Akhir \nBagi mahasiswa yang mendapatkan pengakuan TA, mahasiswa tersebut \ntetap harus mengumpulkan berkas final TA sesuai dengan ketentuan dalam \npelaksanaan Tugas Akhir. Seluruh isi dari dokumen TA harus berdasarkan \nkarya atau prestasi yang diajukan dalam pengajuan pengakuan karya dan \nprestasi."
+      },
+      {
+        "index": 6,
+        "chunk_id": 3442,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 29,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.028898,
+        "rerank_score": 0.888211,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n20 \n \nB A B E M P A T \nKegiatan Pelaksanaan Tugas Akhir \nelaksanaan TA terbagi atas beberapa tahapan kegiatan sebagai berikut: \n1. Penentuan topik/judul \nBerdasarkan kesepakatan antara mahasiswa dengan dosen \npembimbing, mahasiswa menentukan topik TA dan menuangkan \nide/gagasannya dalam bentuk proposal. Selanjutnya proposal \ntersebut dikumpulkan sesuai dengan waktu yang telah ditentukan. \n2. Pelaksanaan Sidang Proposal \nProposal yang telah terkumpul kemudian akan dilakukan \npengujian dalam Sidang Proposal. \nSyarat pengajuan Sidang Proposal: \na. Telah disetujui oleh dosen pembimbing untuk mengikuti \nSidang Proposal. \nb. Dokumen yang harus dipersiapkan untuk Sidang Proposal \nyaitu proposal yang telah disetujui oleh pembimbing dan \nlampiran lain yang ditentukan oleh Koordinator TA atau \ndosen pembimbing. \nc. Semua berkas dikumpulkan sesuai jadwal yang ditentukan. \nJika proposal ditolak, maka mahasiswa kembali membuat atau \nmemperbaiki proposal. \nJika proposal diterima, maka mahasiswa dapat melanjutkan TA \ndengan melakukan bimbingan dengan dosen pembimbing. \nDokumen hasil Sidang Proposal adalah Berita Acara Sidang \nProposal, termasuk catatan perbaikan dari dosen penguji. \nP"
+      },
+      {
+        "index": 7,
+        "chunk_id": 3479,
+        "document": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+        "page": 70,
+        "section": null,
+        "source_type": "document_text",
+        "image_ref": null,
+        "ocr_confidence": null,
+        "cosine_similarity": "",
+        "rrf_score": 0.028992,
+        "rerank_score": 0.529336,
+        "text": "PANDUAN TUGAS AKHIR \n \n \n61 \nh. Jika tombol tersebut di-klik, maka muncul form penilaian untuk \nmahasiswa yang lulus Sidang TA 1. \n \nUntuk menyimpan nilai, klik tombol Submit. \n \nJika mahasiswa lulus Sidang TA 2 atau Sidang Hasil, maka pada \nkolom Sidang TA 2 akan muncul tulisan dan tombol Beri \nNilai TA2 berwarna hijau. \nJika tombol tersebut di-klik, maka muncul form penilaian untuk \nmahasiswa yang lulus Sidang TA 2."
+      }
+    ],
+    "context_text": "[Excerpt 1 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 31; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n22 \n• Tugas tambahan dari tim penguji sejalan dengan topik \nTA, \n• Syarat-syarat lain dari tim penguji. \nc. Keputusan Sidang Ulang \nKeputusan Sidang Hasil TA dinyatakan sidang ulang apabila \nsyarat-syarat dalam keputusan lulus tidak terpenuhi, namun \nmasih bisa diperbaiki dan tidak perlu mengganti judul. \n \nd. Keputusan Tidak Lulus \nKeputusan sidang Hasil TA dinyatakan tidak lulus apabila \nsyarat-syarat dalam keputusan lulus tidak terpenuhi. Jika \nmahasiswa dinyatakan tidak lulus, maka mahasiswa harus \nmengganti judul/topik TA dan memulai kembali seluruh alur \npelaksanaan TA. \n4. Pengumpulan berkas final TA \nJika mahasiswa dinyatakan lulus, maka selanjutnya mahasiswa \nharus mengumpulan berkas final TA. Kelengkapan yang \nberhubungan dengan TA harus dikumpulkan setelah pelaksanaan \nSidang Hasil berupa: \na. Halaman judul \nb. Halaman pengesahan \nc. Bukti cek plagiarisme menggunakan iThenticate \nd. Poster ilmiah \ne. Laporan yang telah direvisi sesuai dengan catatan perbaikan \nSidang Hasil dan revisinya telah disetujui oleh penguji. \nf. Produk berupa link\n\n---\n\n[Excerpt 2 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 30; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n21 \nJika ditentukan oleh Jurusan atau Program Studi, maka mahasiswa \ndapat dinyatakan tidak perlu mengikuti Sidang Proposal. \n3. Pelaksanaan Sidang Hasil \nSetelah mahasiswa menyelesaikan topiknya, maka mahasiswa harus \nmelakukan Sidang Hasil. \nSyarat pengajuan Sidang Hasil adalah: \na. Telah melaksanakan pra-sidang dengan dosen \npembimbing. Pra-sidang ini dimaksudkan bagi dosen \npembimbing untuk pemeriksaan terakhir penyelesaian TA \ndan kesiapan mahasiswa maju ke Sidang Hasil. \nb. Telah disetujui oleh dosen pembimbing untuk mengikuti \nSidang Hasil. \nc. Dokumen yang harus dipersiapkan untuk Sidang Hasil \nyaitu (1) laporan akhir TA yang telah disetujui oleh \npembimbing, (2) hasil Pra-Sidang, (3) lampiran lain yang \nditentukan oleh Koordinator TA atau dosen pembimbing. \nd. Semua berkas dikumpulkan sesuai jadwal yang ditentukan. \nHasil keputusan Sidang Hasil berupa keputusan lulus tanpa syarat, lulus \nbersyarat, sidang ulang, dan tidak lulus, yang dapat dijabarkan sebagai \nberikut: \na. Keputusan Lulus Tanpa Syarat \nKeputusan Sidang Hasil TA dinyatakan lulus tanpa syarat \napabila hasil keputusan menyatakan lulus, tanpa syarat-syarat \nyang harus dipenuhi kembali. \nb. Keputusan Lulus Bersyarat \nKeputusan Sidang Hasil TA dinyatakan lulus bersyarat apabila \nhasil keputusan menyatakan lulus tapi masih terdapat hal-hal \nyang harus diselesaikan antara lain: \n• Perbaikan yang diperlukan pada setiap tahapan TA,\n\n---\n\n[Excerpt 3 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 84; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n75 \nd. Pilih menu Approval Berkas Final TA, maka tampil daftar \nmahasiswa bimbingan yang telah lulus Sidang Hasil/TA 2 dan \nmengajukan berkas final. \n \nJika berkas belum lengkap, maka status verifikasi berisi Belum \nLengkap dan dosen pembimbing belum perlu memeriksa. \nJika berkas sudah dilengkapi oleh mahasiswa dan diajukan untuk \npersetujuan, maka status verifikasinya menjadi Diajukan ke \nPembimbing. \n \ne. Jika tombol Lihat Berkas di-klik, maka akan muncul daftar berkas \nyang harus dikumpulkan oleh mahasiswa. \n \nIsi setiap berkas dapat dilihat dengan menekan tombol View. \nf. Untuk melakukan verifikasi, dilakukan pada form Verifikasi Berkas \nFinal di bagian bawah daftar tersebut.\n\n---\n\n[Excerpt 4 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 65; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n56 \n \nd. Pilih menu Berkas Final, maka tampil daftar berkas yang harus \ndilengkapi oleh mahasiswa. \n \nJika mahasiswa belum mengikuti Sidang Hasil, atau perbaikan \nSidang Hasil belum diselesaikan, atau identitas TA judul dalam \nBahasa Inggris belum dilengkapi, maka mahasiswa tidak bisa \nmelengkapi berkas final dan muncul notifikasi seperti berikut. \n \ne. Setelah melengkapi semua berkas, maka harus diajukan ke dosen \npembimbing. Pilih status Diajukan ke dosen pembimbing kemudian \nklik tombol Simpan. \n \n \nf. Selesai.\n\n---\n\n[Excerpt 5 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 36; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n27 \nasesmen mandiri disertai bukti pendukung diserahkan ke Tata \nUsaha Jurusan untuk direviu. \n2. Reviu, dilakukan untuk melakukan validasi terhadap asesmen \nmandiri. Reviu dilakukan dalam sebuah rapat dan berdasarkan hasil \nasesmen mandiri beserta bukti pendukung yang memadai, valid, \ndan dapat dibuktikan keasliannya. Reviu tersebut dilakukan oleh \nKetua Jurusan, Sekretaris Jurusan, Ketua Program Studi, dan \nKoordinator TA dengan melibatkan wali akademik/dosen lainnya \nyang relevan. Selanjutnya hasil reviu disampaikan kepada Direktur \nuntuk ditetapkan. \n3. Penetapan dilakukan oleh Direktur dalam sebuah Surat Keputusan \nDirektur. \nDokumen Tugas Akhir \nBagi mahasiswa yang mendapatkan pengakuan TA, mahasiswa tersebut \ntetap harus mengumpulkan berkas final TA sesuai dengan ketentuan dalam \npelaksanaan Tugas Akhir. Seluruh isi dari dokumen TA harus berdasarkan \nkarya atau prestasi yang diajukan dalam pengajuan pengakuan karya dan \nprestasi.\n\n---\n\n[Excerpt 6 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 29; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n20 \n \nB A B E M P A T \nKegiatan Pelaksanaan Tugas Akhir \nelaksanaan TA terbagi atas beberapa tahapan kegiatan sebagai berikut: \n1. Penentuan topik/judul \nBerdasarkan kesepakatan antara mahasiswa dengan dosen \npembimbing, mahasiswa menentukan topik TA dan menuangkan \nide/gagasannya dalam bentuk proposal. Selanjutnya proposal \ntersebut dikumpulkan sesuai dengan waktu yang telah ditentukan. \n2. Pelaksanaan Sidang Proposal \nProposal yang telah terkumpul kemudian akan dilakukan \npengujian dalam Sidang Proposal. \nSyarat pengajuan Sidang Proposal: \na. Telah disetujui oleh dosen pembimbing untuk mengikuti \nSidang Proposal. \nb. Dokumen yang harus dipersiapkan untuk Sidang Proposal \nyaitu proposal yang telah disetujui oleh pembimbing dan \nlampiran lain yang ditentukan oleh Koordinator TA atau \ndosen pembimbing. \nc. Semua berkas dikumpulkan sesuai jadwal yang ditentukan. \nJika proposal ditolak, maka mahasiswa kembali membuat atau \nmemperbaiki proposal. \nJika proposal diterima, maka mahasiswa dapat melanjutkan TA \ndengan melakukan bimbingan dengan dosen pembimbing. \nDokumen hasil Sidang Proposal adalah Berita Acara Sidang \nProposal, termasuk catatan perbaikan dari dosen penguji. \nP\n\n---\n\n[Excerpt 7 — Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 70; asal: teks dokumen]\nPANDUAN TUGAS AKHIR \n \n \n61 \nh. Jika tombol tersebut di-klik, maka muncul form penilaian untuk \nmahasiswa yang lulus Sidang TA 1. \n \nUntuk menyimpan nilai, klik tombol Submit. \n \nJika mahasiswa lulus Sidang TA 2 atau Sidang Hasil, maka pada \nkolom Sidang TA 2 akan muncul tulisan dan tombol Beri \nNilai TA2 berwarna hijau. \nJika tombol tersebut di-klik, maka muncul form penilaian untuk \nmahasiswa yang lulus Sidang TA 2.",
+    "estimated_context_tokens": 2022
+  },
+  "generation": {
+    "answer": "Setelah mahasiswa dinyatakan lulus Sidang Hasil, terdapat beberapa berkas final Tugas Akhir yang harus dikumpulkan, yaitu:\n\n1. **Halaman judul**\n2. **Halaman pengesahan**\n3. **Bukti cek plagiarisme** menggunakan iThenticate\n4. **Poster ilmiah**\n5. **Laporan** yang telah direvisi sesuai dengan catatan perbaikan Sidang Hasil dan telah disetujui oleh penguji\n6. **Produk** berupa link\n\n**(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 31)**",
+    "token_usage": {
+      "input": 3629,
+      "output": 130,
+      "total": 3759,
+      "source": "llm"
+    },
+    "latency_ms": 2024,
+    "error": null
+  },
+  "groundedness": {
+    "enabled": true,
+    "verdict": "YES",
+    "token_usage": {
+      "input": 2281,
+      "output": 1,
+      "total": 2282,
+      "source": "llm"
+    },
+    "latency_ms": 4165,
+    "note": "Verdict NO juga dapat menandakan kegagalan invokasi checker; periksa log backend."
+  },
+  "sources": [
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 31,
+      "score": 0.998182,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n22 \n• Tugas tambahan dari tim penguji sejalan dengan topik \nTA, \n• Syarat-syarat lain dari tim penguji. \nc. Keputusan Sidang Ulang \nKeputusan Sidang Hasil TA dinyatakan sidang",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 30,
+      "score": 0.991616,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n21 \nJika ditentukan oleh Jurusan atau Program Studi, maka mahasiswa \ndapat dinyatakan tidak perlu mengikuti Sidang Proposal. \n3. Pelaksanaan Sidang Hasil \nSetelah mahasiswa me",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 84,
+      "score": 0.979928,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n75 \nd. Pilih menu Approval Berkas Final TA, maka tampil daftar \nmahasiswa bimbingan yang telah lulus Sidang Hasil/TA 2 dan \nmengajukan berkas final. \n \nJika berkas belum lengk",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 65,
+      "score": 0.938671,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n56 \n \nd. Pilih menu Berkas Final, maka tampil daftar berkas yang harus \ndilengkapi oleh mahasiswa. \n \nJika mahasiswa belum mengikuti Sidang Hasil, atau perbaikan \nSidang Hasil",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 36,
+      "score": 0.915429,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n27 \nasesmen mandiri disertai bukti pendukung diserahkan ke Tata \nUsaha Jurusan untuk direviu. \n2. Reviu, dilakukan untuk melakukan validasi terhadap asesmen \nmandiri. Reviu di",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 29,
+      "score": 0.888211,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n20 \n \nB A B E M P A T \nKegiatan Pelaksanaan Tugas Akhir \nelaksanaan TA terbagi atas beberapa tahapan kegiatan sebagai berikut: \n1. Penentuan topik/judul \nBerdasarkan kesepakat",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    },
+    {
+      "source": "Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf",
+      "page": 70,
+      "score": 0.529336,
+      "excerpt": "PANDUAN TUGAS AKHIR \n \n \n61 \nh. Jika tombol tersebut di-klik, maka muncul form penilaian untuk \nmahasiswa yang lulus Sidang TA 1. \n \nUntuk menyimpan nilai, klik tombol Submit. \n \nJika mahasiswa lulus ",
+      "source_type": "document_text",
+      "image_ref": null,
+      "ocr_confidence": null
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+/**
+ * Provider untuk dark/light mode dengan localStorage persistence.
+ */
 "use client";
 
 import {

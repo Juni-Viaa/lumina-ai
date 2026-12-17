@@ -1,3 +1,6 @@
+/**
+ * Hook untuk mengelola state pesan chat (load, append, reset).
+ */
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";

@@ -1,3 +1,6 @@
+"""
+Model data inti Lumina: User, Document, Chunk, Query, Answer, History, Conversation.
+"""
 from django.contrib.auth.models import AbstractBaseUser, PermissionsMixin, BaseUserManager
 from django.contrib.postgres.indexes import GinIndex
 from django.contrib.postgres.search import SearchVectorField

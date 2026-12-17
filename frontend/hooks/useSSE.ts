@@ -1,3 +1,6 @@
+/**
+ * Hook untuk Server-Sent Events connection real-time.
+ */
 "use client";
 
 import { useCallback } from "react";

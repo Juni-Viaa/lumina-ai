@@ -180,9 +180,7 @@ function VerifyOtpContent() {
 
     return (
         <div className="flex h-screen h-[100dvh] max-h-screen w-full flex-col lg:flex-row bg-[#ebf4fa] text-[#1a3a52] overflow-hidden">
-            {/* ── Left Panel (50% Desktop, Hidden on Mobile) ──────────────────── */}
             <div className="relative hidden w-full h-full flex-col justify-between overflow-hidden bg-gradient-to-br from-[#0d346c] via-[#1a5db4] to-[#2b7de9] p-6 lg:flex lg:w-1/2 xl:p-10 text-white">
-                {/* Decorative Glowing Orbs */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute -left-20 -top-20 h-80 w-80 rounded-full bg-cyan-400/25 blur-3xl"
@@ -196,7 +194,6 @@ function VerifyOtpContent() {
                     className="pointer-events-none absolute -bottom-24 left-1/4 h-80 w-80 rounded-full bg-indigo-500/30 blur-3xl"
                 />
 
-                {/* Ambient Grid overlay */}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute inset-0 opacity-[0.06]"
@@ -207,7 +204,6 @@ function VerifyOtpContent() {
                     }}
                 />
 
-                {/* Top Header: Brand Logo & Badge */}
                 <div className="relative z-10 flex items-center justify-between">
                     <div className="flex items-center gap-3">
                         <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-white/15 p-2 backdrop-blur-md border border-white/30 shadow-inner">
@@ -230,7 +226,6 @@ function VerifyOtpContent() {
                     </div>
                 </div>
 
-                {/* Center Content: SVG Illustration & Tagline */}
                 <div className="relative z-10 my-auto flex flex-col items-center py-2 text-center">
                     <div className="relative mb-4 w-full max-w-[200px] xl:mb-6 xl:max-w-[240px]">
                         <svg
@@ -242,13 +237,11 @@ function VerifyOtpContent() {
                         >
                             <circle cx="100" cy="100" r="80" fill="rgba(255,255,255,0.1)" stroke="rgba(255,255,255,0.3)" strokeWidth="2" strokeDasharray="6 6" />
                             <circle cx="100" cy="100" r="58" fill="rgba(255,255,255,0.15)" />
-                            {/* Shield Icon */}
                             <path
                                 d="M100 48 L140 64 V108 C140 132 122 152 100 158 C78 152 60 132 60 108 V64 Z"
                                 fill="#ffffff"
                                 opacity="0.95"
                             />
-                            {/* Checkmark inside Shield */}
                             <path
                                 d="M85 104 L95 114 L118 90"
                                 stroke="#2563eb"
@@ -267,7 +260,6 @@ function VerifyOtpContent() {
                     </p>
                 </div>
 
-                {/* Bottom Trust Badges */}
                 <div className="relative z-10 flex flex-wrap items-center justify-center gap-2 pt-2">
                     <div className="rounded-xl border border-white/20 bg-white/10 px-3 py-1 text-[11px] font-medium text-white/90 backdrop-blur-md xl:text-xs">
                         Kode 6 Digit
@@ -281,7 +273,6 @@ function VerifyOtpContent() {
                 </div>
             </div>
 
-            {/* ── Right Panel (50% Desktop, Full Width Mobile) ────────────────── */}
             <div
                 className="relative flex h-full w-full items-center justify-center overflow-y-auto p-4 sm:p-6 lg:w-1/2 lg:p-8 bg-cover bg-center"
                 style={{ backgroundImage: "var(--bg-overlay), url('/images/Background.png')" }}
@@ -290,9 +281,7 @@ function VerifyOtpContent() {
                     variant="interactive"
                     className="relative my-auto w-full max-w-md overflow-hidden rounded-[24px] p-6 backdrop-blur-[20px] sm:p-8"
                 >
-                    {/* Header inside Card */}
                     <div className="mb-5 text-center sm:mb-6">
-                        {/* Mobile Brand Header */}
                         <div className="mb-3 flex flex-col items-center lg:hidden">
                             <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600/10 dark:bg-blue-600/20 p-2 border border-blue-600/20 shadow-sm">
                                 <Image
@@ -344,7 +333,6 @@ function VerifyOtpContent() {
                         </div>
                     </div>
 
-                    {/* Error Summary */}
                     {error && (
                         <div
                             ref={errorSummaryRef}
@@ -368,7 +356,6 @@ function VerifyOtpContent() {
                         </div>
                     )}
 
-                    {/* Success notification */}
                     {successMessage && (
                         <div
                             role="status"
@@ -390,9 +377,7 @@ function VerifyOtpContent() {
                         </div>
                     )}
 
-                    {/* Verification Form */}
                     <form onSubmit={handleSubmit} className="space-y-4" noValidate>
-                        {/* Email input if editing or if email missing */}
                         {isEditingEmail && (
                             <div className="text-left">
                                 <label
@@ -411,7 +396,6 @@ function VerifyOtpContent() {
                                 />
                             </div>
                         )}
-                        {/* 6-Digit OTP inputs */}
                         <div>
                             <label className="block text-center text-[11px] font-semibold uppercase tracking-wider text-[#334e68] dark:text-[#94a3b8] mb-2 sm:text-xs">
                                 Masukkan 6 Digit Kode OTP
@@ -443,7 +427,6 @@ function VerifyOtpContent() {
                             </div>
                         </div>
 
-                        {/* Submit Button */}
                         <div className="pt-2">
                             <GlassButton
                                 type="submit"
@@ -483,7 +466,6 @@ function VerifyOtpContent() {
                             </GlassButton>
                         </div>
 
-                        {/* Resend OTP */}
                         <div className="pt-2 text-center">
                             <p className="text-xs text-[#52748d] dark:text-[#94a3b8]">
                                 Tidak menerima kode?{" "}
@@ -504,7 +486,6 @@ function VerifyOtpContent() {
                             </p>
                         </div>
 
-                        {/* Change Email or Back to Login */}
                         <div className="pt-1 flex items-center justify-between text-xs text-[#52748d] dark:text-[#94a3b8] border-t border-slate-200/60 dark:border-slate-800 pt-3">
                             <Link
                                 href="/register"

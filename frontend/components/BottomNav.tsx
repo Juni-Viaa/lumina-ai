@@ -1,3 +1,6 @@
+/**
+ * Navigasi bawah untuk mobile view.
+ */
 "use client";
 
 import Link from "next/link";

@@ -9,6 +9,7 @@ import { GlassButton } from "@/components/ui/GlassButton";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useToast } from "@/components/ui/Toast";
 import { useQueryLogsSSE } from "@/hooks/useQueryLogsSSE";
+import { ManagementSection } from "./_components/ManagementSection";
 import {
     ResponsiveContainer,
     LineChart,
@@ -42,7 +43,6 @@ export default function MonitoringPage() {
     const [loadingLogs, setLoadingLogs] = useState(true);
     const [sseConnected, setSseConnected] = useState(true);
 
-    // 1. Fetch summary
     const loadSummary = useCallback(async (date: string) => {
         try {
             const data = await monitoringApi.getSummary({ date });
@@ -54,7 +54,6 @@ export default function MonitoringPage() {
         }
     }, [toast]);
 
-    // 2. Fetch charts
     const loadCharts = useCallback(async (days: number) => {
         try {
             const data = await monitoringApi.getCharts({ days });
@@ -66,7 +65,6 @@ export default function MonitoringPage() {
         }
     }, [toast]);
 
-    // 3. Fetch query logs
     const loadQueryLogs = useCallback(async () => {
         try {
             const data = await monitoringApi.getQueryLogs({ page: 1 });
@@ -746,6 +744,29 @@ export default function MonitoringPage() {
                     </table>
                 </div>
             </GlassCard>
+
+            {/* Management Section - hanya admin */}
+            {isAdmin && (
+                <div>
+                    <div className="mb-4">
+                        <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
+                            Management & Administrasi
+                        </h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                            Kelola request logs dan reset kuota token pengguna.
+                        </p>
+                    </div>
+                    <ManagementSection
+                        logs={logs}
+                        onDeleteLog={(logId) => {
+                            setLogs((prev) => prev.filter((log) => log.id !== logId));
+                        }}
+                        onBulkDelete={() => {
+                            void loadQueryLogs();
+                        }}
+                    />
+                </div>
+            )}
         </div>
     );
 }

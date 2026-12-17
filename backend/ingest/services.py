@@ -35,7 +35,7 @@ from . import config
 
 logger = logging.getLogger(__name__)
 
-# ── Embedding model (lazy-loaded singleton) ────────────────────────────────────
+# Embedding model (lazy-loaded singleton):
 _embeddings: HuggingFaceEmbeddings | None = None
 
 
@@ -54,7 +54,7 @@ def get_embeddings() -> HuggingFaceEmbeddings:
     return _embeddings
 
 
-# ── Logging helpers ────────────────────────────────────────────────────────────
+# Logging helpers:
 
 def _log_ingest(
     document_id: int | None,
@@ -113,7 +113,7 @@ def _mark_failed(document_id: int | None, session_id: str | None, error_message:
         pass
 
 
-# ── Step functions ─────────────────────────────────────────────────────────────
+# Step functions:
 
 def _compute_sha256(file_path: Path) -> str | None:
     """Compute SHA256 hash of a file for deduplication."""
@@ -139,7 +139,7 @@ def _copy_to_documents(file_path: Path, original_filename: str, document_id: int
     suffix = file_path.suffix.lower()
     source_hash = _compute_sha256(file_path)
 
-    # ── Deduplication: fast lookup via hash prefix glob ───────────────────────
+    # Deduplication: fast lookup via hash prefix glob
     if source_hash:
         hash_prefix = source_hash[:16]
         for existing in config.DOCUMENTS_DIR.glob(f"{hash_prefix}_*"):
@@ -156,7 +156,7 @@ def _copy_to_documents(file_path: Path, original_filename: str, document_id: int
                 )
                 return existing
 
-    # ── Generate unique destination name with UUID ────────────────────────────
+    # Generate unique destination name with UUID
     if source_hash:
         safe_name = f"{source_hash[:16]}_{uuid.uuid4().hex}{suffix}"
     else:
@@ -671,7 +671,7 @@ def _mark_indexed(document_id: int, session_id: str | None) -> None:
     )
 
 
-# ── Main pipeline ──────────────────────────────────────────────────────────────
+# Main pipeline:
 
 def run_ingest_pipeline(
     file_path: Path,

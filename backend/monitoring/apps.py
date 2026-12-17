@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk monitoring token usage."""
+
 from django.apps import AppConfig
 
 

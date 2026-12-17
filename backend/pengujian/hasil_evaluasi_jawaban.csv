@@ -1,0 +1,186 @@
+﻿QID,Pertanyaan,Jawaban Referensi,Jawaban Sistem,Faithfulness,Answer Relevancy,Semantic Similarity,Total Klaim,Klaim Didukung
+Q001,"Bagaimana laporan menjelaskan hubungan antara hasil evaluasi, tindak lanjut, dan penetapan standar mutu yang baru atau diperbaiki?",Hasil evaluasi ketercapaian standar menjadi dasar penentuan perubahan; temuan evaluasi dicatat pada kolom keterangan dan diterjemahkan menjadi standar baru atau perbaikan butir standar.,"Berdasarkan dokumen yang tersedia, hubungan antara hasil evaluasi, tindak lanjut, dan penetapan standar mutu dijelaskan sebagai sebuah siklus berkelanjutan yang bertujuan untuk meningkatkan kualitas institusi. Berikut adalah penjelasannya:
+
+**1. Siklus Peningkatan Mutu**
+Laporan peningkatan standar SPMI menegaskan bahwa pelaksanaan siklus Sistem Penjaminan Mutu Internal (SPMI) dilakukan secara berkelanjutan. Proses ini mencakup evaluasi terhadap ketercapaian standar, identifikasi aspek yang perlu diperbaiki, serta tindak lanjut sebagai dasar pengembangan mutu pada periode berikutnya **(LAPORAN PENINGKATAN STANDAR SPMI 2025, hal. 2)**.
+
+**2. Peran Evaluasi dalam Perubahan Standar**
+Hasil evaluasi terhadap ketercapaian target mutu menjadi landasan utama dalam melakukan perubahan atau perbaikan standar. Sebagai contoh:
+- Evaluasi perubahan standar SPMI tahun 2025 dilakukan berdasarkan hasil ketercapaian target mutu tahun 2025 **(LAPORAN PENINGKATAN STANDAR SPMI 2025, hal. 3)**.
+- Perubahan standar dapat berupa peningkatan target (seperti kenaikan persentase akreditasi internasional) atau penyesuaian target berdasarkan pertimbangan hasil evaluasi di program studi, seperti penurunan persentase kepuasan dari 80% ke 75% pada bidang teknik **(LAPORAN PENINGKATAN STANDAR SPMI 2025, hal. 3, 5)**.
+
+**3. Mekanisme Tindak Lanjut**
+Tindak lanjut merupakan bagian integral dari penjaminan mutu yang harus dibuktikan melalui laporan. Hubungan ini terlihat pada beberapa aspek:
+- Penjaminan mutu yang berjalan di seluruh unit kerja mencakup siklus perencanaan, pelaksanaan, analisis, evaluasi, dan tindakan perbaikan yang dibuktikan dalam bentuk laporan monitoring dan evaluasi (monev) serta audit **(6 BUKU 6 MATRIKS PENILAIAN BORANG DAN EVALUASI DIRI AIPT 2011, hal. 13)**.
+- Dalam konteks jurusan, monitoring dan evaluasi yang efektif harus terdokumentasi secara komprehensif dan ditindaklanjuti secara berkelanjutan **(SALINAN PERDIR 017 RENSTRA JURUSAN TEKNIK INFORMATIKA POLIBATAM 2025-2029, hal. 102)**.
+- Strategi pencapaian tujuan harus disusun berdasarkan analisis sistematis, di mana pada pelaksanaannya wajib dilakukan pemantauan, evaluasi, dan tindak lanjut yang terdokumentasi dalam laporan **(SALINAN PERDIR 017 RENSTRA JURUSAN TEKNIK INFORMATIKA POLIBATAM 2025-2029, hal. 88)**.
+
+**Kesimpulan**
+Hubungan ketiganya bersifat linear dan saling mengunci: hasil evaluasi memberikan data mengenai kinerja saat ini, yang kemudian dianalisis untuk menentukan kebutuhan perbaikan. Tindak lanjut dilakukan untuk merespons hasil evaluasi tersebut, dan seluruh proses ini terdokumentasi untuk menjadi dasar dalam menetapkan standar mutu yang baru atau diperbaiki guna memperkuat budaya mutu di institusi.",1.0,0.9574,0.8582,17,17
+Q002,Apa jenis dokumen atau bukti pendukung yang diperlukan untuk menunjukkan bahwa suatu indikator telah terpenuhi?,"Bukti yang diminta bergantung pada elemen, antara lain dokumen formal, data dan informasi sahih, kebijakan, prosedur/SOP, laporan pelaksanaan, hasil monitoring-evaluasi, serta bukti tindak lanjut.","Berdasarkan dokumen yang tersedia, jenis dokumen atau bukti pendukung yang diperlukan untuk menunjukkan bahwa suatu indikator telah terpenuhi bervariasi tergantung pada aspek yang diukur. Berikut adalah rinciannya:
+
+1. **Bukti Publikasi Penelitian Dosen**
+   Untuk memenuhi standar publikasi dosen (berdasarkan jabatan akademik), bukti yang diperlukan adalah dokumen publikasi penelitian yang sesuai dengan kriteria butir standar yang berlaku, seperti Beban Kerja Dosen (BKD) atau dokumen pendukung lainnya **(SALINAN PERDIR 017 RENSTRA JURUSAN TEKNIK INFORMATIKA POLIBATAM 2025-2029.pdf, hal. 108)**.
+
+2. **Bukti Sistem Penjaminan Mutu**
+   Untuk menunjukkan bahwa sistem penjaminan mutu perguruan tinggi dijalankan, diperlukan bukti berupa dokumen Manual Mutu yang lengkap dan terintegrasi dalam suatu sistem dokumen. Manual Mutu tersebut harus mencakup:
+   - Pernyataan Mutu
+   - Kebijakan Mutu
+   - Unit Pelaksana
+   - Standar Mutu
+   - Prosedur Mutu
+   - Instruksi Kerja
+   - Pentahapan Sasaran Mutu **(6 BUKU 6 MATRIKS PENILAIAN BORANG DAN EVALUASI DIRI AIPT 2011.pdf, hal. 12)**.
+
+3. **Bukti Tata Pamong**
+   Untuk menunjukkan keterpenuhan sistem tata pamong, diperlukan dokumen, data, dan informasi yang sahih dan andal yang membuktikan bahwa sistem tersebut menjamin terwujudnya visi, misi, tujuan, dan strategi perguruan tinggi dengan memenuhi pilar kredibel, transparan, akuntabel, bertanggung jawab, dan adil **(6 BUKU 6 MATRIKS PENILAIAN BORANG DAN EVALUASI DIRI AIPT 2011.pdf, hal. 6)**.
+
+4. **Bukti Pengelolaan Dana**
+   Untuk menunjukkan pengelolaan pembiayaan yang baik, diperlukan dokumen yang mencakup perencanaan penerimaan dan pengalokasian dana, pelaporan, audit, monitoring dan evaluasi, serta pertanggungjawaban kepada pemangku kepentingan **(6 BUKU 6 MATRIKS PENILAIAN BORANG DAN EVALUASI DIRI AIPT 2011.pdf, hal. 50)**.
+
+5. **Bukti Penjabaran Renstra**
+   Untuk menunjukkan penetapan tonggak capaian (*milestones*) tujuan sebagai penjabaran Renstra, diperlukan dokumen formal yang berisi rumusan tujuan bertahap yang akan dicapai pada kurun waktu tertentu serta tonggak-tonggak capaian tujuan dalam setiap periode kepemimpinan **(6 BUKU 6 MATRIKS PENILAIAN BORANG DAN EVALUASI DIRI AIPT 2011.pdf, hal. 3)**.
+
+6. **Bukti Verifikasi Tugas Akhir**
+   Dalam konteks proses akademik, verifikasi berkas final Tugas Akhir dilakukan melalui sistem informasi dengan status verifikasi yang menunjukkan apakah berkas telah diajukan ke pembimbing atau belum lengkap **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 84)**.
+
+Secara umum, bukti pendukung yang diperlukan harus berupa dokumen formal atau data yang sahih dan andal yang dapat menunjukkan ketercapaian target atau indikator yang telah ditetapkan sesuai dengan standar yang berlaku.",0.9615,0.948,0.8556,13,12.5
+Q003,Apa lima kelompok analisis yang wajib diperhatikan dalam pelaksanaan Tugas Akhir TRPL?,"Panduan mengelompokkan analisis Tugas Akhir ke dalam lima kelompok: (1) perumusan masalah dan studi pendahuluan, (2) perancangan sistem, (3) analisis teknologi dan implementasi, (4) analisis etika, hukum, dan keberlanjutan, serta (5) pengujian dan evaluasi.","Dalam pelaksanaan Tugas Akhir (TA) Program Studi Teknologi Rekayasa Perangkat Lunak (TRPL), terdapat lima kelompok analisis yang wajib diperhatikan sebagai dasar pengambilan keputusan dalam desain, implementasi, dan evaluasi sistem. Kelima kelompok analisis tersebut adalah:
+
+1. **Perumusan Masalah & Studi Pendahuluan**
+   Meliputi analisis kebutuhan (fungsional dan non-fungsional), analisis permasalahan untuk menentukan tingkat kompleksitas, studi literatur dan *benchmarking*, serta analisis pasar dan tren teknologi.
+
+2. **Perancangan Sistem**
+   Meliputi analisis konsep dan arsitektur (pemilihan pendekatan rekayasa, model arsitektur, dan justifikasi metodologis), analisis spesifikasi fungsional dan non-fungsional, serta analisis risiko terkait potensi kegagalan dan keamanan.
+
+3. **Analisis Teknologi & Implementasi**
+   Meliputi pemilihan teknologi (bahasa pemrograman, *framework*, platform), analisis kompatibilitas dan integrasi (seperti API, *cloud services*, atau perangkat IoT), serta pertimbangan efisiensi sumber daya dan performa sistem.
+
+4. **Analisis Etika, Hukum, dan Keberlanjutan**
+   Meliputi aspek etika (privasi data, keamanan informasi, bias algoritma), kepatuhan hukum dan regulasi (seperti UU ITE, GDPR, atau standar keamanan siber), serta aspek keberlanjutan (efisiensi energi, *green computing*, dan kesesuaian dengan SDGs).
+
+5. **Pengujian & Evaluasi**
+   Meliputi analisis pengujian teknis (*unit test*, *integration test*, *system test*), *usability testing* oleh pengguna nyata, *User Acceptance Test* (UAT) untuk validasi kebutuhan *stakeholder*, serta analisis umpan balik sebagai refleksi terhadap hasil pengujian dan rekomendasi perbaikan.
+
+Seluruh tahapan analisis ini harus mencerminkan tingkat masalah *broadly-defined* atau *complex engineering problems* sesuai dengan standar *Graduate Attributes* IEA, dan bukan sekadar analisis rutin untuk masalah yang bersifat sederhana (*well-defined problems*).
+
+**(Panduan TA TRPL v3.pdf, hal. 4)**",1.0,0.9582,0.8895,14,14
+Q004,"Bagaimana mekanisme evaluasi hasil belajar mahasiswa, termasuk komponen atau metode penilaiannya?","Penilaian harus valid, reliabel, transparan, akuntabel, adil, objektif, dan edukatif. Evaluasi terjadwal meliputi ATS dan AAS; bentuk penilaian lain dapat mengikuti standar prodi/PBL. Nilai akhir digunakan menghitung Indeks Prestasi berdasarkan bobot SKS.","Mekanisme evaluasi hasil belajar mahasiswa diatur sebagai proses pengukuran dan penilaian kinerja pembelajaran yang dilakukan selama satu semester untuk menentukan prestasi akademik mahasiswa **(PEDOMAN PEMBELAJARAN.pdf, hal. 28)**.
+
+Berikut adalah penjelasan mengenai mekanisme, komponen, dan metode penilaian tersebut:
+
+### Mekanisme Evaluasi
+1. **Prinsip Penilaian**
+   Penilaian dilakukan secara valid, reliabel, transparan, akuntabel, berkeadilan, objektif, dan edukatif **(PEDOMAN PEMBELAJARAN.pdf, hal. 28)**.
+2. **Bentuk Penilaian**
+   Evaluasi terdiri dari dua bentuk utama, yaitu penilaian formatif (untuk memantau perkembangan belajar dan memperbaiki proses pembelajaran) dan penilaian sumatif (untuk menentukan kelulusan mata kuliah dan program studi) **(PEDOMAN PEMBELAJARAN.pdf, hal. 28)**.
+3. **Jadwal Pelaksanaan**
+   Penilaian yang terjadwal secara kalender akademik meliputi asesmen tengah semester dan asesmen akhir semester. Jadwal rinci diterbitkan oleh jurusan, program studi, atau dosen minimal 1 minggu sebelum pelaksanaan **(PEDOMAN PEMBELAJARAN.pdf, hal. 29)**.
+
+### Komponen dan Metode Penilaian
+1. **Metode Penilaian Sumatif**
+   Penilaian sumatif dapat dilakukan melalui ujian tertulis, ujian lisan, penilaian proyek, penilaian tugas, uji kompetensi, atau bentuk lain yang ditetapkan oleh dosen/program studi. Penilaian ini dapat dilakukan secara kuantitatif (menghitung jawaban benar/salah) atau menggunakan rubrik **(PEDOMAN PEMBELAJARAN.pdf, hal. 28)**.
+2. **Rubrik**
+   Rubrik digunakan sebagai instrumen untuk mengukur kinerja mahasiswa berdasarkan deskripsi spesifik yang menggambarkan kemampuan mahasiswa pada level tertentu untuk suatu aspek **(PEDOMAN PEMBELAJARAN.pdf, hal. 28)**.
+3. **Komponen Penilaian Akhir**
+   Nilai akhir mata kuliah mencakup penguasaan personal dan interpersonal *skills* sesuai standar yang ditetapkan. Hasil akhir direkapitulasi menjadi nilai akhir yang dinyatakan dalam bentuk huruf dan angka (skala 4.00 hingga 1.40) atau keterangan lulus/tidak lulus **(PEDOMAN PEMBELAJARAN.pdf, hal. 29)**.
+
+### Kesimpulan
+Evaluasi hasil belajar mahasiswa merupakan sistem yang terstruktur untuk mengukur ketercapaian capaian pembelajaran lulusan (CPL). Proses ini melibatkan perencanaan yang matang, penggunaan instrumen seperti rubrik, serta pemantauan berkelanjutan melalui penilaian formatif dan sumatif yang terjadwal secara resmi dalam kalender akademik **(PEDOMAN PEMBELAJARAN.pdf, hal. 28, 29)**.",0.9231,0.9605,0.8967,13,12
+Q005,Apa tujuh tahapan kompetensi utama yang harus dikuasai lulusan Program Studi Teknologi Permainan dalam menghasilkan gim?,"Kompetensi utama lulusan Teknologi Permainan mencakup kemampuan melakukan: (1) analisis, (2) desain, (3) perancangan, (4) validasi, (5) pengembangan atau pemrograman, (6) penjaminan kualitas, dan (7) keamanan gim/perangkat lunak.","Berdasarkan dokumen yang tersedia, lulusan Program Studi Sarjana Terapan Teknologi Permainan memiliki kompetensi utama untuk melakukan tujuh tahapan dalam menghasilkan karya teknologi berupa gim, yaitu:
+
+1. **Analisis**
+2. **Desain**
+3. **Perancangan**
+4. **Validasi**
+5. **Pengembangan (pemrograman)**
+6. **Penjaminan kualitas**
+7. **Keamanan gim (software)**
+
+Ketujuh tahapan ini dikuasai agar lulusan dapat menghasilkan karya teknologi berupa gim yang berfungsi secara efektif dan efisien **(Kurikulum-TP.pdf, hal. 2)**.",0.8889,0.9709,0.9491,9,8
+Q006,Apa kompetensi utama lulusan Teknologi Geomatika dan tujuh subbidang keahlian yang disebutkan dalam kurikulum?,"Kompetensi utama lulusan Teknologi Geomatika meliputi akuisisi/pengumpulan, pengolahan, penyajian, manajemen, dan integrasi data serta informasi geospasial. Kurikulum menyebut tujuh subbidang keahlian: survei terestris, hidrografi, fotogrametri, penginderaan jauh, sistem informasi geografi, kartografi, dan kewilayahan.","Berdasarkan dokumen kurikulum, berikut adalah penjelasan mengenai kompetensi utama dan sub-bidang keahlian lulusan Teknologi Geomatika:
+
+**Kompetensi Utama**
+Lulusan program studi Teknologi Geomatika memiliki kapasitas untuk melakukan akuisisi (pengumpulan), pengolahan, penyajian, manajemen, serta integrasi data dan informasi geospasial. Data geospasial yang dimaksud mencakup informasi mengenai lokasi geografis, dimensi atau ukuran, serta karakteristik objek alam maupun buatan manusia yang berada di bawah, pada, atau di atas permukaan bumi.
+
+Proses tersebut didukung oleh kemajuan teknologi komputer, ilmu komputer, rekayasa perangkat lunak, pengamatan udara dan ruang, serta teknologi penginderaan jauh. Data geospasial ini diperoleh melalui pengukuran terestris, laut, wahana angkasa, dan sensor-sensor satelit dengan beracuan pada kerangka dasar geodesi **(Kurikulum-GM.pdf, hal. 2)**.
+
+**Tujuh Sub-bidang Keahlian**
+Terdapat 7 (tujuh) sub-bidang keahlian dalam bidang informasi geospasial di Prodi Teknologi Geomatika Politeknik Negeri Batam, yaitu:
+1. Survei terestris
+2. Hidrografi
+3. Fotogrametri
+4. Penginderaan jauh
+5. Sistem informasi geografi
+6. Kartografi
+7. Kewilayahan
+
+**(Kurikulum-GM.pdf, hal. 2)**",1.0,0.9694,0.9552,20,20
+Q007,Bagaimana tahapan pengajuan dan seleksi proposal penelitian dalam panduan?,"Alur penelitian dimulai dari pengajuan proposal melalui sistem informasi. Proposal diperiksa oleh SHILAU, kemudian reviewer melakukan review administratif dan substantif. Selanjutnya dilakukan seleksi berdasarkan hasil review apabila dana tidak mencukupi, pengumuman hasil review, perbaikan proposal, serta penetapan dan pemenuhan ketentuan administrasi.","Tahapan pengajuan dan seleksi proposal penelitian di Politeknik Negeri Batam mengikuti alur yang terstruktur melalui sistem informasi P3M. Berikut adalah rincian tahapannya:
+
+1. **Pengajuan Proposal**
+   Peneliti mengajukan proposal melalui sistem informasi P3M. Proposal yang telah disetujui oleh ketua Pusat Kajian (PK) atau *Center of Excellence* (CoE) kemudian akan diteruskan ke P3M Politeknik Negeri Batam **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 27)**.
+
+2. **Review Awal (Shilau)**
+   Sebelum masuk ke tahap review oleh reviewer penelitian, proposal akan direview terlebih dahulu oleh Shilau untuk menentukan kesesuaian penelitian dengan kriteria yang telah ditetapkan oleh Shilau **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 28)**.
+
+3. **Review Proposal**
+   Proposal yang lolos tahap awal akan direview oleh reviewer yang ditetapkan oleh Direktur Politeknik Negeri Batam. Proses review mencakup format, sistematika, isi, dan anggaran, yang dilakukan dalam dua tahap:
+   - **Review Administratif**: Memeriksa kelengkapan proposal dan kesesuaian sistematika dengan ketentuan yang berlaku.
+   - **Review Substantif**: Dilakukan bagi proposal yang lolos administrasi untuk menilai kelayakan dan ketajaman proposal dari segi isi, metodologi, jadwal pelaksanaan, kompetensi peneliti, serta kewajaran biaya **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 28)**.
+
+4. **Seleksi**
+   Jika pagu dana penelitian yang tersedia di P3M tidak mencukupi untuk memenuhi seluruh proposal atau jumlah proposal yang diajukan melebihi anggaran, maka akan dilakukan seleksi berdasarkan hasil review **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 28)**.
+
+5. **Pengumuman dan Perbaikan**
+   Setelah proses review selesai, P3M akan mengumumkan hasilnya. Pengusul kemudian diberi kesempatan untuk memperbaiki proposal sesuai dengan hasil review dalam waktu yang telah ditetapkan oleh P3M sebelum mengumpulkan kembali proposal revisi tersebut **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 28)**.
+
+Setelah tahapan tersebut selesai, proses akan dilanjutkan dengan penandatanganan Surat Perjanjian Pelaksanaan Penelitian (SP3) dan pencairan dana tahap I sebesar 70% **(Panduan Penelitian dan Pengabdian 2024-2025.pdf, hal. 28)**.",1.0,0.95,0.8864,12,12
+Q008,Apa fokus riset utama dari masing-masing Center of Excellence (CoE) dalam roadmap Jurusan Teknik Informatika?,"Empat CoE dan fokusnya adalah: PSTeam—software development, AI, dan smart systems; CyberLabs—keamanan siber dan IoT security; PSMS—geospasial, survei, dan GIS; Digiars—multimedia, VR/AR/MR, dan konten kreatif.","Fokus riset utama dari masing-masing *Center of Excellence* (CoE) di Jurusan Teknik Informatika Politeknik Negeri Batam adalah sebagai berikut:
+
+1. **PSTeam**
+   Fokus pada pengembangan perangkat lunak (*software development*), kecerdasan buatan (*AI*), sistem cerdas (*smart systems*), serta sistem berbasis IoT (*IoT-based system*) **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 5, 6)**.
+
+2. **CyberLabs**
+   Fokus pada keamanan siber, keamanan IoT (*IoT security*), *penetration testing*, *SIEM*, *anomaly detection*, sistem tertanam (*embedded system*), kecerdasan buatan (*AI*), dan sistem cerdas (*smart systems*) **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 5, 6)**.
+
+3. **PSMS**
+   Fokus pada bidang geospasial, survei, dan geoinformatika, termasuk survei terestris, GIS berbasis AI, serta pemetaan maritim **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 5, 6)**.
+
+4. **Digiars**
+   Fokus pada bidang multimedia dan teknologi imersif, yang mencakup pengembangan *VR/AR/MR*, konten kreatif, *game* edukasi, serta teknologi holografik **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 5, 6)**.
+
+Selain fokus riset spesifik tersebut, keempat CoE ini dapat berkolaborasi dalam penelitian lintas tema untuk menghasilkan produk unggulan yang lebih komprehensif **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 6)**.",1.0,0.9583,0.9141,25,25
+Q009,Apa target kuantitatif penelitian dan pengabdian kepada masyarakat yang ditetapkan dalam roadmap 2025–2029?,"Target penelitian meningkat setiap tahun, meliputi publikasi internasional Scopus/WoS, hibah eksternal, kerja sama riset, produk unggulan CoE, HaKI/paten, dan keterlibatan mahasiswa. Target PkM meliputi jumlah judul, mitra non-akademik, peserta, prodi yang terlibat PBL, serta laporan/publikasi.","Target kuantitatif untuk penelitian dan pengabdian kepada masyarakat di Jurusan Teknik Informatika Polibatam periode 2025–2029 adalah sebagai berikut:
+
+1. **Publikasi Internasional**
+   Target jumlah publikasi internasional meningkat dari ≥8 menjadi ≥18 artikel per tahun **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 16)**.
+
+2. **Produk Unggulan CoE**
+   Target portofolio produk unggulan Center of Excellence (CoE) tumbuh dari 5–10 produk hingga mencapai 56–75 produk secara kumulatif **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 16)**.
+
+3. **Kerjasama Internasional**
+   Target minimal 5 institusi QS500 yang menjalin kerjasama internasional aktif pada akhir periode 2029 **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 16)**.
+
+4. **Pengabdian Masyarakat**
+   Target program pengabdian masyarakat menjangkau lebih dari 600 peserta per tahun pada tahun 2029 **(Roadmap_Penelitian_Pengabdian_JurIF_2025-2029.docx-2.pdf, hal. 16)**.",1.0,0.9575,0.9024,6,6
+Q010,Apa tahapan utama pelaksanaan Tugas Akhir dari penentuan topik hingga pengumpulan berkas final?,"Tahapan meliputi penentuan topik/judul, penyusunan proposal, Sidang Proposal, bimbingan, penyelesaian topik dan pra-sidang, Sidang Hasil, serta pengumpulan berkas final setelah dinyatakan lulus.","Tahapan utama pelaksanaan Tugas Akhir (TA) terdiri dari beberapa langkah sistematis sebagai berikut:
+
+1. **Penentuan Topik atau Judul**
+   Mahasiswa menentukan topik TA berdasarkan kesepakatan dengan dosen pembimbing dan menuangkan ide tersebut ke dalam bentuk proposal untuk dikumpulkan sesuai jadwal **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 29)**.
+
+2. **Pelaksanaan Sidang Proposal**
+   Proposal yang telah dikumpulkan akan diuji dalam Sidang Proposal. Mahasiswa harus mendapatkan persetujuan dosen pembimbing dan menyiapkan dokumen yang ditentukan untuk mengikuti sidang ini. Jika proposal ditolak, mahasiswa harus memperbaiki atau membuat proposal baru. Jika diterima, mahasiswa dapat melanjutkan ke tahap bimbingan **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 29)**. Perlu dicatat bahwa dalam kondisi tertentu, Jurusan atau Program Studi dapat menentukan bahwa mahasiswa tidak perlu mengikuti Sidang Proposal **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 30)**.
+
+3. **Pelaksanaan Sidang Hasil**
+   Setelah menyelesaikan topik TA, mahasiswa harus menempuh Sidang Hasil. Syarat pengajuannya meliputi pelaksanaan pra-sidang dengan dosen pembimbing, mendapatkan persetujuan pembimbing, serta menyiapkan laporan akhir dan dokumen pendukung lainnya **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 30)**. Keputusan Sidang Hasil dapat berupa lulus tanpa syarat, lulus bersyarat, sidang ulang, atau tidak lulus **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 30, 31)**.
+
+4. **Pengumpulan Berkas Final TA**
+   Jika mahasiswa dinyatakan lulus, mereka wajib mengumpulkan berkas final TA. Kelengkapan yang harus diserahkan meliputi:
+   - Halaman judul dan halaman pengesahan.
+   - Bukti cek plagiarisme menggunakan iThenticate.
+   - Poster ilmiah.
+   - Laporan yang telah direvisi sesuai catatan penguji dan disetujui.
+   - Produk berupa link **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 31)**.
+
+Proses pengumpulan berkas final dilakukan melalui sistem, di mana mahasiswa harus melengkapi berkas, mengajukannya kepada dosen pembimbing untuk disetujui, dan dosen pembimbing akan melakukan verifikasi terhadap berkas tersebut **(Buku_Panduan_Tugas_Akhir_Teknik_Informatika.pdf, hal. 65, 84)**.",1.0,0.9511,0.8818,23,23

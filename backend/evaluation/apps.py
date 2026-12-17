@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk evaluation."""
+
 from django.apps import AppConfig
 
 

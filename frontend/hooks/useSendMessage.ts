@@ -1,3 +1,6 @@
+/**
+ * Hook untuk mengirim pesan ke backend dengan streaming response.
+ */
 "use client";
 
 import { useCallback, useRef, useState } from "react";

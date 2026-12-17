@@ -1,3 +1,6 @@
+/**
+ * Container untuk render daftar pesan chat.
+ */
 "use client";
 
 import { useRef, useEffect } from "react";

@@ -1,3 +1,6 @@
+/**
+ * Hook untuk mengelola daftar conversation (fetch, create, delete).
+ */
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";

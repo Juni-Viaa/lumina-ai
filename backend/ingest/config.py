@@ -7,7 +7,7 @@ from pathlib import Path
 
 from django.conf import settings
 
-# ── Paths ──────────────────────────────────────────────────────────────────────
+# Paths:
 BASE_DIR = Path(settings.BASE_DIR)
 MEDIA_ROOT = settings.MEDIA_ROOT
 DOCUMENTS_DIR = MEDIA_ROOT / "documents"
@@ -16,7 +16,7 @@ HF_CACHE_DIR = BASE_DIR / "hf_cache"
 DOCUMENTS_DIR.mkdir(exist_ok=True, parents=True)
 HF_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-# ── Embedding Model Cache ──────────────────────────────────────────────────────
+# Embedding Model Cache:
 _cache_env = os.getenv("EMBEDDING_MODEL_CACHE_DIR", "")
 if _cache_env:
     EMBEDDING_MODEL_CACHE_DIR: Path | None = Path(_cache_env)
@@ -24,18 +24,18 @@ if _cache_env:
 else:
     EMBEDDING_MODEL_CACHE_DIR = None
 
-# ── API Keys ───────────────────────────────────────────────────────────────────
+# API Keys:
 GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "")
 
-# ── Embedding ──────────────────────────────────────────────────────────────────
+# Embedding:
 EMBEDDING_MODEL = "intfloat/multilingual-e5-large"
 EMBEDDING_DEVICE = "cpu"
 
-# ── Chunking ───────────────────────────────────────────────────────────────────
+# Chunking:
 CHUNK_SIZE = 2560
 CHUNK_OVERLAP = 256
 
-# ── Retrieval & Reranker ───────────────────────────────────────────────────────
+# Retrieval & Reranker:
 TOP_K = int(os.getenv("TOP_K", "7"))
 RERANKER_INPUT_K = int(os.getenv("RERANKER_INPUT_K", "10"))
 DENSE_TOP_K = int(os.getenv("DENSE_TOP_K", "20"))
@@ -47,7 +47,7 @@ RERANKER_DEVICE = os.getenv("RERANKER_DEVICE", "cpu")
 RERANKER_TIMEOUT_SECONDS = float(os.getenv("RERANKER_TIMEOUT_SECONDS", "5.0"))
 RERANKER_ENABLED = os.getenv("RERANKER_ENABLED", "true").lower() in ("true", "1", "yes")
 
-# ── Gemini LLM ─────────────────────────────────────────────────────────────────
+# Gemini LLM:
 GEMINI_MODEL = "gemini-3.1-flash-lite"
 GEMINI_TEMPERATURE = 0.2
 GEMINI_MAX_TOKENS = 1024
@@ -56,7 +56,7 @@ GEMINI_RETRY_DELAY_SECONDS = max(
     0.0, float(os.getenv("GEMINI_RETRY_DELAY_SECONDS", "1"))
 )
 
-# ── Groundedness check ────────────────────────────────────────────────────────
+# Groundedness check:
 GROUNDEDNESS_ENABLED = os.getenv("GROUNDEDNESS_ENABLED", "true").lower() in ("true", "1", "yes")
 GROUNDEDNESS_SYSTEM_PROMPT = """Kamu adalah pemeriksa kepatuhan fakta (groundedness checker).
 Tugasmu adalah menentukan apakah JAWABAN didukung sepenuhnya oleh KONTEKS dokumen yang diberikan.
@@ -76,7 +76,7 @@ VISION_CONTEXT_MAX_CHARS = int(os.getenv("VISION_CONTEXT_MAX_CHARS", "3000"))
 # Avoid an unbounded Gemini call stalling the whole ingest task.
 GEMINI_VISION_TIMEOUT_SECONDS = float(os.getenv("GEMINI_VISION_TIMEOUT_SECONDS", "60"))
 
-# ── RAG system prompt ──────────────────────────────────────────────────────────
+# RAG system prompt:
 RAG_SYSTEM_PROMPT = """Kamu adalah asisten akademik bernama Lumina yang membantu menjawab pertanyaan berdasarkan dokumen yang diunggah pengguna.
 
 TUJUAN
@@ -203,7 +203,7 @@ KONTEKS DOKUMEN
 
 """
 
-# ── OCR Configuration ──────────────────────────────────────────
+# OCR Configuration:
 OCR_ENABLED = os.getenv("OCR_ENABLED", "true").lower() in ("true", "1", "yes")
 OCR_LANG = os.getenv("OCR_LANG", "id")
 OCR_USE_GPU = os.getenv("OCR_USE_GPU", "False") == "True"

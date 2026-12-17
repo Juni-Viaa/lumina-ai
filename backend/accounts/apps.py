@@ -1,3 +1,5 @@
+"""Konfigurasi Django app untuk accounts (autentikasi)."""
+
 from django.apps import AppConfig
 
 

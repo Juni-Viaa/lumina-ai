@@ -1,3 +1,6 @@
+/**
+ * Hook untuk auto-scroll chat container saat pesan baru.
+ */
 "use client";
 
 import { useEffect, useRef } from "react";

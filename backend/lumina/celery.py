@@ -1,3 +1,5 @@
+"""Konfigurasi Celery untuk background task processing."""
+
 import os
 
 from celery import Celery

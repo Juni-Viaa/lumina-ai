@@ -513,13 +513,11 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
 
     start = time.time()
 
-    # 1. Embed the question with E5 query prefix
     query.current_step = "embedding"
     query.save(update_fields=["current_step", "updated_at"])
     embeddings = get_embeddings()
     question_vector = embeddings.embed_query(f"query: {question}")
 
-    # 2. Hybrid search (Dense pgvector + Sparse PostgreSQL FTS) + RRF Fusion (Top 20 candidates)
     query.current_step = "similarity_search"
     query.save(update_fields=["current_step", "updated_at"])
     candidate_chunks = _run_hybrid_search(
@@ -534,7 +532,6 @@ def run_rag_query(query_id: int, question: str, top_k: int | None = None) -> dic
             http_status=409,
         )
 
-    # 3. Rerank candidate chunks with BGE Reranker v2 M3 (Top 20 -> Top 7)
     query.current_step = "reranking"
     query.save(update_fields=["current_step", "updated_at"])
     chunks, rerank_ms, fallback_used = rerank_chunks(
@@ -678,7 +675,6 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     if _is_query_stopped(query_id):
         return
 
-    # 2. Hybrid search (Dense pgvector + Sparse PostgreSQL FTS) + RRF Fusion
     yield {"type": "step", "step": "retrieval", "message": "Retrieve context..."}
     query.current_step = "similarity_search"
     query.save(update_fields=["current_step", "updated_at"])
@@ -701,7 +697,7 @@ def stream_rag_query(query_id: int, question: str, top_k: int | None = None):
     if _is_query_stopped(query_id):
         return
 
-    # 3. Rerank candidate chunks with BGE Reranker v2 M3
+
     yield {"type": "step", "step": "reranking", "message": "Reranking context..."}
     query.current_step = "reranking"
     query.save(update_fields=["current_step", "updated_at"])

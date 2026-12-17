@@ -1,3 +1,5 @@
+"""Celery tasks untuk background processing dokumen (OCR, ingest, evaluasi)."""
+
 from pathlib import Path
 
 from celery import shared_task

@@ -141,10 +141,10 @@ class UserTokenUsageAdmin(admin.ModelAdmin):
         return bool(request.user and request.user.is_staff)
 
     def has_add_permission(self, request):
-        return False
+        return bool(request.user and request.user.is_staff)
 
     def has_change_permission(self, request, obj=None):
-        return False
+        return bool(request.user and request.user.is_staff)
 
     def has_delete_permission(self, request, obj=None):
         return False
@@ -160,6 +160,13 @@ class UserTokenUsageAdmin(admin.ModelAdmin):
 
     readonly_fields = [
         "id",
+        "user",
+        "created_at",
+        "updated_at",
+        "deleted_at",
+    ]
+    
+    fields = [
         "user",
         "date",
         "input_tokens",

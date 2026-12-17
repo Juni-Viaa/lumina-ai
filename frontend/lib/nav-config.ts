@@ -1,3 +1,6 @@
+/**
+ * Konfigurasi navigasi sidebar & menu.
+ */
 import type { AuthUser } from "@/lib/auth";
 
 export interface NavItemConfig {
