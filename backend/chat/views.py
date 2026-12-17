@@ -288,7 +288,7 @@ class HistoryViewSet(viewsets.ReadOnlyModelViewSet):
         user = self.request.user
         base_qs = History.objects.select_related(
             "conversation", "query", "query__user", "answer", "answer__query", "user"
-        ).order_by("-id")
+        ).filter(deleted_at__isnull=True).order_by("-id")
         if user.role == "admin":
             return base_qs
         return base_qs.filter(user=user)
