@@ -121,7 +121,7 @@ def _prepare_ask_query(request) -> tuple[Response | None, Query | None, str]:
     conversation_id = request.data.get("conversation_id")
     if conversation_id:
         try:
-            conversation = Conversation.objects.get(id=conversation_id, user=request.user)
+            conversation = Conversation.objects.get(id=conversation_id, user=request.user, deleted_at__isnull=True)
         except Conversation.DoesNotExist:
             return (
                 Response(
@@ -313,7 +313,7 @@ class ConversationViewSet(viewsets.ModelViewSet):
         (termasuk admin) hanya melihat conversation milik dirinya sendiri.
         """
         user = self.request.user
-        qs = Conversation.objects.filter(user=user)
+        qs = Conversation.objects.filter(user=user, deleted_at__isnull=True)
         
         q = self.request.query_params.get("q", "").strip()
         if q:
@@ -382,7 +382,7 @@ class ConversationViewSet(viewsets.ModelViewSet):
         user = request.user
         # Setiap user (termasuk admin) hanya dapat mencari conversation milik
         # dirinya sendiri — konsisten dengan aturan akses pada endpoint list.
-        base_filter = Q(user=user)
+        base_filter = Q(user=user, deleted_at__isnull=True)
         conversations = Conversation.objects.filter(
             base_filter &
             (Q(title__icontains=q) | Q(queries__query_text__icontains=q) | Q(queries__query_title__icontains=q))
